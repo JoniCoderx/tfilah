@@ -47,6 +47,11 @@ https://:version.:project.pages.dev/*
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
 
+# Prayers to print: a tap on a file downloads it, on iPhone too, instead of only opening it in the browser.
+# (The previews in /pdf/thumbs/ are shown with <img>, which does not mind this header.)
+/pdf/*
+  Content-Disposition: attachment
+
 # The admin dashboard: never indexed, never cached.
 /admin/*
   X-Robots-Tag: noindex, nofollow

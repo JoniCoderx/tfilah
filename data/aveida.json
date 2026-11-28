@@ -20,5 +20,12 @@
  "gemara_ref": {
   "ref": "Avodah_Zarah.18a",
   "heRef": "עבודה זרה יח, א"
+ },
+ "rabbi_binyamin": {
+  "text": "אמר רבי בנימין הכל בחזקת סומין עד שהקדוש ברוך הוא מאיר את עיניהם מן הכא ויפקח אלהים את עיניה",
+  "ref": "Bereshit_Rabbah.53.14",
+  "heRef": "בראשית רבה נג, יד",
+  "version": "Wikisource Bereshit Rabbah",
+  "license": "CC-BY-SA"
  }
 }

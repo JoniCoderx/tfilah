@@ -2592,7 +2592,7 @@ PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.g
 _GUIDE = ('<section class="pguide" id="eich-shomrim"><h2>📱 איך שומרים את הקובץ בטלפון</h2>'
           '<details data-os="ios"><summary>באייפון</summary><ol>'
           '<li>לוחצים על <b>הורדה</b> או על הנוסח שרוצים.</li>'
-          '<li>מופיעה שאלה אם להוריד את הקובץ. לוחצים <b>הורד</b>.</li>'
+          '<li>מופיעה שאלה אם להוריד את הקובץ. לוחצים <b>הורד</b> (ולא ”הצג”).</li>'
           '<li>בשורת הכתובת מופיע סמל של עיגול עם חץ <svg class="gi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v9M8 12l4 4 4-4"/></svg>. לוחצים עליו, ואז על שם הקובץ. התפילה נפתחת.</li>'
           '<li>כדי להדפיס: לוחצים על כפתור השיתוף <svg class="gi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> ובוחרים <b>הדפסה</b>.</li>'
           '<li>כדי שהתפילה תהיה תמיד בטלפון: בכפתור השיתוף בוחרים <b>ספרים</b>. מעכשיו היא מחכה באפליקציית ספרים, גם בלי אינטרנט.</li>'

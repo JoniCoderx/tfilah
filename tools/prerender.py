@@ -219,10 +219,13 @@ CSS_BLOCKS = [
 .pdfnone{color:#4A6279}
 html[data-theme=dark] .pdftop .md,html[data-theme=dark] .pc .th img,html[data-theme=dark] .pcat h2 span,html[data-theme=dark] .prec h2{filter:invert(1) hue-rotate(180deg)}
 @media (max-width:420px){.pstats b{font-size:1.25rem}.pc .th{width:5rem}}
-.pguide{background:#F2F8FD;border:1px solid #D3E6F5;border-radius:1.1rem;padding:.4rem 1rem .6rem;margin:0 0 1rem;scroll-margin-top:1rem}
-.pguide h2{font-size:1.15rem;margin:.6rem 0 .4rem}
-.pguide details{border-top:1px solid #DCEAF6}.pguide details:first-of-type{border-top:0}
-.pguide summary{cursor:pointer;min-block-size:2.75rem;display:flex;align-items:center;font-weight:800;color:#0A5CA8;font-size:1.02rem}
+.pguide{margin:-.4rem 0 1rem;scroll-margin-top:1rem}
+.pguide>summary.gs{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;list-style:none;min-block-size:2.5rem;padding:0 .9rem;border-radius:999px;background:#F2F8FD;border:1px solid #D3E6F5;color:#0A5CA8;font-weight:700;font-size:.92rem}
+.pguide>summary.gs::-webkit-details-marker{display:none}
+.pguide[open]>summary.gs{background:#0A5CA8;color:#fff;border-color:#0A5CA8}
+.pguide .gb{margin-top:.5rem;background:#F2F8FD;border:1px solid #D3E6F5;border-radius:1rem;padding:.2rem 1rem .4rem}
+.pguide .gb details{border-top:1px solid #DCEAF6}.pguide .gb details:first-of-type{border-top:0}
+.pguide .gb summary{cursor:pointer;min-block-size:2.75rem;display:flex;align-items:center;font-weight:800;color:#0A5CA8;font-size:1rem}
 .pguide ol{margin:.2rem 0 .6rem;padding-inline-start:1.3rem;display:grid;gap:.45rem}.pguide li{line-height:1.55}
 .pguide .gi{vertical-align:-.25em;color:#0A5CA8;background:#fff;border:1px solid #C9DCEC;border-radius:.4rem;padding:1px;box-sizing:content-box}
 .pguide .gn{margin:0 0 .6rem;font-size:.92rem;color:#4A6279}
@@ -2618,7 +2621,7 @@ PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.g
           "tot.sort(function(a,b){return b[0]-a[0]});if(tot.length>2&&tot[2][0]>=MIN){var ol=document.querySelector('#pdfpop ol'),md=['🥇','🥈','🥉'];ol.textContent='';"
           "tot.slice(0,3).forEach(function(t,i){var h=t[1].querySelector('h3 a'),li=document.createElement('li');li.innerHTML='<span class=\"md\" aria-hidden=\"true\">'+md[i]+'</span><span><a></a><small></small></span>';"
           "var a=li.querySelector('a');a.href=h.getAttribute('href');a.textContent=h.textContent;li.querySelector('small').textContent='הורד '+t[0].toLocaleString('he-IL')+' פעמים';ol.appendChild(li)});document.getElementById('pdfpop').hidden=false}}).catch(function(){})})()").replace('MIN', '25')
-_GUIDE = ('<section class="pguide" id="eich-shomrim"><h2>📱 איך שומרים את הקובץ בטלפון</h2>'
+_GUIDE = ('<details class="pguide" id="eich-shomrim"><summary class="gs">📱 איך שומרים את הקובץ בטלפון?</summary><div class="gb">'
           '<details data-os="ios"><summary>באייפון</summary><ol>'
           '<li>בוחרים נוסח ולוחצים על <b>הורדה</b>.</li>'
           '<li>מופיעה שאלה אם להוריד את הקובץ. לוחצים <b>הורד</b> (ולא ”הצג”).</li>'
@@ -2633,8 +2636,8 @@ _GUIDE = ('<section class="pguide" id="eich-shomrim"><h2>📱 איך שומרי�
           '</ol><p class="gn">הקבצים נשמרים בתיקייה <b>הורדות</b>, ואפשר למצוא אותם שם בכל רגע, גם בלי אינטרנט.</p></details>'
           '<details data-os="pc"><summary>במחשב</summary><ol>'
           '<li>לוחצים על <b>הורדה</b>. הקובץ נשמר בתיקייה <b>הורדות</b>.</li>'
-          '<li>פותחים אותו ולוחצים Ctrl+P (במק: Cmd+P) כדי להדפיס.</li></ol></details></section>')
-_GUIDE_JS = "(function(){var u=navigator.userAgent,o=/iPhone|iPad|iPod|Macintosh.*Mobile/.test(u)?'ios':/Android/.test(u)?'android':'pc';var d=document.querySelector('.pguide [data-os=\"'+o+'\"]');if(d)d.open=true})();"
+          '<li>פותחים אותו ולוחצים Ctrl+P (במק: Cmd+P) כדי להדפיס.</li></ol></details></div></details>')
+_GUIDE_JS = "(function(){var u=navigator.userAgent,o=/iPhone|iPad|iPod|Macintosh.*Mobile/.test(u)?'ios':/Android/.test(u)?'android':'pc';var d=document.querySelector('.pguide [data-os=\"'+o+'\"]');if(d)d.open=true;var g=document.getElementById('eich-shomrim');if(g&&location.hash==='#eich-shomrim')g.open=true})();"
 pdfhub = (f'<ul class="pstats"><li><b>{_n_items}</b>תפילות</li><li><b>{_n_files}</b>קבצים</li><li><b>3</b>נוסחים</li><li><b>A4</b>בניקוד מלא</li></ul>' + _GUIDE +
           '<section class="prec"><h2>⭐ המומלצים שלנו</h2><ul class="pdfgrid">'
           + "".join(_pdf_card(_PDF_BY_PATH[p], big=True, note=n) for p, n in _PDF_REC if p in _PDF_BY_PATH) + '</ul></section>'

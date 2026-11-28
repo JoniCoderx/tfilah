@@ -180,45 +180,37 @@ CSS_BLOCKS = [
 .pdfh{display:inline-block;margin:.5rem .6rem 0;font-size:.9rem;color:#0A5CA8}
 """),
 ("pdfgrid", """
-.pstats{list-style:none;padding:0;margin:.4rem 0 1.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
-.pstats li{background:linear-gradient(160deg,#0A5CA8,#063E78);color:#CFE6FF;border-radius:1rem;padding:.7rem .4rem;text-align:center;font-size:.85rem;font-weight:600}
-.pstats b{display:block;color:#fff;font-size:1.5rem;line-height:1.1}
-.prec h2,.pcat h2{font-size:1.35rem;margin:1.4rem 0 .7rem}
-.pdfgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.75rem}
-.pc{display:flex;flex-direction:column;gap:.6rem;background:#fff;border:1px solid #DCEAF6;border-radius:1.2rem;padding:.8rem;box-shadow:0 8px 22px -16px rgba(10,60,110,.5)}
-.pc .pct{display:flex;gap:.8rem;align-items:flex-start}
-.pc .th{flex:none;width:5.6rem;aspect-ratio:4/3;border-radius:.6rem;overflow:hidden;border:1px solid #E3EDF6;background:#F7FAFD}
-.pc .th img{width:100%;height:100%;object-fit:cover;display:block}
-.pc .pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25rem}
-.pc h3{font-size:1.15rem;margin:0;line-height:1.25}.pc h3 a{color:#0B2E4F;text-decoration:none}
-.pc .pm{margin:0;font-size:.85rem;color:#4A6279}
-.pc .ns{display:flex;gap:.3rem;background:#EEF5FB;border-radius:.8rem;padding:.25rem}
-.pc .ns button{flex:1;min-block-size:2.4rem;border:0;border-radius:.6rem;background:transparent;color:#2F5677;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}
-.pc .ns button[aria-checked="true"]{background:#fff;color:#0A5CA8;box-shadow:0 1px 4px rgba(10,60,110,.18)}
-.pc .n1{margin:0;font-size:.88rem;font-weight:700;color:#2F5677;background:#EEF5FB;border-radius:.8rem;padding:.55rem .8rem;text-align:center}
-.pc .pa{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.pc .pa a{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-block-size:3rem;border-radius:.9rem;font-weight:800;font-size:1rem;text-decoration:none}
-.pc .pa .pd{background:linear-gradient(135deg,#1478D2,#0A5CA8);color:#fff;box-shadow:0 6px 14px -8px rgba(10,92,168,.8)}
-.pc .pa .pp{background:#fff;color:#0A5CA8;border:1.5px solid #9CC6EE}
-.pc.big{background:linear-gradient(160deg,#F4FAFF,#E3F1FC);border-color:#B9DAF3}.pc.big .ns{background:#fff}
+.pstats{margin:-.2rem 0 .8rem;color:#4A6279;font-size:.95rem}
+.prec h2,.pcat h2{font-size:1.2rem;margin:1.6rem 0 .6rem;color:#0B2E4F}
+.pdfgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:.6rem}
+@media (min-width:760px){.pdfgrid{grid-template-columns:1fr 1fr}}
+.pc{background:#fff;border:1px solid #E1EAF2;border-radius:1rem;padding:.85rem .95rem .9rem;display:flex;flex-direction:column;gap:.15rem}
+.pc h3{font-size:1.1rem;margin:0;line-height:1.3}.pc h3 a{color:#0B2E4F;text-decoration:none}
+.pc .pm{margin:0 0 .55rem;font-size:.85rem;color:#6A7F92}
+.pc .pa{display:flex;gap:.45rem;align-items:stretch}
+.pc .ns{flex:0 0 36%;min-width:0;min-block-size:2.75rem;border:1px solid #D5E2EE;border-radius:.75rem;background:#F7FAFD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234A6279' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left .5rem center;color:#0B2E4F;font:inherit;font-weight:700;font-size:.86rem;padding:0 .5rem 0 1.4rem;-webkit-appearance:none;appearance:none}
+.pc .pa a{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-block-size:2.75rem;border-radius:.75rem;font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.pc .pa .pd{background:#0A5CA8;color:#fff}
+.pc .pa .pp{background:#fff;color:#0A5CA8;border:1px solid #C9DCEC}
+.pc .pa svg{width:18px;height:18px}
+.pc.big{border-color:#C9DFF2;background:#F7FBFF}
 .pdfgrid li[hidden],.pcat[hidden]{display:none}
-.pc .dn{font-size:.82rem;color:#6B4A00;font-weight:700}
-.pdftop{margin:1.2rem 0 .4rem}.pdftop h2{font-size:1.35rem;margin:0 0 .6rem}
-.pdftop ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
-.pdftop li{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;border-radius:1rem;background:linear-gradient(135deg,#FFF6D6,#FFE9A8);border:1px solid #F2D27A}
-.pdftop li .md{font-size:1.9rem;line-height:1}.pdftop li a{color:#3A2A00;font-weight:800;text-decoration:none;font-size:1.08rem}
-.pdftop li small{display:block;color:#6B4A00;font-weight:600;font-size:.85rem}
-.pdftools{position:sticky;top:0;z-index:5;background:#fff;margin:1.4rem -.25rem 0;padding:.6rem .25rem;display:flex;flex-direction:column;gap:.5rem;border-bottom:1px solid #E3EDF6}
-.pdftools input{min-block-size:3rem;border-radius:999px;border:2px solid #9CC6EE;padding-inline:1.2rem;font:inherit;font-size:1.02rem;background:#fff;color:#0B2E4F}
-.pdftools .nf,.pdftools .pjump{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.pdftop{margin:1.2rem 0 .4rem}.pdftop h2{font-size:1.2rem;margin:0 0 .6rem}
+.pdftop ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem}
+.pdftop li{display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;border-radius:1rem;background:#fff;border:1px solid #E1EAF2}
+.pdftop li .md{font-size:1.6rem;line-height:1}.pdftop li a{color:#0B2E4F;font-weight:800;text-decoration:none}
+.pdftop li small{display:block;color:#6A7F92;font-weight:600;font-size:.85rem}
+.pdftools{position:sticky;top:0;z-index:5;background:#fff;margin:1.2rem -.25rem 0;padding:.55rem .25rem;display:flex;flex-direction:column;gap:.45rem;border-bottom:1px solid #EEF3F8}
+.pdftools input{min-block-size:2.9rem;border-radius:999px;border:1px solid #C9DCEC;padding-inline:1.1rem;font:inherit;font-size:1rem;background:#F7FAFD;color:#0B2E4F}
+.pdftools .nf,.pdftools .pjump{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .pdftools .nf::-webkit-scrollbar,.pdftools .pjump::-webkit-scrollbar{display:none}
-.pdftools button{flex:none;min-block-size:2.5rem;padding:0 .9rem;border-radius:999px;border:1px solid #C9DCEC;background:#fff;color:#0B2E4F;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
-.pdftools button[aria-pressed="true"]{background:#0A5CA8;color:#fff;border-color:#0A5CA8}
-.pdftools .pjump a{flex:none;display:inline-flex;align-items:center;min-block-size:2.25rem;padding:0 .8rem;border-radius:999px;background:#F2F8FD;color:#0A5CA8;font-weight:700;font-size:.88rem;text-decoration:none}
-.pcat{scroll-margin-top:11rem}
+.pdftools button{flex:none;min-block-size:2.4rem;padding:0 .85rem;border-radius:999px;border:1px solid #D5E2EE;background:#fff;color:#2F4A63;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+.pdftools button[aria-pressed="true"]{background:#0B2E4F;color:#fff;border-color:#0B2E4F}
+.pdftools .pjump a{flex:none;display:inline-flex;align-items:center;min-block-size:2.2rem;padding:0 .2rem;margin-inline-end:.7rem;color:#0A5CA8;font-weight:700;font-size:.9rem;text-decoration:none}
+.pcat{scroll-margin-top:10rem}
 .pdfnone{color:#4A6279}
-html[data-theme=dark] .pdftop .md,html[data-theme=dark] .pc .th img,html[data-theme=dark] .pcat h2 span,html[data-theme=dark] .prec h2{filter:invert(1) hue-rotate(180deg)}
-@media (max-width:420px){.pstats b{font-size:1.25rem}.pc .th{width:5rem}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html[data-theme=dark] .pdftop .md{filter:invert(1) hue-rotate(180deg)}
 .pguide{margin:-.4rem 0 1rem;scroll-margin-top:1rem}
 .pguide>summary.gs{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;list-style:none;min-block-size:2.5rem;padding:0 .9rem;border-radius:999px;background:#F2F8FD;border:1px solid #D3E6F5;color:#0A5CA8;font-weight:700;font-size:.92rem}
 .pguide>summary.gs::-webkit-details-marker{display:none}
@@ -2575,40 +2567,31 @@ def _pdf_card(it, big=False, note=""):
     vs = [v for v in it["versions"] if v["path"] in PDF_FOR]
     if not vs: return ""
     v0 = vs[0]
-    first = v0["file"]
-    pages = PDF_META.get(first, {}).get("pages")
-    pg = f'{pages} עמודים' if pages and pages > 1 else 'עמוד אחד' if pages else ''
+    pages = PDF_META.get(v0["file"], {}).get("pages")
+    facts = [note, f'{pages} עמודים' if pages and pages > 1 else 'עמוד אחד' if pages else '']
+    if len(vs) == 1: facts.append(f'נוסח {v0["nusach"]}' if v0["nusach"] else 'לכל הנוסחים')
     _pdf_seq[0] += 1
-    g = f"n{_pdf_seq[0]}"
-    # one choice of nusach drives both buttons; a prayer with one nusach just says which
+    sel = ""
     if len(vs) > 1:
-        pick = ('<div class="ns" role="radiogroup" aria-label="בחירת נוסח">' + "".join(
-            f'<button type="button" role="radio" aria-checked="{"true" if k == 0 else "false"}" data-file="{v["file"]}" data-path="{v["path"]}" data-nus="{v["nusach"]}">{v["nusach"] or "נוסח"}</button>'
-            for k, v in enumerate(vs)) + '</div>')
-    else:
-        pick = f'<p class="n1">{"נוסח " + v0["nusach"] if v0["nusach"] else "לכל הנוסחים"}</p>'
-    btns = (f'<div class="pa"><a class="pp" href="{v0["path"]}?print=1" target="_blank" rel="noopener" data-print>{IC_PRINT2}<span>הדפסה</span></a>'
-            f'<a class="pd" href="/pdf/{first}.pdf" download data-pdf>{IC_DL}<span>הורדה</span></a></div>')
-    thumb = f'<img src="/pdf/thumbs/{first}.webp?v=1" width="240" height="180" loading="lazy" alt="העמוד הראשון של {esc(it["name"])}">' if first in PDF_META else ""
-    files = " ".join(v["file"] for v in vs)
-    return (f'<li class="pc{" big" if big else ""}" data-q="{esc(it["name"])}" data-n="{esc(" ".join(v["nusach"] for v in vs))}" data-files="{files}">'
-            f'<div class="pct"><div class="th">{thumb}</div><div class="pb"><h3><a href="{v0["path"]}">{esc(it["name"])}</a></h3>'
-            f'<p class="pm">{esc(note) + " · " if note else ""}{pg}</p><span class="dn" hidden></span></div></div>{pick}{btns}</li>')
+        sel = (f'<label class="sr" for="ns{_pdf_seq[0]}">נוסח</label><select class="ns" id="ns{_pdf_seq[0]}">' + "".join(
+            f'<option value="{v["file"]}" data-path="{v["path"]}" data-nus="{v["nusach"]}">{v["nusach"]}</option>' for v in vs) + '</select>')
+    row = (f'<div class="pa">{sel}<a class="pp" href="{v0["path"]}?print=1" target="_blank" rel="noopener" data-print>{IC_PRINT2}<span>הדפסה</span></a>'
+           f'<a class="pd" href="/pdf/{v0["file"]}.pdf" download data-pdf>{IC_DL}<span>הורדה</span></a></div>')
+    return (f'<li class="pc{" big" if big else ""}" data-q="{esc(it["name"])}" data-n="{esc(" ".join(v["nusach"] for v in vs))}" data-files="{" ".join(v["file"] for v in vs)}">'
+            f'<h3><a href="{v0["path"]}">{esc(it["name"])}</a></h3><p class="pm">{" · ".join(esc(x) for x in facts if x)}<span class="dn" hidden></span></p>{row}</li>')
 
 _PDF_BY_PATH = {it["versions"][0]["path"]: it for it in PDF_LIST}
 _PDF_REC = [("/birkat-hamazon/", "אחרי כל ארוחה עם לחם"), ("/tefilat-haderech/", "לתיק, לרכב ולנסיעה"), ("/perek-shira/", "לאמירה 40 יום")]
 _n_files = sum(1 for it in PDF_LIST for v in it["versions"] if v["path"] in PDF_FOR)
 _n_items = sum(1 for it in PDF_LIST if any(v["path"] in PDF_FOR for v in it["versions"]))
 _sections = "".join(
-    f'<section class="pcat" id="{_PDF_CAT_ID[c]}"><h2><span aria-hidden="true">{_PDF_CAT_ICON[c]}</span> {c}</h2><ul class="pdfgrid">'
+    f'<section class="pcat" id="{_PDF_CAT_ID[c]}"><h2>{c}</h2><ul class="pdfgrid">'
     + "".join(_pdf_card(it) for it in PDF_LIST if it["cat"] == c) + '</ul></section>' for c in _PDF_CATS)
 PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.getElementById('pdfq'),N='',none=document.getElementById('pdfnone');"
-          "function pick(b){var c=b.closest('.pc');c.querySelectorAll('.ns button').forEach(function(x){x.setAttribute('aria-checked',x===b)});"
-          "c.querySelector('.pd').href='/pdf/'+b.dataset.file+'.pdf';c.querySelector('.pp').href=b.dataset.path+'?print=1';"
-          "var im=c.querySelector('.th img');if(im)im.src='/pdf/thumbs/'+b.dataset.file+'.webp?v=1'}"
-          "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ns button');if(b)pick(b)});"
+          "function pick(sel){var o=sel.options[sel.selectedIndex],c=sel.closest('.pc');c.querySelector('.pd').href='/pdf/'+o.value+'.pdf';c.querySelector('.pp').href=o.dataset.path+'?print=1'}"
+          "document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('ns'))pick(e.target)});"
           "function f(){var q=(Q.value||'').trim(),k=0;L.forEach(function(li){var show=(!q||li.dataset.q.indexOf(q)>-1)&&(!N||li.dataset.n.indexOf(N)>-1||!li.dataset.n.trim());li.hidden=!show;if(show)k++;"
-          "if(N){var b=li.querySelector('.ns button[data-nus=\"'+N+'\"]');if(b)pick(b)}});"
+          "var sel=li.querySelector('select.ns');if(N&&sel){for(var i=0;i<sel.options.length;i++)if(sel.options[i].dataset.nus===N){sel.selectedIndex=i;pick(sel)}}});"
           "document.querySelectorAll('.pcat').forEach(function(s){s.hidden=!s.querySelector('.pc:not([hidden])')});none.hidden=k>0}"
           "Q.addEventListener('input',f);document.querySelectorAll('[data-nf]').forEach(function(b){b.addEventListener('click',function(){N=b.dataset.nf;document.querySelectorAll('[data-nf]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f()})});"
           # a download is counted once per file per visit
@@ -2617,7 +2600,7 @@ PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.g
           # the counts, and the three most downloaded, appear only once the numbers are real enough to show
           "fetch('/api/views?list=pdf').then(function(r){return r.json()}).then(function(d){var c={};(d.rows||[]).forEach(function(r){c[r.p.slice(5,-1)]=r.n});var tot=[];"
           "L.forEach(function(li){var s=0;li.dataset.files.split(' ').forEach(function(x){s+=c[x]||0});"
-          "if(s>=MIN){var e=li.querySelector('.dn');e.textContent='הורד '+s.toLocaleString('he-IL')+' פעמים';e.hidden=false}tot.push([s,li])});"
+          "if(s>=MIN){var e=li.querySelector('.dn');e.textContent=' · הורד '+s.toLocaleString('he-IL')+' פעמים';e.hidden=false}tot.push([s,li])});"
           "tot.sort(function(a,b){return b[0]-a[0]});if(tot.length>2&&tot[2][0]>=MIN){var ol=document.querySelector('#pdfpop ol'),md=['🥇','🥈','🥉'];ol.textContent='';"
           "tot.slice(0,3).forEach(function(t,i){var h=t[1].querySelector('h3 a'),li=document.createElement('li');li.innerHTML='<span class=\"md\" aria-hidden=\"true\">'+md[i]+'</span><span><a></a><small></small></span>';"
           "var a=li.querySelector('a');a.href=h.getAttribute('href');a.textContent=h.textContent;li.querySelector('small').textContent='הורד '+t[0].toLocaleString('he-IL')+' פעמים';ol.appendChild(li)});document.getElementById('pdfpop').hidden=false}}).catch(function(){})})()").replace('MIN', '25')
@@ -2638,8 +2621,8 @@ _GUIDE = ('<details class="pguide" id="eich-shomrim"><summary class="gs">📱 א
           '<li>לוחצים על <b>הורדה</b>. הקובץ נשמר בתיקייה <b>הורדות</b>.</li>'
           '<li>פותחים אותו ולוחצים Ctrl+P (במק: Cmd+P) כדי להדפיס.</li></ol></details></div></details>')
 _GUIDE_JS = "(function(){var u=navigator.userAgent,o=/iPhone|iPad|iPod|Macintosh.*Mobile/.test(u)?'ios':/Android/.test(u)?'android':'pc';var d=document.querySelector('.pguide [data-os=\"'+o+'\"]');if(d)d.open=true;var g=document.getElementById('eich-shomrim');if(g&&location.hash==='#eich-shomrim')g.open=true})();"
-pdfhub = (f'<ul class="pstats"><li><b>{_n_items}</b>תפילות</li><li><b>{_n_files}</b>קבצים</li><li><b>3</b>נוסחים</li><li><b>A4</b>בניקוד מלא</li></ul>' + _GUIDE +
-          '<section class="prec"><h2>⭐ המומלצים שלנו</h2><ul class="pdfgrid">'
+pdfhub = (f'<p class="pstats">{_n_items} תפילות · {_n_files} קבצים · בניקוד מלא, בגודל A4</p>' + _GUIDE +
+          '<section class="prec"><h2>המומלצים שלנו</h2><ul class="pdfgrid">'
           + "".join(_pdf_card(_PDF_BY_PATH[p], big=True, note=n) for p, n in _PDF_REC if p in _PDF_BY_PATH) + '</ul></section>'
           '<section class="pdftop" id="pdfpop" hidden><h2>הכי מורידים</h2><ol></ol></section>'
           '<div class="pdftools"><input id="pdfq" type="search" placeholder="חיפוש תפילה, למשל ברכת המזון" aria-label="חיפוש תפילה ברשימה">'

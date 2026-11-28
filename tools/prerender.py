@@ -185,17 +185,23 @@ CSS_BLOCKS = [
 .pstats b{display:block;color:#fff;font-size:1.5rem;line-height:1.1}
 .prec h2,.pcat h2{font-size:1.35rem;margin:1.4rem 0 .7rem}
 .pdfgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.75rem}
-.pc{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border:1px solid #DCEAF6;border-radius:1.1rem;padding:.75rem;box-shadow:0 6px 18px -14px rgba(10,60,110,.45)}
-.pc .th{flex:none;width:6.2rem;aspect-ratio:4/3;border-radius:.6rem;overflow:hidden;border:1px solid #E3EDF6;background:#F7FAFD}
+.pc{display:flex;flex-direction:column;gap:.6rem;background:#fff;border:1px solid #DCEAF6;border-radius:1.2rem;padding:.8rem;box-shadow:0 8px 22px -16px rgba(10,60,110,.5)}
+.pc .pct{display:flex;gap:.8rem;align-items:flex-start}
+.pc .th{flex:none;width:5.6rem;aspect-ratio:4/3;border-radius:.6rem;overflow:hidden;border:1px solid #E3EDF6;background:#F7FAFD}
 .pc .th img{width:100%;height:100%;object-fit:cover;display:block}
-.pc .pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem}
-.pc h3{font-size:1.1rem;margin:0;line-height:1.25}.pc h3 a{color:#0B2E4F;text-decoration:none}
+.pc .pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25rem}
+.pc h3{font-size:1.15rem;margin:0;line-height:1.25}.pc h3 a{color:#0B2E4F;text-decoration:none}
 .pc .pm{margin:0;font-size:.85rem;color:#4A6279}
-.pc .pv{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.15rem}
-.pc .pv a{display:inline-flex;align-items:center;gap:.3rem;min-block-size:2.5rem;padding:0 .75rem;border-radius:.7rem;background:#0A5CA8;color:#fff;font-weight:700;font-size:.88rem;text-decoration:none}
-.pc .pv a:only-child{padding:0 1rem}
-.pc.big{background:linear-gradient(160deg,#F4FAFF,#E3F1FC);border-color:#B9DAF3}.pc.big .th{width:7.4rem}
-.pdfgrid li[hidden],.pc .pv a[hidden],.pcat[hidden]{display:none}
+.pc .ns{display:flex;gap:.3rem;background:#EEF5FB;border-radius:.8rem;padding:.25rem}
+.pc .ns button{flex:1;min-block-size:2.4rem;border:0;border-radius:.6rem;background:transparent;color:#2F5677;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.pc .ns button[aria-checked="true"]{background:#fff;color:#0A5CA8;box-shadow:0 1px 4px rgba(10,60,110,.18)}
+.pc .n1{margin:0;font-size:.88rem;font-weight:700;color:#2F5677;background:#EEF5FB;border-radius:.8rem;padding:.55rem .8rem;text-align:center}
+.pc .pa{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.pc .pa a{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-block-size:3rem;border-radius:.9rem;font-weight:800;font-size:1rem;text-decoration:none}
+.pc .pa .pd{background:linear-gradient(135deg,#1478D2,#0A5CA8);color:#fff;box-shadow:0 6px 14px -8px rgba(10,92,168,.8)}
+.pc .pa .pp{background:#fff;color:#0A5CA8;border:1.5px solid #9CC6EE}
+.pc.big{background:linear-gradient(160deg,#F4FAFF,#E3F1FC);border-color:#B9DAF3}.pc.big .ns{background:#fff}
+.pdfgrid li[hidden],.pcat[hidden]{display:none}
 .pc .dn{font-size:.82rem;color:#6B4A00;font-weight:700}
 .pdftop{margin:1.2rem 0 .4rem}.pdftop h2{font-size:1.35rem;margin:0 0 .6rem}
 .pdftop ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
@@ -212,7 +218,7 @@ CSS_BLOCKS = [
 .pcat{scroll-margin-top:11rem}
 .pdfnone{color:#4A6279}
 html[data-theme=dark] .pdftop .md,html[data-theme=dark] .pc .th img,html[data-theme=dark] .pcat h2 span,html[data-theme=dark] .prec h2{filter:invert(1) hue-rotate(180deg)}
-@media (max-width:420px){.pstats b{font-size:1.25rem}.pc .th{width:5.2rem}.pc.big .th{width:6rem}}
+@media (max-width:420px){.pstats b{font-size:1.25rem}.pc .th{width:5rem}}
 .pguide{background:#F2F8FD;border:1px solid #D3E6F5;border-radius:1.1rem;padding:.4rem 1rem .6rem;margin:0 0 1rem;scroll-margin-top:1rem}
 .pguide h2{font-size:1.15rem;margin:.6rem 0 .4rem}
 .pguide details{border-top:1px solid #DCEAF6}.pguide details:first-of-type{border-top:0}
@@ -655,6 +661,9 @@ PDF_FOR = {v['path']: v['file'] for it in PDF_LIST for v in it['versions'] if os
 IC_DL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'
 
 
+PRINT_Q_JS = "(function(){if(/[?&]print=1(&|$)/.test(location.search))addEventListener('load',function(){(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){setTimeout(function(){window.print()},300)})})})();"
+
+
 def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after="", before="", lead="", app_hash="",
          app_label="לפתיחה באפליקציה", h1_ctx="", ctx_out=False, hub=False, ld=None, prio="0.6", script="", notfound=False, canon_to=""):
     """text = the sacred text as an <article> body (reading pages); before/after = page chrome around it."""
@@ -695,7 +704,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
                 # what a printed copy or a saved PDF carries: the site's mark and address at the top, and the page address at the end
                 )
         printhead = f'<div class="printhead" aria-hidden="true"><div class="ph">{LOGO.replace("tfg", "tfgp")}<span>כל התפילות במקום אחד · tfilah.com</span></div></div>'
-        reading = (f'<div class="rgrid">{side}<div class="rmain"><article class="text" id="text">{text}</article>{FBL}<script>{JS_TOOLS}{JS_SIDE}{FBL_JS}</script><p class="printfoot" aria-hidden="true">הודפס מתוך תפילה · {url.replace("https://", "")}</p>{after}'
+        reading = (f'<div class="rgrid">{side}<div class="rmain"><article class="text" id="text">{text}</article>{FBL}<script>{JS_TOOLS}{JS_SIDE}{FBL_JS}{PRINT_Q_JS}</script><p class="printfoot" aria-hidden="true">הודפס מתוך תפילה · {url.replace("https://", "")}</p>{after}'
                    + (f'<p class="applink"><a href="/#{app_hash}">{esc(app_label)}</a></p>' if app_hash else "") + '</div></div>')
     applink = f'<p class="applink"><a href="/#{app_hash}">{esc(app_label)}</a></p>' if app_hash else ""
     body = f"""<a class="skip" href="#{'text' if text else 'main'}">{'דילוג לטקסט' if text else 'דילוג לתוכן'}</a>
@@ -2555,17 +2564,33 @@ _PDF_CATS = ["ברכות", "שבת", "תפילות היום", "חגים ומוע
 _PDF_CAT_ID = {"ברכות": "brachot", "שבת": "shabbat", "תפילות היום": "yomi", "חגים ומועדים": "chagim", "סגולות ובקשות": "segulot"}
 _PDF_CAT_ICON = {"ברכות": "🍞", "שבת": "🕯️", "תפילות היום": "🌅", "חגים ומועדים": "🕎", "סגולות ובקשות": "✨"}
 
+IC_PRINT2 = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg>')
+_NUS_ORDER = {"עדות המזרח": 0, "ספרד": 1, "אשכנז": 2, "": 3}
+_pdf_seq = [0]
 def _pdf_card(it, big=False, note=""):
     vs = [v for v in it["versions"] if v["path"] in PDF_FOR]
     if not vs: return ""
-    first = vs[0]["file"]
+    v0 = vs[0]
+    first = v0["file"]
     pages = PDF_META.get(first, {}).get("pages")
-    facts = [f'{pages} עמודים' if pages and pages > 1 else 'עמוד אחד' if pages else '', f'{len(vs)} נוסחים' if len(vs) > 1 else (f'נוסח {vs[0]["nusach"]}' if vs[0]["nusach"] else '')]
-    links = "".join(f'<a href="/pdf/{v["file"]}.pdf" data-nus="{v["nusach"]}" download data-pdf>{IC_DL}<span>{(v["nusach"] or "הורדה") if len(vs) > 1 else "הורדה"}</span></a>' for v in vs)
+    pg = f'{pages} עמודים' if pages and pages > 1 else 'עמוד אחד' if pages else ''
+    _pdf_seq[0] += 1
+    g = f"n{_pdf_seq[0]}"
+    # one choice of nusach drives both buttons; a prayer with one nusach just says which
+    if len(vs) > 1:
+        pick = ('<div class="ns" role="radiogroup" aria-label="בחירת נוסח">' + "".join(
+            f'<button type="button" role="radio" aria-checked="{"true" if k == 0 else "false"}" data-file="{v["file"]}" data-path="{v["path"]}" data-nus="{v["nusach"]}">{v["nusach"] or "נוסח"}</button>'
+            for k, v in enumerate(vs)) + '</div>')
+    else:
+        pick = f'<p class="n1">{"נוסח " + v0["nusach"] if v0["nusach"] else "לכל הנוסחים"}</p>'
+    btns = (f'<div class="pa"><a class="pp" href="{v0["path"]}?print=1" target="_blank" rel="noopener" data-print>{IC_PRINT2}<span>הדפסה</span></a>'
+            f'<a class="pd" href="/pdf/{first}.pdf" download data-pdf>{IC_DL}<span>הורדה</span></a></div>')
     thumb = f'<img src="/pdf/thumbs/{first}.webp?v=1" width="240" height="180" loading="lazy" alt="העמוד הראשון של {esc(it["name"])}">' if first in PDF_META else ""
-    return (f'<li class="pc{" big" if big else ""}" data-q="{esc(it["name"])}" data-n="{esc(" ".join(v["nusach"] for v in vs))}"><div class="th">{thumb}</div>'
-            f'<div class="pb"><h3><a href="{vs[0]["path"]}">{esc(it["name"])}</a></h3>'
-            f'<p class="pm">{esc(note) + " · " if note else ""}{" · ".join(x for x in facts if x)}</p><div class="pv">{links}</div><span class="dn" hidden></span></div></li>')
+    files = " ".join(v["file"] for v in vs)
+    return (f'<li class="pc{" big" if big else ""}" data-q="{esc(it["name"])}" data-n="{esc(" ".join(v["nusach"] for v in vs))}" data-files="{files}">'
+            f'<div class="pct"><div class="th">{thumb}</div><div class="pb"><h3><a href="{v0["path"]}">{esc(it["name"])}</a></h3>'
+            f'<p class="pm">{esc(note) + " · " if note else ""}{pg}</p><span class="dn" hidden></span></div></div>{pick}{btns}</li>')
 
 _PDF_BY_PATH = {it["versions"][0]["path"]: it for it in PDF_LIST}
 _PDF_REC = [("/birkat-hamazon/", "אחרי כל ארוחה עם לחם"), ("/tefilat-haderech/", "לתיק, לרכב ולנסיעה"), ("/perek-shira/", "לאמירה 40 יום")]
@@ -2575,8 +2600,12 @@ _sections = "".join(
     f'<section class="pcat" id="{_PDF_CAT_ID[c]}"><h2><span aria-hidden="true">{_PDF_CAT_ICON[c]}</span> {c}</h2><ul class="pdfgrid">'
     + "".join(_pdf_card(it) for it in PDF_LIST if it["cat"] == c) + '</ul></section>' for c in _PDF_CATS)
 PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.getElementById('pdfq'),N='',none=document.getElementById('pdfnone');"
+          "function pick(b){var c=b.closest('.pc');c.querySelectorAll('.ns button').forEach(function(x){x.setAttribute('aria-checked',x===b)});"
+          "c.querySelector('.pd').href='/pdf/'+b.dataset.file+'.pdf';c.querySelector('.pp').href=b.dataset.path+'?print=1';"
+          "var im=c.querySelector('.th img');if(im)im.src='/pdf/thumbs/'+b.dataset.file+'.webp?v=1'}"
+          "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ns button');if(b)pick(b)});"
           "function f(){var q=(Q.value||'').trim(),k=0;L.forEach(function(li){var show=(!q||li.dataset.q.indexOf(q)>-1)&&(!N||li.dataset.n.indexOf(N)>-1||!li.dataset.n.trim());li.hidden=!show;if(show)k++;"
-          "li.querySelectorAll('.pv a').forEach(function(a){a.hidden=!!N&&a.dataset.nus!==''&&a.dataset.nus!==N})});"
+          "if(N){var b=li.querySelector('.ns button[data-nus=\"'+N+'\"]');if(b)pick(b)}});"
           "document.querySelectorAll('.pcat').forEach(function(s){s.hidden=!s.querySelector('.pc:not([hidden])')});none.hidden=k>0}"
           "Q.addEventListener('input',f);document.querySelectorAll('[data-nf]').forEach(function(b){b.addEventListener('click',function(){N=b.dataset.nf;document.querySelectorAll('[data-nf]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f()})});"
           # a download is counted once per file per visit
@@ -2584,21 +2613,21 @@ PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.g
           "try{fetch('/api/views',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:'/pdf/'+m[1]+'/'}),keepalive:true})}catch(x){}});"
           # the counts, and the three most downloaded, appear only once the numbers are real enough to show
           "fetch('/api/views?list=pdf').then(function(r){return r.json()}).then(function(d){var c={};(d.rows||[]).forEach(function(r){c[r.p.slice(5,-1)]=r.n});var tot=[];"
-          "L.forEach(function(li){var s=0;li.querySelectorAll('.pv a').forEach(function(a){var m=a.getAttribute('href').match(/^\\/pdf\\/([a-z0-9-]+)\\.pdf/);if(m)s+=c[m[1]]||0});"
+          "L.forEach(function(li){var s=0;li.dataset.files.split(' ').forEach(function(x){s+=c[x]||0});"
           "if(s>=MIN){var e=li.querySelector('.dn');e.textContent='הורד '+s.toLocaleString('he-IL')+' פעמים';e.hidden=false}tot.push([s,li])});"
           "tot.sort(function(a,b){return b[0]-a[0]});if(tot.length>2&&tot[2][0]>=MIN){var ol=document.querySelector('#pdfpop ol'),md=['🥇','🥈','🥉'];ol.textContent='';"
           "tot.slice(0,3).forEach(function(t,i){var h=t[1].querySelector('h3 a'),li=document.createElement('li');li.innerHTML='<span class=\"md\" aria-hidden=\"true\">'+md[i]+'</span><span><a></a><small></small></span>';"
           "var a=li.querySelector('a');a.href=h.getAttribute('href');a.textContent=h.textContent;li.querySelector('small').textContent='הורד '+t[0].toLocaleString('he-IL')+' פעמים';ol.appendChild(li)});document.getElementById('pdfpop').hidden=false}}).catch(function(){})})()").replace('MIN', '25')
 _GUIDE = ('<section class="pguide" id="eich-shomrim"><h2>📱 איך שומרים את הקובץ בטלפון</h2>'
           '<details data-os="ios"><summary>באייפון</summary><ol>'
-          '<li>לוחצים על <b>הורדה</b> או על הנוסח שרוצים.</li>'
+          '<li>בוחרים נוסח ולוחצים על <b>הורדה</b>.</li>'
           '<li>מופיעה שאלה אם להוריד את הקובץ. לוחצים <b>הורד</b> (ולא ”הצג”).</li>'
           '<li>בשורת הכתובת מופיע סמל של עיגול עם חץ <svg class="gi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v9M8 12l4 4 4-4"/></svg>. לוחצים עליו, ואז על שם הקובץ. התפילה נפתחת.</li>'
           '<li>כדי להדפיס: לוחצים על כפתור השיתוף <svg class="gi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> ובוחרים <b>הדפסה</b>.</li>'
           '<li>כדי שהתפילה תהיה תמיד בטלפון: בכפתור השיתוף בוחרים <b>ספרים</b>. מעכשיו היא מחכה באפליקציית ספרים, גם בלי אינטרנט.</li>'
           '</ol><p class="gn">הקבצים שהורדתם נשמרים גם באפליקציית <b>קבצים</b>, בתיקייה <b>הורדות</b>.</p></details>'
           '<details data-os="android"><summary>באנדרואיד</summary><ol>'
-          '<li>לוחצים על <b>הורדה</b> או על הנוסח שרוצים. הקובץ יורד מיד.</li>'
+          '<li>בוחרים נוסח ולוחצים על <b>הורדה</b>. הקובץ יורד מיד.</li>'
           '<li>למטה מופיעה הודעה שההורדה הסתיימה. לוחצים <b>פתיחה</b>, והתפילה נפתחת.</li>'
           '<li>כדי להדפיס: בתפריט של שלוש הנקודות בוחרים <b>הדפסה</b>.</li>'
           '</ol><p class="gn">הקבצים נשמרים בתיקייה <b>הורדות</b>, ואפשר למצוא אותם שם בכל רגע, גם בלי אינטרנט.</p></details>'
@@ -2616,7 +2645,7 @@ pdfhub = (f'<ul class="pstats"><li><b>{_n_items}</b>תפילות</li><li><b>{_n_
           '<nav class="pjump" aria-label="קטגוריות">' + "".join(f'<a href="#{_PDF_CAT_ID[c]}">{c}</a>' for c in _PDF_CATS) + '</nav></div>'
           + _sections +
           '<p class="pdfnone" id="pdfnone" hidden>לא מצאנו תפילה בשם הזה. <a href="/siddur/">לסידור המלא</a></p>'
-          '<div class="prose"><h2>איך מדפיסים</h2><p>לוחצים על ”הורדה” או על הנוסח הרצוי, והקובץ יורד למכשיר. פותחים אותו ובוחרים הדפסה. '
+          '<div class="prose"><h2>איך מדפיסים</h2><p>בוחרים נוסח ולוחצים על ”הדפסה”. התפילה נפתחת וחלון ההדפסה עולה מיד. רוצים לשמור את הקובץ? לוחצים על ”הורדה”. '
           'כל תפילה אחרת באתר אפשר להדפיס או לשמור כ-PDF מכפתור ”הדפסה” שבדף שלה.</p>'
           '<h2>האם הנוסח בקבצים מדויק?</h2><p>כל קובץ מודפס מהדף של התפילה באתר, כך שהנוסח בקובץ זהה תמיד לנוסח באתר. '
           'הטקסטים לקוחים ממהדורות פתוחות, כמפורט בדף <a href="/odot/">אודות ומקורות</a>. מצאתם טעות? <a href="/odot/#taut" data-taut>דווחו לנו</a> ונתקן גם את הקובץ.</p>'

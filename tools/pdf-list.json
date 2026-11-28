@@ -1,0 +1,427 @@
+[
+ {
+  "name": "ברכת המזון",
+  "versions": [
+   {
+    "path": "/birkat-hamazon/",
+    "nusach": "עדות המזרח",
+    "file": "birkat-hamazon"
+   },
+   {
+    "path": "/birkat-hamazon/sefard/",
+    "nusach": "ספרד",
+    "file": "birkat-hamazon-sefard"
+   },
+   {
+    "path": "/birkat-hamazon/ashkenaz/",
+    "nusach": "אשכנז",
+    "file": "birkat-hamazon-ashkenaz"
+   }
+  ]
+ },
+ {
+  "name": "על המחיה",
+  "versions": [
+   {
+    "path": "/birkat-meein-shalosh/",
+    "nusach": "עדות המזרח",
+    "file": "birkat-meein-shalosh"
+   },
+   {
+    "path": "/bracha-acharona-meein-shalosh/",
+    "nusach": "ספרד",
+    "file": "bracha-acharona-meein-shalosh"
+   },
+   {
+    "path": "/al-hamichya/",
+    "nusach": "אשכנז",
+    "file": "al-hamichya"
+   }
+  ]
+ },
+ {
+  "name": "תפילת הדרך",
+  "versions": [
+   {
+    "path": "/tefilat-haderech/",
+    "nusach": "עדות המזרח",
+    "file": "tefilat-haderech"
+   },
+   {
+    "path": "/tefilat-haderech/sefard/",
+    "nusach": "ספרד",
+    "file": "tefilat-haderech-sefard"
+   },
+   {
+    "path": "/tefilat-haderech/ashkenaz/",
+    "nusach": "אשכנז",
+    "file": "tefilat-haderech-ashkenaz"
+   }
+  ]
+ },
+ {
+  "name": "אשר יצר",
+  "versions": [
+   {
+    "path": "/asher-yatzar/",
+    "nusach": "אשכנז",
+    "file": "asher-yatzar"
+   }
+  ]
+ },
+ {
+  "name": "קריאת שמע שעל המיטה",
+  "versions": [
+   {
+    "path": "/kriat-shema-sheal-hamita/",
+    "nusach": "עדות המזרח",
+    "file": "kriat-shema-sheal-hamita"
+   },
+   {
+    "path": "/kriat-shema-sheal-hamita/sefard/",
+    "nusach": "ספרד",
+    "file": "kriat-shema-sheal-hamita-sefard"
+   },
+   {
+    "path": "/kriat-shema-al-hamita/",
+    "nusach": "אשכנז",
+    "file": "kriat-shema-al-hamita"
+   }
+  ]
+ },
+ {
+  "name": "מודה אני",
+  "versions": [
+   {
+    "path": "/modeh-ani/",
+    "nusach": "עדות המזרח",
+    "file": "modeh-ani"
+   },
+   {
+    "path": "/modeh-ani/sefard/",
+    "nusach": "ספרד",
+    "file": "modeh-ani-sefard"
+   },
+   {
+    "path": "/modeh-ani/ashkenaz/",
+    "nusach": "אשכנז",
+    "file": "modeh-ani-ashkenaz"
+   }
+  ]
+ },
+ {
+  "name": "קידוש",
+  "versions": [
+   {
+    "path": "/kiddush-leil-shabbat/",
+    "nusach": "עדות המזרח",
+    "file": "kiddush-leil-shabbat"
+   },
+   {
+    "path": "/kiddush-leil-shabbat/sefard/",
+    "nusach": "ספרד",
+    "file": "kiddush-leil-shabbat-sefard"
+   },
+   {
+    "path": "/kiddush/",
+    "nusach": "אשכנז",
+    "file": "kiddush"
+   }
+  ]
+ },
+ {
+  "name": "הבדלה",
+  "versions": [
+   {
+    "path": "/seder-havdala/",
+    "nusach": "עדות המזרח",
+    "file": "seder-havdala"
+   },
+   {
+    "path": "/seder-havdala/sefard/",
+    "nusach": "ספרד",
+    "file": "seder-havdala-sefard"
+   },
+   {
+    "path": "/havdala/",
+    "nusach": "אשכנז",
+    "file": "havdala"
+   }
+  ]
+ },
+ {
+  "name": "שלום עליכם",
+  "versions": [
+   {
+    "path": "/shalom-aleichem/",
+    "nusach": "עדות המזרח",
+    "file": "shalom-aleichem"
+   },
+   {
+    "path": "/shalom-aleichem/sefard/",
+    "nusach": "ספרד",
+    "file": "shalom-aleichem-sefard"
+   },
+   {
+    "path": "/shalom-aleichem/ashkenaz/",
+    "nusach": "אשכנז",
+    "file": "shalom-aleichem-ashkenaz"
+   }
+  ]
+ },
+ {
+  "name": "אשת חיל",
+  "versions": [
+   {
+    "path": "/eshet-chayil/",
+    "nusach": "עדות המזרח",
+    "file": "eshet-chayil"
+   },
+   {
+    "path": "/eshet-chayil/sefard/",
+    "nusach": "ספרד",
+    "file": "eshet-chayil-sefard"
+   },
+   {
+    "path": "/eshet-chayil/ashkenaz/",
+    "nusach": "אשכנז",
+    "file": "eshet-chayil-ashkenaz"
+   }
+  ]
+ },
+ {
+  "name": "ברכת הלבנה",
+  "versions": [
+   {
+    "path": "/birkat-halevana/",
+    "nusach": "עדות המזרח",
+    "file": "birkat-halevana"
+   },
+   {
+    "path": "/kiddush-levana/",
+    "nusach": "ספרד",
+    "file": "kiddush-levana"
+   },
+   {
+    "path": "/birkat-halevana/ashkenaz/",
+    "nusach": "אשכנז",
+    "file": "birkat-halevana-ashkenaz"
+   }
+  ]
+ },
+ {
+  "name": "ברכות הדלקת נרות חנוכה",
+  "versions": [
+   {
+    "path": "/chanukah/",
+    "nusach": "עדות המזרח",
+    "file": "chanukah"
+   }
+  ]
+ },
+ {
+  "name": "ברכת כלה",
+  "versions": [
+   {
+    "path": "/birkat-kala/",
+    "nusach": "",
+    "file": "birkat-kala"
+   }
+  ]
+ },
+ {
+  "name": "פרק שירה",
+  "versions": [
+   {
+    "path": "/perek-shira/",
+    "nusach": "ספרד",
+    "file": "perek-shira"
+   }
+  ]
+ },
+ {
+  "name": "תיקון רחל",
+  "versions": [
+   {
+    "path": "/tikun-rachel/",
+    "nusach": "עדות המזרח",
+    "file": "tikun-rachel"
+   }
+  ]
+ },
+ {
+  "name": "נשמת כל חי",
+  "versions": [
+   {
+    "path": "/nishmat-kol-chai/mizrach/",
+    "nusach": "עדות המזרח",
+    "file": "nishmat-kol-chai-mizrach"
+   },
+   {
+    "path": "/nishmat-kol-chai/sefard/",
+    "nusach": "ספרד",
+    "file": "nishmat-kol-chai-sefard"
+   },
+   {
+    "path": "/nishmat-kol-chai/",
+    "nusach": "אשכנז",
+    "file": "nishmat-kol-chai"
+   }
+  ]
+ },
+ {
+  "name": "מזמור לתודה",
+  "versions": [
+   {
+    "path": "/mizmor-letoda/",
+    "nusach": "אשכנז",
+    "file": "mizmor-letoda"
+   }
+  ]
+ },
+ {
+  "name": "ספירת העומר",
+  "versions": [
+   {
+    "path": "/sefirat-haomer/",
+    "nusach": "עדות המזרח",
+    "file": "sefirat-haomer"
+   },
+   {
+    "path": "/sefirat-haomer/sefard/",
+    "nusach": "ספרד",
+    "file": "sefirat-haomer-sefard"
+   },
+   {
+    "path": "/sefirat-haomer/ashkenaz/",
+    "nusach": "אשכנז",
+    "file": "sefirat-haomer-ashkenaz"
+   }
+  ]
+ },
+ {
+  "name": "וידוי",
+  "versions": [
+   {
+    "path": "/vidui/",
+    "nusach": "עדות המזרח",
+    "file": "vidui"
+   }
+  ]
+ },
+ {
+  "name": "תפילת גשם",
+  "versions": [
+   {
+    "path": "/tefilat-geshem/",
+    "nusach": "אשכנז",
+    "file": "tefilat-geshem"
+   }
+  ]
+ },
+ {
+  "name": "תפילה על הפרנסה",
+  "versions": [
+   {
+    "path": "/tefila-al-haparnasa/",
+    "nusach": "ספרד",
+    "file": "tefila-al-haparnasa"
+   }
+  ]
+ },
+ {
+  "name": "סגולת רחל אמנו",
+  "versions": [
+   {
+    "path": "/segulat-rachel-imenu/",
+    "nusach": "",
+    "file": "segulat-rachel-imenu"
+   }
+  ]
+ },
+ {
+  "name": "אדון עולם",
+  "versions": [
+   {
+    "path": "/adon-olam/",
+    "nusach": "אשכנז",
+    "file": "adon-olam"
+   }
+  ]
+ },
+ {
+  "name": "יגדל",
+  "versions": [
+   {
+    "path": "/yigdal/",
+    "nusach": "אשכנז",
+    "file": "yigdal"
+   }
+  ]
+ },
+ {
+  "name": "עלינו",
+  "versions": [
+   {
+    "path": "/aleinu/",
+    "nusach": "עדות המזרח",
+    "file": "aleinu"
+   },
+   {
+    "path": "/aleinu/sefard/",
+    "nusach": "ספרד",
+    "file": "aleinu-sefard"
+   }
+  ]
+ },
+ {
+  "name": "תפילת שמונה עשרה",
+  "versions": [
+   {
+    "path": "/amida/",
+    "nusach": "עדות המזרח",
+    "file": "amida"
+   },
+   {
+    "path": "/amida/sefard/",
+    "nusach": "ספרד",
+    "file": "amida-sefard"
+   }
+  ]
+ },
+ {
+  "name": "תפילה לשלום מדינת ישראל",
+  "versions": [
+   {
+    "path": "/tefila-leshalom-medinat-yisrael/",
+    "nusach": "אשכנז",
+    "file": "tefila-leshalom-medinat-yisrael"
+   }
+  ]
+ },
+ {
+  "name": "שלשה עשר עיקרים",
+  "versions": [
+   {
+    "path": "/shlosha-asar-ikarim/",
+    "nusach": "עדות המזרח",
+    "file": "shlosha-asar-ikarim"
+   },
+   {
+    "path": "/shlosha-asar-ikarim/sefard/",
+    "nusach": "ספרד",
+    "file": "shlosha-asar-ikarim-sefard"
+   }
+  ]
+ },
+ {
+  "name": "תפילה קודם התפילה",
+  "versions": [
+   {
+    "path": "/tefila-kodem-hatefila/",
+    "nusach": "ספרד",
+    "file": "tefila-kodem-hatefila"
+   }
+  ]
+ }
+]

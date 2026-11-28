@@ -179,26 +179,39 @@ CSS_BLOCKS = [
 @media print{.pdfl{display:none}}
 """),
 ("pdfgrid", """
-.pdfgrid{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.75rem}
-.pdfgrid li{background:#F2F8FD;border:1px solid #DCEAF6;border-radius:1.1rem;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.6rem}
-.pdfgrid h2{font-size:1.2rem;margin:0}.pdfgrid h2 a{color:inherit;text-decoration:none}
-.pdfgrid .pv{display:flex;flex-wrap:wrap;gap:.4rem}
-.pdfgrid .pv a{display:inline-flex;align-items:center;gap:.35rem;min-block-size:2.6rem;padding:0 .9rem;border-radius:.75rem;background:#0A5CA8;color:#fff;font-weight:700;font-size:.92rem;text-decoration:none}
-.pdfgrid .pv a.one{background:#fff;color:#0A5CA8;border:1px solid #C9DCEC}
-.pdfgrid li[hidden],.pdfgrid .pv a[hidden]{display:none}
-.pdfgrid .dn{font-size:.85rem;color:#4A6279;font-weight:600}
-.pdftop{margin:1.2rem 0 .4rem}.pdftop h2{font-size:1.3rem;margin:0 0 .6rem}
+.pstats{list-style:none;padding:0;margin:.4rem 0 1.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.pstats li{background:linear-gradient(160deg,#0A5CA8,#063E78);color:#CFE6FF;border-radius:1rem;padding:.7rem .4rem;text-align:center;font-size:.85rem;font-weight:600}
+.pstats b{display:block;color:#fff;font-size:1.5rem;line-height:1.1}
+.prec h2,.pcat h2{font-size:1.35rem;margin:1.4rem 0 .7rem}
+.pdfgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.75rem}
+.pc{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border:1px solid #DCEAF6;border-radius:1.1rem;padding:.75rem;box-shadow:0 6px 18px -14px rgba(10,60,110,.45)}
+.pc .th{flex:none;width:6.2rem;aspect-ratio:4/3;border-radius:.6rem;overflow:hidden;border:1px solid #E3EDF6;background:#F7FAFD}
+.pc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem}
+.pc h3{font-size:1.1rem;margin:0;line-height:1.25}.pc h3 a{color:#0B2E4F;text-decoration:none}
+.pc .pm{margin:0;font-size:.85rem;color:#4A6279}
+.pc .pv{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.15rem}
+.pc .pv a{display:inline-flex;align-items:center;gap:.3rem;min-block-size:2.5rem;padding:0 .75rem;border-radius:.7rem;background:#0A5CA8;color:#fff;font-weight:700;font-size:.88rem;text-decoration:none}
+.pc .pv a:only-child{padding:0 1rem}
+.pc.big{background:linear-gradient(160deg,#F4FAFF,#E3F1FC);border-color:#B9DAF3}.pc.big .th{width:7.4rem}
+.pdfgrid li[hidden],.pc .pv a[hidden],.pcat[hidden]{display:none}
+.pc .dn{font-size:.82rem;color:#6B4A00;font-weight:700}
+.pdftop{margin:1.2rem 0 .4rem}.pdftop h2{font-size:1.35rem;margin:0 0 .6rem}
 .pdftop ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
 .pdftop li{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;border-radius:1rem;background:linear-gradient(135deg,#FFF6D6,#FFE9A8);border:1px solid #F2D27A}
 .pdftop li .md{font-size:1.9rem;line-height:1}.pdftop li a{color:#3A2A00;font-weight:800;text-decoration:none;font-size:1.08rem}
 .pdftop li small{display:block;color:#6B4A00;font-weight:600;font-size:.85rem}
-.pdftop.rec li{background:linear-gradient(135deg,#E8F4FD,#D3EAFB);border-color:#B5D8F3}.pdftop.rec li a{color:#0B2E4F}.pdftop.rec li small{color:#2F5677}
-.pdftools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1.2rem 0 .2rem}
-.pdftools input{flex:1 1 14rem;min-block-size:3rem;border-radius:999px;border:2px solid #9CC6EE;padding-inline:1.2rem;font:inherit;font-size:1.05rem;background:#fff;color:#0B2E4F}
-.pdftools button{min-block-size:2.75rem;padding:0 1rem;border-radius:999px;border:1px solid #C9DCEC;background:#fff;color:#0B2E4F;font:inherit;font-weight:700;cursor:pointer}
+.pdftools{position:sticky;top:0;z-index:5;background:#fff;margin:1.4rem -.25rem 0;padding:.6rem .25rem;display:flex;flex-direction:column;gap:.5rem;border-bottom:1px solid #E3EDF6}
+.pdftools input{min-block-size:3rem;border-radius:999px;border:2px solid #9CC6EE;padding-inline:1.2rem;font:inherit;font-size:1.02rem;background:#fff;color:#0B2E4F}
+.pdftools .nf,.pdftools .pjump{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.pdftools .nf::-webkit-scrollbar,.pdftools .pjump::-webkit-scrollbar{display:none}
+.pdftools button{flex:none;min-block-size:2.5rem;padding:0 .9rem;border-radius:999px;border:1px solid #C9DCEC;background:#fff;color:#0B2E4F;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 .pdftools button[aria-pressed="true"]{background:#0A5CA8;color:#fff;border-color:#0A5CA8}
+.pdftools .pjump a{flex:none;display:inline-flex;align-items:center;min-block-size:2.25rem;padding:0 .8rem;border-radius:999px;background:#F2F8FD;color:#0A5CA8;font-weight:700;font-size:.88rem;text-decoration:none}
+.pcat{scroll-margin-top:11rem}
 .pdfnone{color:#4A6279}
-html[data-theme=dark] .pdftop .md{filter:invert(1) hue-rotate(180deg)}
+html[data-theme=dark] .pdftop .md,html[data-theme=dark] .pc .th img,html[data-theme=dark] .pcat h2 span,html[data-theme=dark] .prec h2{filter:invert(1) hue-rotate(180deg)}
+@media (max-width:420px){.pstats b{font-size:1.25rem}.pc .th{width:5.2rem}.pc.big .th{width:6rem}}
 """),
 ("stkgrid", """
 .stkgrid{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.75rem}
@@ -682,7 +695,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
 {NAV}<button class="dkt" type="button" data-dark aria-pressed="false" aria-label="מצב לילה"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></header>
 <main id="main">{printhead if text else ''}<div class="rhead"><nav class="crumbs" aria-label="מיקום באתר">{crumb_html}</nav><h1>{h1_html}</h1>{ctx_under}{f'<p class="meta">{meta}</p>' if meta else ''}{f'<p class="lead">{esc(lead)}</p>' if lead else ''}</div>{reading if text else before + after + applink}</main>
 <footer class="sitefoot"><div class="in"><div class="fcols"><div class="fbrand"><a class="flogo" href="/" aria-label="תפילה, לדף הבית">{LOGO}</a><b>תפילה · Tfilah.com</b><p>כל התפילות. במקום אחד.</p><div class="fbtns"><a class="fshare" data-share-site href="https://wa.me/?text=%D7%AA%D7%A4%D7%99%D7%9C%D7%94%3A%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%AA%D7%A4%D7%99%D7%9C%D7%94%2C%20%D7%A1%D7%A4%D7%A8%20%D7%AA%D7%94%D7%99%D7%9C%D7%99%D7%9D%2C%20%D7%A7%D7%A8%D7%99%D7%90%D7%94%20%D7%9E%D7%A9%D7%95%D7%AA%D7%A4%D7%AA%20%D7%95%D7%96%D7%9E%D7%A0%D7%99%20%D7%A9%D7%91%D7%AA.%20%D7%9B%D7%9C%20%D7%94%D7%AA%D7%A4%D7%99%D7%9C%D7%95%D7%AA%20%D7%91%D7%9E%D7%A7%D7%95%D7%9D%20%D7%90%D7%97%D7%93%20%F0%9F%99%8F%0Ahttps%3A//tfilah.com/%3Futm_source%3Dshare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>שתפו את האתר לזיכוי הרבים</a><a class="ffb" href="https://www.facebook.com/tfilahcom" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>עקבו אחרינו בפייסבוק</a></div></div>
-<nav aria-label="ניווט באתר"><a href="/siddur/">סידור תפילה</a><a href="/tehillim/">ספר תהילים</a><a href="/kelim/shem/">תהילים לפי שם</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/pdf/">תפילות להדפסה</a><a href="/stickers/">סטיקרים לוואטסאפ</a></nav>
+<nav aria-label="ניווט באתר"><a href="/siddur/">סידור תפילה</a><a href="/tehillim/">ספר תהילים</a><a href="/kelim/shem/">תהילים לפי שם</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/tefilot-lehadpasa/">תפילות להדפסה</a><a href="/stickers/">סטיקרים לוואטסאפ</a></nav>
 <nav aria-label="מקורות, דיווח ותמיכה"><a href="/odot/">מקורות ונוסחים</a><a href="/odot/#taut" data-taut>דיווח על טעות בנוסח</a><a href="/odot/#kesher">צור קשר</a><a href="/#tmicha">תמיכה באתר</a></nav></div>
 {'<p class="fsup">תפילה עוזרת לכם? <a href="/#tmicha">אפשר לתמוך בתחזוקת האתר.</a></p>' if DONATE_ON else ''}
 <p class="fmail"><span>לתרומות, צרו קשר: <!--email_off--><a href="mailto:team@tfilah.com" dir="ltr">team@tfilah.com</a><!--/email_off--></span><span>לפניות עסקיות: <!--email_off--><a href="mailto:business@tfilah.com" dir="ltr">business@tfilah.com</a><!--/email_off--></span></p><p class="fcredit">הטקסטים מתוך המהדורות הפתוחות של תורת אמת, דעת ו-Tanach.us, דרך הארכיון של ספריא. <a href="/odot/">פירוט המקורות</a></p>
@@ -788,7 +801,7 @@ by_nus = {n: [p for p in I["prayers"] if p["n"] == n and TEXTS[n].get(p["id"])] 
 # The name alone is the address (tfilah.com/perek-shira/). When the same prayer exists in more than one nusach,
 # the first in the order Edot HaMizrach, Sefard, Ashkenaz has the plain address and the others add their nusach
 # after the name (tfilah.com/tefilat-haderech/ashkenaz/).
-_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
+_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
              "brand", "fonts", "src", "tools", "functions", "mizrach", "sefard", "ashkenaz", "index", "sitemap", "robots", "config", "shim", "sw", "404"}
 TRANSLIT = json.load(open(os.path.join(ROOT, "tools", "translit.json"), encoding="utf-8"))
 _SLUG_CTX = [("שבת", "shabbat"), ("ראש חודש", "rosh-chodesh"), ("רגלים", "regalim"), ("קבלת שבת", "kabbalat"), ("שחרית", "shacharit"), ("מנחה", "mincha"),
@@ -1932,7 +1945,7 @@ a_after = ('<div class="prose">'
            f'<li>המנהג לאבידה והערת המדפיס: <a href="{_SEF}Ta\'amei_HaMinhagim,_Segulot.4.1" target="_blank" rel="noopener">טעמי המנהגים, עניני סגולות ד, א</a>, בשם מדרש תלפיות.</li>'
            f'<li>הסיפור על רבי מאיר: <a href="{_SEF}Avodah_Zarah.18a" target="_blank" rel="noopener">עבודה זרה יח, א</a>.</li></ul>'
            '<p><small>זו סגולה ולא הלכה. האתר מביא אותה כפי שהיא כתובה במקורות ואינו פוסק בה. בכל שאלה שואלים רב.</small></p></div>'
-           + chips("עוד באתר", [("/segulat-rachel-imenu/", "סגולת רחל אמנו"), ("/tefila-al-haparnasa/", "תפילה על הפרנסה"), ("/tefilat-haderech/", "תפילת הדרך"), ("/tehillim/", "ספר תהילים"), ("/pdf/", "תפילות להדפסה")]))
+           + chips("עוד באתר", [("/segulat-rachel-imenu/", "סגולת רחל אמנו"), ("/tefila-al-haparnasa/", "תפילה על הפרנסה"), ("/tefilat-haderech/", "תפילת הדרך"), ("/tehillim/", "ספר תהילים"), ("/tefilot-lehadpasa/", "תפילות להדפסה")]))
 page("/segula-lemetziat-aveida/", f"תפילה למציאת אבידה: אמר רבי בנימין ורבי מאיר בעל הנס | {BRAND}",
      "מה אומרים כשמשהו אבד: ”אמר רבי בנימין, הכל בחזקת סומין” מהמדרש, הנדר לרבי מאיר בעל הנס והנוסח ”אלהא דמאיר עננו”, כל אחד עם המקור שלו.",
      "תפילה למציאת אבידה", [("תפילה למציאת אבידה", "/segula-lemetziat-aveida/")], text=a_text, before=a_before, after=a_after, prio="0.8",
@@ -2523,19 +2536,40 @@ open(_rd, "w", encoding="utf-8").write((_cur + "\n" if _cur else "") + "# prayer
 json.dump(PURL, open(os.path.join(DATA, "urls.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 # ---------- Prayers as PDF files: printed from the pages themselves by tools/build-pdfs.js ----------
-_NUS_SHORT = {"עדות המזרח": "עדות המזרח", "ספרד": "ספרד", "אשכנז": "אשכנז", "": "להורדה"}
-def _pdf_card(it):
+# The page lives at /tefilot-lehadpasa/ ("prayers to print"), the words people search; /pdf/ redirects there.
+# The files stay in /pdf/, with a picture of each first page (tools/pdf-thumbs.py) and its page count (pdf/meta.json).
+PDF_HUB = "/tefilot-lehadpasa/"
+try:
+    PDF_META = json.load(open(os.path.join(ROOT, "pdf", "meta.json"), encoding="utf-8"))
+except FileNotFoundError:
+    PDF_META = {}
+_PDF_CATS = ["ברכות", "שבת", "תפילות היום", "חגים ומועדים", "סגולות ובקשות"]
+_PDF_CAT_ID = {"ברכות": "brachot", "שבת": "shabbat", "תפילות היום": "yomi", "חגים ומועדים": "chagim", "סגולות ובקשות": "segulot"}
+_PDF_CAT_ICON = {"ברכות": "🍞", "שבת": "🕯️", "תפילות היום": "🌅", "חגים ומועדים": "🕎", "סגולות ובקשות": "✨"}
+
+def _pdf_card(it, big=False, note=""):
     vs = [v for v in it["versions"] if v["path"] in PDF_FOR]
     if not vs: return ""
-    links = "".join(f'<a{" class=\"one\"" if len(vs) == 1 else ""} href="/pdf/{v["file"]}.pdf" data-nus="{v["nusach"]}" download>{IC_DL}{_NUS_SHORT[v["nusach"]] if len(vs) > 1 or not v["nusach"] else "נוסח " + v["nusach"]}</a>' for v in vs)
-    links = links.replace(' download>', ' download data-pdf>')
-    nus = " ".join(v["nusach"] for v in vs)
-    return f'<li data-q="{esc(it["name"])}" data-n="{esc(nus)}"><h2><a href="{vs[0]["path"]}">{esc(it["name"])}</a></h2><div class="pv">{links}</div><span class="dn" hidden></span></li>'
-_PDF_REC = [("/birkat-hamazon/", "ברכת המזון", "אחרי כל ארוחה עם לחם"), ("/tefilat-haderech/", "תפילת הדרך", "לתיק, לרכב ולנסיעה"), ("/perek-shira/", "פרק שירה", "לאמירה 40 יום")]
-_pdf_rec = ''.join(f'<li><span class="md" aria-hidden="true">{m}</span><span><a href="/pdf/{PDF_FOR[p]}.pdf" download data-pdf>{n}</a><small>{s}</small></span></li>' for (p, n, s), m in zip(_PDF_REC, ['⭐', '⭐', '⭐']) if p in PDF_FOR)
-PDF_JS = ("(function(){var L=document.querySelectorAll('.pdfgrid>li'),Q=document.getElementById('pdfq'),N='',none=document.getElementById('pdfnone');"
+    first = vs[0]["file"]
+    pages = PDF_META.get(first, {}).get("pages")
+    facts = [f'{pages} עמודים' if pages and pages > 1 else 'עמוד אחד' if pages else '', f'{len(vs)} נוסחים' if len(vs) > 1 else (f'נוסח {vs[0]["nusach"]}' if vs[0]["nusach"] else '')]
+    links = "".join(f'<a href="/pdf/{v["file"]}.pdf" data-nus="{v["nusach"]}" download data-pdf>{IC_DL}<span>{(v["nusach"] or "הורדה") if len(vs) > 1 else "הורדה"}</span></a>' for v in vs)
+    thumb = f'<img src="/pdf/thumbs/{first}.webp?v=1" width="240" height="180" loading="lazy" alt="העמוד הראשון של {esc(it["name"])}">' if first in PDF_META else ""
+    return (f'<li class="pc{" big" if big else ""}" data-q="{esc(it["name"])}" data-n="{esc(" ".join(v["nusach"] for v in vs))}"><div class="th">{thumb}</div>'
+            f'<div class="pb"><h3><a href="{vs[0]["path"]}">{esc(it["name"])}</a></h3>'
+            f'<p class="pm">{esc(note) + " · " if note else ""}{" · ".join(x for x in facts if x)}</p><div class="pv">{links}</div><span class="dn" hidden></span></div></li>')
+
+_PDF_BY_PATH = {it["versions"][0]["path"]: it for it in PDF_LIST}
+_PDF_REC = [("/birkat-hamazon/", "אחרי כל ארוחה עם לחם"), ("/tefilat-haderech/", "לתיק, לרכב ולנסיעה"), ("/perek-shira/", "לאמירה 40 יום")]
+_n_files = sum(1 for it in PDF_LIST for v in it["versions"] if v["path"] in PDF_FOR)
+_n_items = sum(1 for it in PDF_LIST if any(v["path"] in PDF_FOR for v in it["versions"]))
+_sections = "".join(
+    f'<section class="pcat" id="{_PDF_CAT_ID[c]}"><h2><span aria-hidden="true">{_PDF_CAT_ICON[c]}</span> {c}</h2><ul class="pdfgrid">'
+    + "".join(_pdf_card(it) for it in PDF_LIST if it["cat"] == c) + '</ul></section>' for c in _PDF_CATS)
+PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.getElementById('pdfq'),N='',none=document.getElementById('pdfnone');"
           "function f(){var q=(Q.value||'').trim(),k=0;L.forEach(function(li){var show=(!q||li.dataset.q.indexOf(q)>-1)&&(!N||li.dataset.n.indexOf(N)>-1||!li.dataset.n.trim());li.hidden=!show;if(show)k++;"
-          "li.querySelectorAll('.pv a').forEach(function(a){a.hidden=!!N&&a.dataset.nus!==''&&a.dataset.nus!==N})});none.hidden=k>0}"
+          "li.querySelectorAll('.pv a').forEach(function(a){a.hidden=!!N&&a.dataset.nus!==''&&a.dataset.nus!==N})});"
+          "document.querySelectorAll('.pcat').forEach(function(s){s.hidden=!s.querySelector('.pc:not([hidden])')});none.hidden=k>0}"
           "Q.addEventListener('input',f);document.querySelectorAll('[data-nf]').forEach(function(b){b.addEventListener('click',function(){N=b.dataset.nf;document.querySelectorAll('[data-nf]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f()})});"
           # a download is counted once per file per visit
           "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-pdf]');if(!a)return;var m=a.getAttribute('href').match(/^\\/pdf\\/([a-z0-9-]+)\\.pdf/);if(!m)return;var k='tfpdf'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(x){}"
@@ -2545,25 +2579,34 @@ PDF_JS = ("(function(){var L=document.querySelectorAll('.pdfgrid>li'),Q=document
           "L.forEach(function(li){var s=0;li.querySelectorAll('.pv a').forEach(function(a){var m=a.getAttribute('href').match(/^\\/pdf\\/([a-z0-9-]+)\\.pdf/);if(m)s+=c[m[1]]||0});"
           "if(s>=MIN){var e=li.querySelector('.dn');e.textContent='הורד '+s.toLocaleString('he-IL')+' פעמים';e.hidden=false}tot.push([s,li])});"
           "tot.sort(function(a,b){return b[0]-a[0]});if(tot.length>2&&tot[2][0]>=MIN){var ol=document.querySelector('#pdfpop ol'),md=['🥇','🥈','🥉'];ol.textContent='';"
-          "tot.slice(0,3).forEach(function(t,i){var h=t[1].querySelector('h2 a'),li=document.createElement('li');li.innerHTML='<span class=\"md\" aria-hidden=\"true\">'+md[i]+'</span><span><a></a><small></small></span>';"
+          "tot.slice(0,3).forEach(function(t,i){var h=t[1].querySelector('h3 a'),li=document.createElement('li');li.innerHTML='<span class=\"md\" aria-hidden=\"true\">'+md[i]+'</span><span><a></a><small></small></span>';"
           "var a=li.querySelector('a');a.href=h.getAttribute('href');a.textContent=h.textContent;li.querySelector('small').textContent='הורד '+t[0].toLocaleString('he-IL')+' פעמים';ol.appendChild(li)});document.getElementById('pdfpop').hidden=false}}).catch(function(){})})()").replace('MIN', '25')
-pdfhub = ('<p>כל התפילות כאן הן קובצי PDF מוכנים להדפסה, בניקוד מלא ובגודל A4. הטקסט זהה לנוסח שבאתר, ובכל עמוד מופיעה כתובת האתר. '
-          'רוצים לקרוא בטלפון? לחיצה על שם התפילה פותחת אותה באתר, עם הגדלת אותיות.</p>'
-          f'<section class="pdftop rec"><h2>המומלצים שלנו</h2><ol>{_pdf_rec}</ol></section>'
+pdfhub = (f'<ul class="pstats"><li><b>{_n_items}</b>תפילות</li><li><b>{_n_files}</b>קבצים</li><li><b>3</b>נוסחים</li><li><b>A4</b>בניקוד מלא</li></ul>'
+          '<section class="prec"><h2>⭐ המומלצים שלנו</h2><ul class="pdfgrid">'
+          + "".join(_pdf_card(_PDF_BY_PATH[p], big=True, note=n) for p, n in _PDF_REC if p in _PDF_BY_PATH) + '</ul></section>'
           '<section class="pdftop" id="pdfpop" hidden><h2>הכי מורידים</h2><ol></ol></section>'
-          '<div class="pdftools"><input id="pdfq" type="search" placeholder="חיפוש תפילה" aria-label="חיפוש תפילה ברשימה">'
-          '<button type="button" data-nf="" aria-pressed="true">כל הנוסחים</button><button type="button" data-nf="עדות המזרח" aria-pressed="false">עדות המזרח</button>'
+          '<div class="pdftools"><input id="pdfq" type="search" placeholder="חיפוש תפילה, למשל ברכת המזון" aria-label="חיפוש תפילה ברשימה">'
+          '<div class="nf" role="group" aria-label="סינון לפי נוסח"><button type="button" data-nf="" aria-pressed="true">כל הנוסחים</button><button type="button" data-nf="עדות המזרח" aria-pressed="false">עדות המזרח</button>'
           '<button type="button" data-nf="ספרד" aria-pressed="false">ספרד</button><button type="button" data-nf="אשכנז" aria-pressed="false">אשכנז</button></div>'
-          f'<ul class="pdfgrid">{"".join(_pdf_card(it) for it in PDF_LIST)}</ul><p class="pdfnone" id="pdfnone" hidden>לא מצאנו תפילה בשם הזה. <a href="/siddur/">לסידור המלא</a></p>'
-          '<div class="prose"><h2>איך מדפיסים</h2><p>לוחצים על הנוסח הרצוי, והקובץ יורד למכשיר. פותחים אותו ובוחרים הדפסה. '
+          '<nav class="pjump" aria-label="קטגוריות">' + "".join(f'<a href="#{_PDF_CAT_ID[c]}">{c}</a>' for c in _PDF_CATS) + '</nav></div>'
+          + _sections +
+          '<p class="pdfnone" id="pdfnone" hidden>לא מצאנו תפילה בשם הזה. <a href="/siddur/">לסידור המלא</a></p>'
+          '<div class="prose"><h2>איך מדפיסים</h2><p>לוחצים על ”הורדה” או על הנוסח הרצוי, והקובץ יורד למכשיר. פותחים אותו ובוחרים הדפסה. '
           'כל תפילה אחרת באתר אפשר להדפיס או לשמור כ-PDF מכפתור ”הדפסה” שבדף שלה.</p>'
-          '<p>חסרה לכם תפילה בקובץ? <a href="/odot/#kesher">כתבו לנו</a> ונוסיף.</p></div>'
+          '<h2>האם הנוסח בקבצים מדויק?</h2><p>כל קובץ מודפס מהדף של התפילה באתר, כך שהנוסח בקובץ זהה תמיד לנוסח באתר. '
+          'הטקסטים לקוחים ממהדורות פתוחות, כמפורט בדף <a href="/odot/">אודות ומקורות</a>. מצאתם טעות? <a href="/odot/#taut" data-taut>דווחו לנו</a> ונתקן גם את הקובץ.</p>'
+          '<h2>מותר להדפיס ולחלק?</h2><p>כן. אפשר להדפיס ולחלק בבית הכנסת, באירועים ובבית, בלי לשנות את הקובץ. בכל עמוד מופיעה כתובת האתר, כדי שמי שמקבל את הדף ימצא את שאר התפילות.</p>'
+          '<p>חסרה לכם תפילה? <a href="/odot/#kesher">כתבו לנו</a> ונוסיף.</p></div>'
           + chips("עוד באתר", [("/siddur/", "סידור תפילה"), ("/tehillim/", "ספר תהילים"), ("/birkat-kala/", "ברכת כלה להדפסה"), ("/stickers/", "סטיקרים לוואטסאפ")]))
-page("/pdf/", f"תפילות להדפסה PDF: ברכת המזון, תפילת הדרך ועוד | {BRAND}",
-     "תפילות להורדה כקובץ PDF מוכן להדפסה: ברכת המזון, תפילת הדרך, קידוש, הבדלה, אשת חיל, ברכת הלבנה ועוד, בניקוד מלא ובשלושה נוסחים.",
-     "תפילות להדפסה ב-PDF", [("תפילות להדפסה", "/pdf/")], after=pdfhub, hub=True, prio="0.6", script=PDF_JS,
-     lead="ברכת המזון, תפילת הדרך, קידוש, הבדלה, שיר השירים ועוד, בניקוד מלא ובכל הנוסחים. מורידים ומדפיסים.",
-     ld=[{"@type": "CollectionPage", "name": "תפילות להדפסה ב-PDF", "url": SITE + "/pdf/", "inLanguage": "he", "isPartOf": WEBSITE}])
+_pdf_ld_items = [{"@type": "ListItem", "position": i + 1, "item": {"@type": "DigitalDocument", "name": it["name"] + (" נוסח " + v["nusach"] if v["nusach"] else ""),
+                  "url": SITE + "/pdf/" + v["file"] + ".pdf", "encodingFormat": "application/pdf", "inLanguage": "he"}}
+                 for i, (it, v) in enumerate((it, v) for it in PDF_LIST for v in it["versions"] if v["path"] in PDF_FOR)]
+page(PDF_HUB, f"תפילות להדפסה PDF: ברכת המזון, תפילת הדרך ועוד | {BRAND}",
+     f"{_n_items} תפילות להורדה כקובץ PDF מוכן להדפסה: ברכת המזון, תפילת הדרך, קידוש, הבדלה, אשת חיל ועוד. בניקוד מלא, בגודל A4 ובשלושה נוסחים.",
+     "תפילות להדפסה", [("תפילות להדפסה", PDF_HUB)], after=pdfhub, hub=True, prio="0.7", script=PDF_JS,
+     lead="ברכת המזון, תפילת הדרך, קידוש, הבדלה ועוד. כל תפילה בקובץ PDF מוכן, בניקוד מלא ובכל הנוסחים.",
+     ld=[{"@type": "CollectionPage", "name": "תפילות להדפסה", "url": SITE + PDF_HUB, "inLanguage": "he", "isPartOf": WEBSITE,
+          "mainEntity": {"@type": "ItemList", "numberOfItems": len(_pdf_ld_items), "itemListElement": _pdf_ld_items}}])
 
 # ---------- WhatsApp stickers: built by tools/build-stickers.js and .py, every one carries the site's mark ----------
 STK_ITEMS = '<li><img src="/stickers/shabbat-shalom.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר שבת שלום"><div class="sb"><button type="button" data-stk="shabbat-shalom" data-name="שבת שלום">שליחה</button><a href="/stickers/shabbat-shalom.png?v=2" download="tfilah-shabbat-shalom.png">הורדה</a></div></li><li><img src="/stickers/shavua-tov.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר שבוע טוב"><div class="sb"><button type="button" data-stk="shavua-tov" data-name="שבוע טוב">שליחה</button><a href="/stickers/shavua-tov.png?v=2" download="tfilah-shavua-tov.png">הורדה</a></div></li><li><img src="/stickers/amen.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר אמן"><div class="sb"><button type="button" data-stk="amen" data-name="אמן">שליחה</button><a href="/stickers/amen.png?v=2" download="tfilah-amen.png">הורדה</a></div></li><li><img src="/stickers/mazal-tov.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר מזל טוב"><div class="sb"><button type="button" data-stk="mazal-tov" data-name="מזל טוב">שליחה</button><a href="/stickers/mazal-tov.png?v=2" download="tfilah-mazal-tov.png">הורדה</a></div></li><li><img src="/stickers/besha-tova.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר בשעה טובה"><div class="sb"><button type="button" data-stk="besha-tova" data-name="בשעה טובה">שליחה</button><a href="/stickers/besha-tova.png?v=2" download="tfilah-besha-tova.png">הורדה</a></div></li><li><img src="/stickers/refua-shlema.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר רפואה שלמה"><div class="sb"><button type="button" data-stk="refua-shlema" data-name="רפואה שלמה">שליחה</button><a href="/stickers/refua-shlema.png?v=2" download="tfilah-refua-shlema.png">הורדה</a></div></li><li><img src="/stickers/chodesh-tov.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר חודש טוב"><div class="sb"><button type="button" data-stk="chodesh-tov" data-name="חודש טוב">שליחה</button><a href="/stickers/chodesh-tov.png?v=2" download="tfilah-chodesh-tov.png">הורדה</a></div></li><li><img src="/stickers/chanukah-sameach.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר חנוכה שמח"><div class="sb"><button type="button" data-stk="chanukah-sameach" data-name="חנוכה שמח">שליחה</button><a href="/stickers/chanukah-sameach.png?v=2" download="tfilah-chanukah-sameach.png">הורדה</a></div></li><li><img src="/stickers/chag-sameach.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר חג שמח"><div class="sb"><button type="button" data-stk="chag-sameach" data-name="חג שמח">שליחה</button><a href="/stickers/chag-sameach.png?v=2" download="tfilah-chag-sameach.png">הורדה</a></div></li><li><img src="/stickers/toda-raba.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר תודה רבה"><div class="sb"><button type="button" data-stk="toda-raba" data-name="תודה רבה">שליחה</button><a href="/stickers/toda-raba.png?v=2" download="tfilah-toda-raba.png">הורדה</a></div></li><li><img src="/stickers/lechaim.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר לחיים"><div class="sb"><button type="button" data-stk="lechaim" data-name="לחיים">שליחה</button><a href="/stickers/lechaim.png?v=2" download="tfilah-lechaim.png">הורדה</a></div></li><li><img src="/stickers/behatzlacha.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר בהצלחה"><div class="sb"><button type="button" data-stk="behatzlacha" data-name="בהצלחה">שליחה</button><a href="/stickers/behatzlacha.png?v=2" download="tfilah-behatzlacha.png">הורדה</a></div></li><li><img src="/stickers/tizku-lemitzvot.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר תזכו למצוות"><div class="sb"><button type="button" data-stk="tizku-lemitzvot" data-name="תזכו למצוות">שליחה</button><a href="/stickers/tizku-lemitzvot.png?v=2" download="tfilah-tizku-lemitzvot.png">הורדה</a></div></li><li><img src="/stickers/karati-perek.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר קראתי פרק, תהילים יחד"><div class="sb"><button type="button" data-stk="karati-perek" data-name="קראתי פרק, תהילים יחד">שליחה</button><a href="/stickers/karati-perek.png?v=2" download="tfilah-karati-perek.png">הורדה</a></div></li><li><img src="/stickers/chaser-asiri.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר חסר עשירי למניין"><div class="sb"><button type="button" data-stk="chaser-asiri" data-name="חסר עשירי למניין">שליחה</button><a href="/stickers/chaser-asiri.png?v=2" download="tfilah-chaser-asiri.png">הורדה</a></div></li><li><img src="/stickers/matai-shabbat.webp?v=2" width="512" height="512" loading="lazy" alt="סטיקר מתי נכנסת שבת"><div class="sb"><button type="button" data-stk="matai-shabbat" data-name="מתי נכנסת שבת">שליחה</button><a href="/stickers/matai-shabbat.png?v=2" download="tfilah-matai-shabbat.png">הורדה</a></div></li>'

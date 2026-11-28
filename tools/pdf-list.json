@@ -17,7 +17,8 @@
     "nusach": "אשכנז",
     "file": "birkat-hamazon-ashkenaz"
    }
-  ]
+  ],
+  "cat": "ברכות"
  },
  {
   "name": "על המחיה",
@@ -37,7 +38,8 @@
     "nusach": "אשכנז",
     "file": "al-hamichya"
    }
-  ]
+  ],
+  "cat": "ברכות"
  },
  {
   "name": "תפילת הדרך",
@@ -57,7 +59,8 @@
     "nusach": "אשכנז",
     "file": "tefilat-haderech-ashkenaz"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "אשר יצר",
@@ -67,7 +70,8 @@
     "nusach": "אשכנז",
     "file": "asher-yatzar"
    }
-  ]
+  ],
+  "cat": "ברכות"
  },
  {
   "name": "קריאת שמע שעל המיטה",
@@ -87,7 +91,8 @@
     "nusach": "אשכנז",
     "file": "kriat-shema-al-hamita"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "מודה אני",
@@ -107,7 +112,8 @@
     "nusach": "אשכנז",
     "file": "modeh-ani-ashkenaz"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "קידוש",
@@ -127,7 +133,8 @@
     "nusach": "אשכנז",
     "file": "kiddush"
    }
-  ]
+  ],
+  "cat": "שבת"
  },
  {
   "name": "הבדלה",
@@ -147,7 +154,8 @@
     "nusach": "אשכנז",
     "file": "havdala"
    }
-  ]
+  ],
+  "cat": "שבת"
  },
  {
   "name": "שלום עליכם",
@@ -167,7 +175,8 @@
     "nusach": "אשכנז",
     "file": "shalom-aleichem-ashkenaz"
    }
-  ]
+  ],
+  "cat": "שבת"
  },
  {
   "name": "אשת חיל",
@@ -187,7 +196,8 @@
     "nusach": "אשכנז",
     "file": "eshet-chayil-ashkenaz"
    }
-  ]
+  ],
+  "cat": "שבת"
  },
  {
   "name": "ברכת הלבנה",
@@ -207,7 +217,8 @@
     "nusach": "אשכנז",
     "file": "birkat-halevana-ashkenaz"
    }
-  ]
+  ],
+  "cat": "ברכות"
  },
  {
   "name": "ברכות הדלקת נרות חנוכה",
@@ -217,7 +228,8 @@
     "nusach": "",
     "file": "chanukah"
    }
-  ]
+  ],
+  "cat": "חגים ומועדים"
  },
  {
   "name": "ברכת כלה",
@@ -227,7 +239,8 @@
     "nusach": "",
     "file": "birkat-kala"
    }
-  ]
+  ],
+  "cat": "ברכות"
  },
  {
   "name": "פרק שירה",
@@ -237,7 +250,8 @@
     "nusach": "ספרד",
     "file": "perek-shira"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "תיקון רחל",
@@ -247,7 +261,8 @@
     "nusach": "עדות המזרח",
     "file": "tikun-rachel"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "נשמת כל חי",
@@ -267,7 +282,8 @@
     "nusach": "אשכנז",
     "file": "nishmat-kol-chai"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "מזמור לתודה",
@@ -277,7 +293,8 @@
     "nusach": "",
     "file": "mizmor-letoda"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "ספירת העומר",
@@ -297,7 +314,8 @@
     "nusach": "אשכנז",
     "file": "sefirat-haomer-ashkenaz"
    }
-  ]
+  ],
+  "cat": "חגים ומועדים"
  },
  {
   "name": "וידוי",
@@ -307,7 +325,8 @@
     "nusach": "עדות המזרח",
     "file": "vidui"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "תפילת גשם",
@@ -317,7 +336,8 @@
     "nusach": "אשכנז",
     "file": "tefilat-geshem"
    }
-  ]
+  ],
+  "cat": "חגים ומועדים"
  },
  {
   "name": "תפילה על הפרנסה",
@@ -327,7 +347,8 @@
     "nusach": "ספרד",
     "file": "tefila-al-haparnasa"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "סגולת רחל אמנו",
@@ -337,7 +358,8 @@
     "nusach": "",
     "file": "segulat-rachel-imenu"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "אדון עולם",
@@ -347,7 +369,8 @@
     "nusach": "אשכנז",
     "file": "adon-olam"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "יגדל",
@@ -357,7 +380,8 @@
     "nusach": "אשכנז",
     "file": "yigdal"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "עלינו",
@@ -372,7 +396,8 @@
     "nusach": "ספרד",
     "file": "aleinu-sefard"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "תפילת שמונה עשרה",
@@ -387,7 +412,8 @@
     "nusach": "ספרד",
     "file": "amida-sefard"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "תפילה לשלום מדינת ישראל",
@@ -397,7 +423,8 @@
     "nusach": "אשכנז",
     "file": "tefila-leshalom-medinat-yisrael"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "שלשה עשר עיקרים",
@@ -412,7 +439,8 @@
     "nusach": "ספרד",
     "file": "shlosha-asar-ikarim-sefard"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "תפילה קודם התפילה",
@@ -422,7 +450,8 @@
     "nusach": "ספרד",
     "file": "tefila-kodem-hatefila"
    }
-  ]
+  ],
+  "cat": "תפילות היום"
  },
  {
   "name": "שיר השירים",
@@ -432,7 +461,8 @@
     "nusach": "עדות המזרח",
     "file": "shir-hashirim"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "פרשת המן",
@@ -442,7 +472,8 @@
     "nusach": "ספרד",
     "file": "parashat-haman"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "סדר הפרשת חלה",
@@ -457,7 +488,8 @@
     "nusach": "ספרד",
     "file": "seder-hafrashat-chala-sefard"
    }
-  ]
+  ],
+  "cat": "ברכות"
  },
  {
   "name": "סדר בדיקת חמץ",
@@ -467,7 +499,8 @@
     "nusach": "ספרד",
     "file": "seder-bedikat-chametz"
    }
-  ]
+  ],
+  "cat": "חגים ומועדים"
  },
  {
   "name": "סדר ברכת האילנות",
@@ -477,7 +510,8 @@
     "nusach": "עדות המזרח",
     "file": "seder-birkat-hailanot"
    }
-  ]
+  ],
+  "cat": "ברכות"
  },
  {
   "name": "סדר ערוב תבשילין",
@@ -487,7 +521,8 @@
     "nusach": "ספרד",
     "file": "seder-eruv-tavshilin"
    }
-  ]
+  ],
+  "cat": "חגים ומועדים"
  },
  {
   "name": "סדר יום כיפור קטן",
@@ -497,7 +532,8 @@
     "nusach": "ספרד",
     "file": "seder-yom-kippur-katan"
    }
-  ]
+  ],
+  "cat": "חגים ומועדים"
  },
  {
   "name": "אגרת הרמב\"ן",
@@ -507,7 +543,8 @@
     "nusach": "ספרד",
     "file": "igeret-haramban"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "אגרת רבינו שמשון מגיד מאוסטרופוליא",
@@ -517,7 +554,8 @@
     "nusach": "ספרד",
     "file": "igeret-rabeinu-shimshon-magid-meostropolia"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "ברכת הבנים",
@@ -537,7 +575,8 @@
     "nusach": "אשכנז",
     "file": "birkat-habanim-ashkenaz"
    }
-  ]
+  ],
+  "cat": "ברכות"
  },
  {
   "name": "אבינו מלכנו",
@@ -547,7 +586,8 @@
     "nusach": "ספרד",
     "file": "avinu-malkeinu"
    }
-  ]
+  ],
+  "cat": "חגים ומועדים"
  },
  {
   "name": "פרשת הקטורת",
@@ -557,7 +597,8 @@
     "nusach": "אשכנז",
     "file": "parashat-haketoret"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  },
  {
   "name": "תפילה למציאת אבידה",
@@ -567,6 +608,7 @@
     "nusach": "",
     "file": "segula-lemetziat-aveida"
    }
-  ]
+  ],
+  "cat": "סגולות ובקשות"
  }
 ]

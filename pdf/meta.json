@@ -1,0 +1,290 @@
+{
+"adon-olam": {
+"kb": 66,
+"pages": 1
+},
+"al-hamichya": {
+"kb": 79,
+"pages": 2
+},
+"aleinu": {
+"kb": 69,
+"pages": 1
+},
+"aleinu-sefard": {
+"kb": 100,
+"pages": 2
+},
+"amida": {
+"kb": 187,
+"pages": 8
+},
+"amida-sefard": {
+"kb": 203,
+"pages": 10
+},
+"asher-yatzar": {
+"kb": 72,
+"pages": 1
+},
+"avinu-malkeinu": {
+"kb": 102,
+"pages": 3
+},
+"birkat-habanim": {
+"kb": 69,
+"pages": 1
+},
+"birkat-habanim-ashkenaz": {
+"kb": 63,
+"pages": 1
+},
+"birkat-habanim-sefard": {
+"kb": 73,
+"pages": 1
+},
+"birkat-halevana": {
+"kb": 116,
+"pages": 3
+},
+"birkat-halevana-ashkenaz": {
+"kb": 111,
+"pages": 2
+},
+"birkat-hamazon": {
+"kb": 136,
+"pages": 5
+},
+"birkat-hamazon-ashkenaz": {
+"kb": 167,
+"pages": 7
+},
+"birkat-hamazon-sefard": {
+"kb": 155,
+"pages": 7
+},
+"birkat-kala": {
+"kb": 114,
+"pages": 3
+},
+"birkat-meein-shalosh": {
+"kb": 79,
+"pages": 2
+},
+"bracha-acharona-meein-shalosh": {
+"kb": 83,
+"pages": 2
+},
+"chanukah": {
+"kb": 184,
+"pages": 8
+},
+"eshet-chayil": {
+"kb": 75,
+"pages": 1
+},
+"eshet-chayil-ashkenaz": {
+"kb": 79,
+"pages": 2
+},
+"eshet-chayil-sefard": {
+"kb": 77,
+"pages": 2
+},
+"havdala": {
+"kb": 64,
+"pages": 1
+},
+"igeret-haramban": {
+"kb": 99,
+"pages": 2
+},
+"igeret-rabeinu-shimshon-magid-meostropolia": {
+"kb": 133,
+"pages": 4
+},
+"kiddush": {
+"kb": 72,
+"pages": 1
+},
+"kiddush-leil-shabbat": {
+"kb": 97,
+"pages": 2
+},
+"kiddush-leil-shabbat-sefard": {
+"kb": 85,
+"pages": 2
+},
+"kiddush-levana": {
+"kb": 115,
+"pages": 3
+},
+"kriat-shema-al-hamita": {
+"kb": 145,
+"pages": 4
+},
+"kriat-shema-sheal-hamita": {
+"kb": 130,
+"pages": 4
+},
+"kriat-shema-sheal-hamita-sefard": {
+"kb": 136,
+"pages": 4
+},
+"mizmor-letoda": {
+"kb": 75,
+"pages": 1
+},
+"modeh-ani": {
+"kb": 67,
+"pages": 1
+},
+"modeh-ani-ashkenaz": {
+"kb": 71,
+"pages": 1
+},
+"modeh-ani-sefard": {
+"kb": 77,
+"pages": 1
+},
+"nishmat-kol-chai": {
+"kb": 77,
+"pages": 1
+},
+"nishmat-kol-chai-mizrach": {
+"kb": 79,
+"pages": 1
+},
+"nishmat-kol-chai-sefard": {
+"kb": 85,
+"pages": 1
+},
+"parashat-haketoret": {
+"kb": 99,
+"pages": 2
+},
+"parashat-haman": {
+"kb": 119,
+"pages": 3
+},
+"perek-shira": {
+"kb": 214,
+"pages": 9
+},
+"seder-bedikat-chametz": {
+"kb": 74,
+"pages": 1
+},
+"seder-birkat-hailanot": {
+"kb": 121,
+"pages": 3
+},
+"seder-eruv-tavshilin": {
+"kb": 83,
+"pages": 2
+},
+"seder-hafrashat-chala": {
+"kb": 83,
+"pages": 1
+},
+"seder-hafrashat-chala-sefard": {
+"kb": 70,
+"pages": 1
+},
+"seder-havdala": {
+"kb": 95,
+"pages": 2
+},
+"seder-havdala-sefard": {
+"kb": 58,
+"pages": 1
+},
+"seder-yom-kippur-katan": {
+"kb": 255,
+"pages": 12
+},
+"sefirat-haomer": {
+"kb": 125,
+"pages": 9
+},
+"sefirat-haomer-ashkenaz": {
+"kb": 125,
+"pages": 6
+},
+"sefirat-haomer-sefard": {
+"kb": 137,
+"pages": 8
+},
+"segula-lemetziat-aveida": {
+"kb": 86,
+"pages": 2
+},
+"segulat-rachel-imenu": {
+"kb": 79,
+"pages": 2
+},
+"shalom-aleichem": {
+"kb": 75,
+"pages": 1
+},
+"shalom-aleichem-ashkenaz": {
+"kb": 68,
+"pages": 1
+},
+"shalom-aleichem-sefard": {
+"kb": 92,
+"pages": 2
+},
+"shir-hashirim": {
+"kb": 157,
+"pages": 5
+},
+"shlosha-asar-ikarim": {
+"kb": 71,
+"pages": 1
+},
+"shlosha-asar-ikarim-sefard": {
+"kb": 79,
+"pages": 2
+},
+"tefila-al-haparnasa": {
+"kb": 73,
+"pages": 1
+},
+"tefila-kodem-hatefila": {
+"kb": 126,
+"pages": 5
+},
+"tefila-leshalom-medinat-yisrael": {
+"kb": 76,
+"pages": 2
+},
+"tefilat-geshem": {
+"kb": 73,
+"pages": 3
+},
+"tefilat-haderech": {
+"kb": 99,
+"pages": 2
+},
+"tefilat-haderech-ashkenaz": {
+"kb": 85,
+"pages": 1
+},
+"tefilat-haderech-sefard": {
+"kb": 128,
+"pages": 4
+},
+"tikun-rachel": {
+"kb": 98,
+"pages": 2
+},
+"vidui": {
+"kb": 162,
+"pages": 6
+},
+"yigdal": {
+"kb": 73,
+"pages": 2
+}
+}

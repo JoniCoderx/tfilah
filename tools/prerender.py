@@ -184,16 +184,18 @@ CSS_BLOCKS = [
 .prec h2,.pcat h2{font-size:1.2rem;margin:1.6rem 0 .6rem;color:#0B2E4F}
 .pdfgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:.6rem}
 @media (min-width:760px){.pdfgrid{grid-template-columns:1fr 1fr}}
-.pc{background:#fff;border:1px solid #E1EAF2;border-radius:1rem;padding:.85rem .95rem .9rem;display:flex;flex-direction:column;gap:.15rem}
-.pc h3{font-size:1.1rem;margin:0;line-height:1.3}.pc h3 a{color:#0B2E4F;text-decoration:none}
-.pc .pm{margin:0 0 .55rem;font-size:.85rem;color:#6A7F92}
+.pc{background:#fff;border:1px solid #E3EAF1;border-radius:.9rem;padding:.75rem .85rem;display:flex;flex-direction:column;gap:.6rem;transition:border-color .15s}
+.pc:hover{border-color:#BFD6EA}
+.pc .ph{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+.pc h3{font-size:1.05rem;margin:0;line-height:1.3;font-weight:800;min-width:0}.pc h3 a{color:#0B2E4F;text-decoration:none}
+.pc .pm{flex:none;font-size:.78rem;color:#8396A8;white-space:nowrap}
 .pc .pa{display:flex;gap:.45rem;align-items:stretch}
 .pc .ns{flex:0 0 36%;min-width:0;min-block-size:2.75rem;border:1px solid #D5E2EE;border-radius:.75rem;background:#F7FAFD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234A6279' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left .5rem center;color:#0B2E4F;font:inherit;font-weight:700;font-size:.86rem;padding:0 .5rem 0 1.4rem;-webkit-appearance:none;appearance:none}
 .pc .pa a{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-block-size:2.75rem;border-radius:.75rem;font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap}
 .pc .pa .pd{background:#0A5CA8;color:#fff}
 .pc .pa .pp{background:#fff;color:#0A5CA8;border:1px solid #C9DCEC}
 .pc .pa svg{width:18px;height:18px}
-.pc.big{border-color:#C9DFF2;background:#F7FBFF}
+.pc.big{border-color:#CFE0EF}
 .pdfgrid li[hidden],.pcat[hidden]{display:none}
 .pdftop{margin:1.2rem 0 .4rem}.pdftop h2{font-size:1.2rem;margin:0 0 .6rem}
 .pdftop ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem}
@@ -2568,8 +2570,8 @@ def _pdf_card(it, big=False, note=""):
     if not vs: return ""
     v0 = vs[0]
     pages = PDF_META.get(v0["file"], {}).get("pages")
-    facts = [note, f'{pages} עמודים' if pages and pages > 1 else 'עמוד אחד' if pages else '']
-    if len(vs) == 1: facts.append(f'נוסח {v0["nusach"]}' if v0["nusach"] else 'לכל הנוסחים')
+    facts = [f'{pages} עמודים' if pages and pages > 1 else 'עמוד אחד' if pages else '']
+    if len(vs) == 1 and v0["nusach"]: facts.append(v0["nusach"])
     _pdf_seq[0] += 1
     sel = ""
     if len(vs) > 1:
@@ -2578,7 +2580,7 @@ def _pdf_card(it, big=False, note=""):
     row = (f'<div class="pa">{sel}<a class="pp" href="{v0["path"]}?print=1" target="_blank" rel="noopener" data-print>{IC_PRINT2}<span>הדפסה</span></a>'
            f'<a class="pd" href="/pdf/{v0["file"]}.pdf" download data-pdf>{IC_DL}<span>הורדה</span></a></div>')
     return (f'<li class="pc{" big" if big else ""}" data-q="{esc(it["name"])}" data-n="{esc(" ".join(v["nusach"] for v in vs))}" data-files="{" ".join(v["file"] for v in vs)}">'
-            f'<h3><a href="{v0["path"]}">{esc(it["name"])}</a></h3><p class="pm">{" · ".join(esc(x) for x in facts if x)}<span class="dn" hidden></span></p>{row}</li>')
+            f'<div class="ph"><h3><a href="{v0["path"]}">{esc(it["name"])}</a></h3><span class="pm">{" · ".join(esc(x) for x in facts if x)}<span class="dn" hidden></span></span></div>{row}</li>')
 
 _PDF_BY_PATH = {it["versions"][0]["path"]: it for it in PDF_LIST}
 _PDF_REC = [("/birkat-hamazon/", "אחרי כל ארוחה עם לחם"), ("/tefilat-haderech/", "לתיק, לרכב ולנסיעה"), ("/perek-shira/", "לאמירה 40 יום")]

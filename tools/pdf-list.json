@@ -214,7 +214,7 @@
   "versions": [
    {
     "path": "/chanukah/",
-    "nusach": "עדות המזרח",
+    "nusach": "",
     "file": "chanukah"
    }
   ]
@@ -274,7 +274,7 @@
   "versions": [
    {
     "path": "/mizmor-letoda/",
-    "nusach": "אשכנז",
+    "nusach": "",
     "file": "mizmor-letoda"
    }
   ]
@@ -421,6 +421,141 @@
     "path": "/tefila-kodem-hatefila/",
     "nusach": "ספרד",
     "file": "tefila-kodem-hatefila"
+   }
+  ]
+ },
+ {
+  "name": "שיר השירים",
+  "versions": [
+   {
+    "path": "/shir-hashirim/",
+    "nusach": "עדות המזרח",
+    "file": "shir-hashirim"
+   }
+  ]
+ },
+ {
+  "name": "פרשת המן",
+  "versions": [
+   {
+    "path": "/parashat-haman/",
+    "nusach": "ספרד",
+    "file": "parashat-haman"
+   }
+  ]
+ },
+ {
+  "name": "סדר הפרשת חלה",
+  "versions": [
+   {
+    "path": "/seder-hafrashat-chala/",
+    "nusach": "עדות המזרח",
+    "file": "seder-hafrashat-chala"
+   },
+   {
+    "path": "/seder-hafrashat-chala/sefard/",
+    "nusach": "ספרד",
+    "file": "seder-hafrashat-chala-sefard"
+   }
+  ]
+ },
+ {
+  "name": "סדר בדיקת חמץ",
+  "versions": [
+   {
+    "path": "/seder-bedikat-chametz/",
+    "nusach": "ספרד",
+    "file": "seder-bedikat-chametz"
+   }
+  ]
+ },
+ {
+  "name": "סדר ברכת האילנות",
+  "versions": [
+   {
+    "path": "/seder-birkat-hailanot/",
+    "nusach": "עדות המזרח",
+    "file": "seder-birkat-hailanot"
+   }
+  ]
+ },
+ {
+  "name": "סדר ערוב תבשילין",
+  "versions": [
+   {
+    "path": "/seder-eruv-tavshilin/",
+    "nusach": "ספרד",
+    "file": "seder-eruv-tavshilin"
+   }
+  ]
+ },
+ {
+  "name": "סדר יום כיפור קטן",
+  "versions": [
+   {
+    "path": "/seder-yom-kippur-katan/",
+    "nusach": "ספרד",
+    "file": "seder-yom-kippur-katan"
+   }
+  ]
+ },
+ {
+  "name": "אגרת הרמב\"ן",
+  "versions": [
+   {
+    "path": "/igeret-haramban/",
+    "nusach": "ספרד",
+    "file": "igeret-haramban"
+   }
+  ]
+ },
+ {
+  "name": "אגרת רבינו שמשון מגיד מאוסטרופוליא",
+  "versions": [
+   {
+    "path": "/igeret-rabeinu-shimshon-magid-meostropolia/",
+    "nusach": "ספרד",
+    "file": "igeret-rabeinu-shimshon-magid-meostropolia"
+   }
+  ]
+ },
+ {
+  "name": "ברכת הבנים",
+  "versions": [
+   {
+    "path": "/birkat-habanim/",
+    "nusach": "עדות המזרח",
+    "file": "birkat-habanim"
+   },
+   {
+    "path": "/birkat-habanim/sefard/",
+    "nusach": "ספרד",
+    "file": "birkat-habanim-sefard"
+   },
+   {
+    "path": "/birkat-habanim/ashkenaz/",
+    "nusach": "אשכנז",
+    "file": "birkat-habanim-ashkenaz"
+   }
+  ]
+ },
+ {
+  "name": "אבינו מלכנו",
+  "versions": [
+   {
+    "path": "/avinu-malkeinu/",
+    "nusach": "ספרד",
+    "file": "avinu-malkeinu"
+   }
+  ]
+ },
+ {
+  "name": "פרשת הקטורת",
+  "versions": [
+   {
+    "path": "/parashat-haketoret/",
+    "nusach": "אשכנז",
+    "file": "parashat-haketoret"
    }
   ]
  }

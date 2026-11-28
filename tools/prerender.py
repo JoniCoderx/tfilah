@@ -185,6 +185,20 @@ CSS_BLOCKS = [
 .pdfgrid .pv{display:flex;flex-wrap:wrap;gap:.4rem}
 .pdfgrid .pv a{display:inline-flex;align-items:center;gap:.35rem;min-block-size:2.6rem;padding:0 .9rem;border-radius:.75rem;background:#0A5CA8;color:#fff;font-weight:700;font-size:.92rem;text-decoration:none}
 .pdfgrid .pv a.one{background:#fff;color:#0A5CA8;border:1px solid #C9DCEC}
+.pdfgrid li[hidden],.pdfgrid .pv a[hidden]{display:none}
+.pdfgrid .dn{font-size:.85rem;color:#4A6279;font-weight:600}
+.pdftop{margin:1.2rem 0 .4rem}.pdftop h2{font-size:1.3rem;margin:0 0 .6rem}
+.pdftop ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
+.pdftop li{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;border-radius:1rem;background:linear-gradient(135deg,#FFF6D6,#FFE9A8);border:1px solid #F2D27A}
+.pdftop li .md{font-size:1.9rem;line-height:1}.pdftop li a{color:#3A2A00;font-weight:800;text-decoration:none;font-size:1.08rem}
+.pdftop li small{display:block;color:#6B4A00;font-weight:600;font-size:.85rem}
+.pdftop.rec li{background:linear-gradient(135deg,#E8F4FD,#D3EAFB);border-color:#B5D8F3}.pdftop.rec li a{color:#0B2E4F}.pdftop.rec li small{color:#2F5677}
+.pdftools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1.2rem 0 .2rem}
+.pdftools input{flex:1 1 14rem;min-block-size:3rem;border-radius:999px;border:2px solid #9CC6EE;padding-inline:1.2rem;font:inherit;font-size:1.05rem;background:#fff;color:#0B2E4F}
+.pdftools button{min-block-size:2.75rem;padding:0 1rem;border-radius:999px;border:1px solid #C9DCEC;background:#fff;color:#0B2E4F;font:inherit;font-weight:700;cursor:pointer}
+.pdftools button[aria-pressed="true"]{background:#0A5CA8;color:#fff;border-color:#0A5CA8}
+.pdfnone{color:#4A6279}
+html[data-theme=dark] .pdftop .md{filter:invert(1) hue-rotate(180deg)}
 """),
 ("stkgrid", """
 .stkgrid{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.75rem}
@@ -655,7 +669,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
         acts = (f'<div class="acts" role="group" aria-label="שיתוף ושמירה"><a class="wa" data-act="wa" target="_blank" rel="noopener" href="https://wa.me/?text={quote(h1 + " | תפילה " + url)}" aria-label="שיתוף בוואטסאפ">{IC_WA}<span>שיתוף</span></a>'
                 f'<button type="button" data-act="copy" aria-label="העתקת קישור">{IC_COPY}<span>קישור</span></button>{_save}'
                 f'<button type="button" data-act="print" aria-label="הדפסה או שמירה כ-PDF">{IC_PRINT}<span>הדפסה</span></button></div><p class="vcount" hidden></p>'
-                + (f'<a class="pdfl" href="/pdf/{PDF_FOR[path]}.pdf" download>{IC_DL}הורדה כ-PDF להדפסה</a>' if path in PDF_FOR else ''))
+                + (f'<a class="pdfl" href="/pdf/{PDF_FOR[path]}.pdf" download onclick="try{{fetch(\'/api/views\',{{method:\'POST\',headers:{{\'content-type\':\'application/json\'}},body:JSON.stringify({{p:\'/pdf/{PDF_FOR[path]}/\'}}),keepalive:true}})}}catch(e){{}}">{IC_DL}הורדה כ-PDF להדפסה</a>' if path in PDF_FOR else ''))
         side = (f'<div class="rside">{acts}{before}<div class="sidebar">{bar}</div></div>'
                 # what a printed copy or a saved PDF carries: the site's mark and address at the top, and the page address at the end
                 )
@@ -2461,19 +2475,42 @@ _NUS_SHORT = {"עדות המזרח": "עדות המזרח", "ספרד": "ספר�
 def _pdf_card(it):
     vs = [v for v in it["versions"] if v["path"] in PDF_FOR]
     if not vs: return ""
-    links = "".join(f'<a{" class=\"one\"" if len(vs) == 1 else ""} href="/pdf/{v["file"]}.pdf" download>{IC_DL}{_NUS_SHORT[v["nusach"]] if len(vs) > 1 or not v["nusach"] else "נוסח " + v["nusach"]}</a>' for v in vs)
-    return f'<li><h2><a href="{vs[0]["path"]}">{esc(it["name"])}</a></h2><div class="pv">{links}</div></li>'
+    links = "".join(f'<a{" class=\"one\"" if len(vs) == 1 else ""} href="/pdf/{v["file"]}.pdf" data-nus="{v["nusach"]}" download>{IC_DL}{_NUS_SHORT[v["nusach"]] if len(vs) > 1 or not v["nusach"] else "נוסח " + v["nusach"]}</a>' for v in vs)
+    links = links.replace(' download>', ' download data-pdf>')
+    nus = " ".join(v["nusach"] for v in vs)
+    return f'<li data-q="{esc(it["name"])}" data-n="{esc(nus)}"><h2><a href="{vs[0]["path"]}">{esc(it["name"])}</a></h2><div class="pv">{links}</div><span class="dn" hidden></span></li>'
+_PDF_REC = [("/birkat-hamazon/", "ברכת המזון", "אחרי כל ארוחה עם לחם"), ("/tefilat-haderech/", "תפילת הדרך", "לתיק, לרכב ולנסיעה"), ("/perek-shira/", "פרק שירה", "לאמירה 40 יום")]
+_pdf_rec = ''.join(f'<li><span class="md" aria-hidden="true">{m}</span><span><a href="/pdf/{PDF_FOR[p]}.pdf" download data-pdf>{n}</a><small>{s}</small></span></li>' for (p, n, s), m in zip(_PDF_REC, ['⭐', '⭐', '⭐']) if p in PDF_FOR)
+PDF_JS = ("(function(){var L=document.querySelectorAll('.pdfgrid>li'),Q=document.getElementById('pdfq'),N='',none=document.getElementById('pdfnone');"
+          "function f(){var q=(Q.value||'').trim(),k=0;L.forEach(function(li){var show=(!q||li.dataset.q.indexOf(q)>-1)&&(!N||li.dataset.n.indexOf(N)>-1||!li.dataset.n.trim());li.hidden=!show;if(show)k++;"
+          "li.querySelectorAll('.pv a').forEach(function(a){a.hidden=!!N&&a.dataset.nus!==''&&a.dataset.nus!==N})});none.hidden=k>0}"
+          "Q.addEventListener('input',f);document.querySelectorAll('[data-nf]').forEach(function(b){b.addEventListener('click',function(){N=b.dataset.nf;document.querySelectorAll('[data-nf]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});f()})});"
+          # a download is counted once per file per visit
+          "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-pdf]');if(!a)return;var m=a.getAttribute('href').match(/^\\/pdf\\/([a-z0-9-]+)\\.pdf/);if(!m)return;var k='tfpdf'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(x){}"
+          "try{fetch('/api/views',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:'/pdf/'+m[1]+'/'}),keepalive:true})}catch(x){}});"
+          # the counts, and the three most downloaded, appear only once the numbers are real enough to show
+          "fetch('/api/views?list=pdf').then(function(r){return r.json()}).then(function(d){var c={};(d.rows||[]).forEach(function(r){c[r.p.slice(5,-1)]=r.n});var tot=[];"
+          "L.forEach(function(li){var s=0;li.querySelectorAll('.pv a').forEach(function(a){var m=a.getAttribute('href').match(/^\\/pdf\\/([a-z0-9-]+)\\.pdf/);if(m)s+=c[m[1]]||0});"
+          "if(s>=MIN){var e=li.querySelector('.dn');e.textContent='הורד '+s.toLocaleString('he-IL')+' פעמים';e.hidden=false}tot.push([s,li])});"
+          "tot.sort(function(a,b){return b[0]-a[0]});if(tot.length>2&&tot[2][0]>=MIN){var ol=document.querySelector('#pdfpop ol'),md=['🥇','🥈','🥉'];ol.textContent='';"
+          "tot.slice(0,3).forEach(function(t,i){var h=t[1].querySelector('h2 a'),li=document.createElement('li');li.innerHTML='<span class=\"md\" aria-hidden=\"true\">'+md[i]+'</span><span><a></a><small></small></span>';"
+          "var a=li.querySelector('a');a.href=h.getAttribute('href');a.textContent=h.textContent;li.querySelector('small').textContent='הורד '+t[0].toLocaleString('he-IL')+' פעמים';ol.appendChild(li)});document.getElementById('pdfpop').hidden=false}}).catch(function(){})})()").replace('MIN', '25')
 pdfhub = ('<p>כל התפילות כאן הן קובצי PDF מוכנים להדפסה, בניקוד מלא ובגודל A4. הטקסט זהה לנוסח שבאתר, ובכל עמוד מופיעה כתובת האתר. '
           'רוצים לקרוא בטלפון? לחיצה על שם התפילה פותחת אותה באתר, עם הגדלת אותיות.</p>'
-          f'<ul class="pdfgrid">{"".join(_pdf_card(it) for it in PDF_LIST)}</ul>'
+          f'<section class="pdftop rec"><h2>המומלצים שלנו</h2><ol>{_pdf_rec}</ol></section>'
+          '<section class="pdftop" id="pdfpop" hidden><h2>הכי מורידים</h2><ol></ol></section>'
+          '<div class="pdftools"><input id="pdfq" type="search" placeholder="חיפוש תפילה" aria-label="חיפוש תפילה ברשימה">'
+          '<button type="button" data-nf="" aria-pressed="true">כל הנוסחים</button><button type="button" data-nf="עדות המזרח" aria-pressed="false">עדות המזרח</button>'
+          '<button type="button" data-nf="ספרד" aria-pressed="false">ספרד</button><button type="button" data-nf="אשכנז" aria-pressed="false">אשכנז</button></div>'
+          f'<ul class="pdfgrid">{"".join(_pdf_card(it) for it in PDF_LIST)}</ul><p class="pdfnone" id="pdfnone" hidden>לא מצאנו תפילה בשם הזה. <a href="/siddur/">לסידור המלא</a></p>'
           '<div class="prose"><h2>איך מדפיסים</h2><p>לוחצים על הנוסח הרצוי, והקובץ יורד למכשיר. פותחים אותו ובוחרים הדפסה. '
           'כל תפילה אחרת באתר אפשר להדפיס או לשמור כ-PDF מכפתור ”הדפסה” שבדף שלה.</p>'
           '<p>חסרה לכם תפילה בקובץ? <a href="/odot/#kesher">כתבו לנו</a> ונוסיף.</p></div>'
           + chips("עוד באתר", [("/siddur/", "סידור תפילה"), ("/tehillim/", "ספר תהילים"), ("/birkat-kala/", "ברכת כלה להדפסה"), ("/stickers/", "סטיקרים לוואטסאפ")]))
 page("/pdf/", f"תפילות להדפסה PDF: ברכת המזון, תפילת הדרך ועוד | {BRAND}",
      "תפילות להורדה כקובץ PDF מוכן להדפסה: ברכת המזון, תפילת הדרך, קידוש, הבדלה, אשת חיל, ברכת הלבנה ועוד, בניקוד מלא ובשלושה נוסחים.",
-     "תפילות להדפסה ב-PDF", [("תפילות להדפסה", "/pdf/")], after=pdfhub, hub=True, prio="0.6",
-     lead="ברכת המזון, תפילת הדרך, קידוש, הבדלה ועוד, בניקוד מלא ובכל הנוסחים. מורידים ומדפיסים.",
+     "תפילות להדפסה ב-PDF", [("תפילות להדפסה", "/pdf/")], after=pdfhub, hub=True, prio="0.6", script=PDF_JS,
+     lead="ברכת המזון, תפילת הדרך, קידוש, הבדלה, שיר השירים ועוד, בניקוד מלא ובכל הנוסחים. מורידים ומדפיסים.",
      ld=[{"@type": "CollectionPage", "name": "תפילות להדפסה ב-PDF", "url": SITE + "/pdf/", "inLanguage": "he", "isPartOf": WEBSITE}])
 
 # ---------- WhatsApp stickers: built by tools/build-stickers.js and .py, every one carries the site's mark ----------

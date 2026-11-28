@@ -564,7 +564,7 @@ FOOT_JS = "document.addEventListener('click',function(e){var a=e.target.closest&
 FOOT_NAV = ('<details class="fmap"><summary>עוד דפים באתר</summary><nav aria-label="קישורי תחתית"><a href="/siddur/">סידור תפילה</a><a href="/tehillim/">ספר תהילים</a>'
             '<a href="/tehillim/#bakasha">תהילים לפי בקשה</a><a href="/tehillim/yomi/">תהילים יומי</a>'
             '<a href="/tehillim-yachad/">תהילים יחד</a><a href="/sefer/">ספרייה</a><a href="/kelim/">כלים אישיים</a>'
-            '<a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a><a href="/kotel/">תפילה בכותל</a><a href="/leiluy-nishmat/">תהילים לעילוי נשמה</a><a href="/segulat-rachel-imenu/">סגולת רחל אמנו</a><a href="/birkat-kala/">ברכת כלה</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/odot/">אודות ומקורות</a></nav><p class="dclose"><button type="button" data-dclose><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>סגירה</button></p></details>')
+            '<a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a><a href="/kotel/">תפילה בכותל</a><a href="/leiluy-nishmat/">תהילים לעילוי נשמה</a><a href="/segulat-rachel-imenu/">סגולת רחל אמנו</a><a href="/segula-lemetziat-aveida/">תפילה למציאת אבידה</a><a href="/birkat-kala/">ברכת כלה</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/odot/">אודות ומקורות</a></nav><p class="dclose"><button type="button" data-dclose><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>סגירה</button></p></details>')
 FONT_HEAD = '<link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-900.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-700.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-600.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-700.woff2" crossorigin><style>@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/heebo-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/heebo-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/heebo-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/heebo-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Heebo";font-style:normal;font-weight:900;font-display:optional;src:url(/fonts/heebo-hebrew-900.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:900;font-display:optional;src:url(/fonts/heebo-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/assistant-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/assistant-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/assistant-hebrew-600.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/assistant-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/assistant-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/assistant-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>'
 
 WEBSITE = {"@type": "WebSite", "name": BRAND, "url": SITE + "/"}
@@ -788,7 +788,7 @@ by_nus = {n: [p for p in I["prayers"] if p["n"] == n and TEXTS[n].get(p["id"])] 
 # The name alone is the address (tfilah.com/perek-shira/). When the same prayer exists in more than one nusach,
 # the first in the order Edot HaMizrach, Sefard, Ashkenaz has the plain address and the others add their nusach
 # after the name (tfilah.com/tefilat-haderech/ashkenaz/).
-_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
+_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
              "brand", "fonts", "src", "tools", "functions", "mizrach", "sefard", "ashkenaz", "index", "sitemap", "robots", "config", "shim", "sw", "404"}
 TRANSLIT = json.load(open(os.path.join(ROOT, "tools", "translit.json"), encoding="utf-8"))
 _SLUG_CTX = [("שבת", "shabbat"), ("ראש חודש", "rosh-chodesh"), ("רגלים", "regalim"), ("קבלת שבת", "kabbalat"), ("שחרית", "shacharit"), ("מנחה", "mincha"),
@@ -1886,6 +1886,47 @@ page("/kotel/", f"תפילה בכותל המערבי: פסוקים ומזמור�
      "תפילה בכותל המערבי", [("תפילה בכותל המערבי", "/kotel/")], text=k_text, before=k_before, after=k_after, prio="0.8",
      lead="הפסוקים והמזמורים שנהגו לומר ליד הכותל, עם המקור של כל מנהג.",
      ld=[{"@type": "CreativeWork", "name": "תפילה בכותל המערבי", "inLanguage": "he", "isAccessibleForFree": True, "url": SITE + "/kotel/"}])
+
+# ---------- A prayer for finding something lost: the custom of Rabbi Meir Baal HaNes ----------
+# Every text on this page is quoted from a source that was read (data/aveida.json, from Sefaria): the wording in the name of
+# the Baal Shem Tov (Keter Shem Tov, as quoted in Mekor Mayim Chayim, public domain), the custom for a lost thing from
+# Midrash Talpiyot (as quoted in Ta'amei HaMinhagim), and the printer's note there. The Gemara story is told in our words
+# with a link. Nothing is added to the custom; the page says plainly that it is a segula and not a ruling.
+AVEIDA = json.load(open(os.path.join(DATA, "aveida.json"), encoding="utf-8"))
+_kst = AVEIDA["keter_shem_tov"]["text"]
+_kst_say = _kst[_kst.index("אני מנדר"):_kst.index("[")].strip().rstrip(",")
+_kst_how = _kst[_kst.index("[") + 1:_kst.index("]")].strip()
+_kst_end = _kst[_kst.index("ובכן"):_kst.index(", עכ\"ל")].strip()
+_SEF = "https://www.sefaria.org.il/"
+a_before = ('<div class="prose"><p>כשמשהו אבד, נוהגים לנדור צדקה לעילוי נשמת רבי מאיר בעל הנס ולבקש שהאבידה תימצא. '
+            'כך כתוב במדרש תלפיות, שמובא בספר טעמי המנהגים:</p>'
+            f'<blockquote><p>{esc(AVEIDA["talpiot"]["text"].rstrip(":"))}.</p></blockquote>'
+            '<h2 class="sec">איך עושים את זה</h2><ol>'
+            '<li>נודרים סכום כסף לצדקה, לשמן או לנרות לעילוי נשמת רבי מאיר בעל הנס, אם האבידה תימצא.</li>'
+            '<li>אומרים את הנוסח שכאן למטה, ומבקשים במילים שלכם על הדבר שאבד.</li>'
+            '<li>כשהאבידה נמצאת, מקיימים את הנדר.</li></ol>'
+            '<p>לפי מדרש תלפיות, הסגולה מועילה כשלא עבר זמן רב מאז שהדבר אבד.</p></div>')
+a_text = ('<h2 id="nusach">הנוסח</h2><p><small>בשם הבעל שם טוב, מתוך ספר כתר שם טוב. בטעמי המנהגים, שמביא את אותו נוסח, כתוב ”אני מנדב”.</small></p>'
+          f'<p>{esc(_kst_say)}.</p>'
+          f'<p><small>[{esc(_kst_how)}]</small></p>'
+          f'<p>{esc(_kst_end)}.</p>')
+a_after = ('<div class="prose"><h2 class="sec">פעמיים או שלוש?</h2>'
+           '<p>בהערת המדפיס בטעמי המנהגים מובא בשם ספר לב חיים, שכשנודרים לעילוי נשמת רבי מאיר בעל הנס אומרים ”אלהא דמאיר עננו” פעמיים ולא שלוש, ואומרים ”דמאיר” ולא ”דרבי מאיר”. '
+           'עוד כתוב שם, בשם עבודת הקודש לחיד״א, שמי שאומר את המילים האלה יכוון למה שכיוון רבי מאיר כשנענה.</p>'
+           '<h2 class="sec">מאיפה זה בא</h2>'
+           f'<p>הגמרא במסכת עבודה זרה (<a href="{_SEF}Avodah_Zarah.18a" target="_blank" rel="noopener">דף יח, א</a>) מספרת שרבי מאיר נתן כסף לשומר כדי לשחרר את גיסתו מבית הסוהר, '
+           'ואמר לו שאם יגיע לסכנה יאמר ”אלהא דמאיר ענני”, וינצל. מכאן המנהג לבקש בזכותו של רבי מאיר בעת צרה.</p>'
+           '<h2 class="sec">מקורות</h2><ul>'
+           f'<li>הנוסח: <a href="{_SEF}{AVEIDA["keter_shem_tov"]["ref"]}" target="_blank" rel="noopener">{esc(AVEIDA["keter_shem_tov"]["heRef"])}</a>, בשם ספר כתר שם טוב (נחלת הכלל).</li>'
+           f'<li>המנהג לאבידה והערת המדפיס: <a href="{_SEF}Ta\'amei_HaMinhagim,_Segulot.4.1" target="_blank" rel="noopener">טעמי המנהגים, עניני סגולות ד, א</a>, בשם מדרש תלפיות.</li>'
+           f'<li>הסיפור על רבי מאיר: <a href="{_SEF}Avodah_Zarah.18a" target="_blank" rel="noopener">עבודה זרה יח, א</a>.</li></ul>'
+           '<p><small>זו סגולה ולא הלכה. האתר מביא אותה כפי שהיא כתובה במקורות ואינו פוסק בה. בכל שאלה שואלים רב.</small></p></div>'
+           + chips("עוד באתר", [("/segulat-rachel-imenu/", "סגולת רחל אמנו"), ("/tefila-al-haparnasa/", "תפילה על הפרנסה"), ("/tefilat-haderech/", "תפילת הדרך"), ("/tehillim/", "ספר תהילים"), ("/pdf/", "תפילות להדפסה")]))
+page("/segula-lemetziat-aveida/", f"תפילה וסגולה למציאת אבידה: רבי מאיר בעל הנס | {BRAND}",
+     "מה אומרים כשמשהו אבד: הסגולה של רבי מאיר בעל הנס למציאת אבידה, הנוסח בשם הבעל שם טוב ”אלהא דמאיר עננו”, ומה כתוב על כך במקורות.",
+     "תפילה למציאת אבידה", [("תפילה למציאת אבידה", "/segula-lemetziat-aveida/")], text=a_text, before=a_before, after=a_after, prio="0.8",
+     lead="משהו אבד? הסגולה של רבי מאיר בעל הנס, הנוסח המלא ומה כתוב במקורות.",
+     ld=[{"@type": "Article", "headline": "תפילה וסגולה למציאת אבידה", "inLanguage": "he", "url": SITE + "/segula-lemetziat-aveida/"}])
 
 # ---------- the forty-day custom of Rachel Imenu ----------
 # A custom that passes by word of mouth. The page describes it as the two pages that were read describe it, says plainly

@@ -558,5 +558,15 @@
     "file": "parashat-haketoret"
    }
   ]
+ },
+ {
+  "name": "תפילה למציאת אבידה",
+  "versions": [
+   {
+    "path": "/segula-lemetziat-aveida/",
+    "nusach": "",
+    "file": "segula-lemetziat-aveida"
+   }
+  ]
  }
 ]

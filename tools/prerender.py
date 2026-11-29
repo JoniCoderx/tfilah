@@ -173,6 +173,17 @@ footer nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding-i
 
 # class token that triggers the block -> css
 CSS_BLOCKS = [
+("emb", """
+.emb{background:#F7FAFD;border:1px solid #E1EAF2;border-radius:1rem;padding:1rem;display:grid;gap:.75rem;margin:.5rem 0 1rem}
+.emb .ectl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.emb select{min-block-size:2.75rem;border:1px solid #C9DCEC;border-radius:.75rem;padding:0 .8rem;font:inherit;font-weight:700;background:#fff;color:#0B2E4F}
+.emb .ed{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;min-block-size:2.75rem}
+.emb .eprev{background:repeating-conic-gradient(#EEF3F8 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:.75rem;padding:.75rem;overflow:auto}
+.emb .eprev iframe{display:block;border:0;max-width:100%}
+.emb .el{font-weight:700}
+.emb textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid #C9DCEC;border-radius:.75rem;padding:.6rem;background:#fff;color:#0B2E4F;resize:vertical}
+.emb #ecopy{justify-self:start;min-block-size:2.9rem;padding:0 1.3rem;border:0;border-radius:.8rem;background:#0A5CA8;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+"""),
 ("pdfl", """
 .pdfl{display:inline-flex;align-items:center;gap:.4rem;margin:.5rem 0 0;min-block-size:2.75rem;padding:0 1rem;border-radius:999px;border:1px solid #C9DCEC;background:#fff;color:#0A5CA8;font-weight:700;font-size:.95rem;text-decoration:none}
 .pdfl:hover{background:#F2F8FD}
@@ -815,7 +826,7 @@ by_nus = {n: [p for p in I["prayers"] if p["n"] == n and TEXTS[n].get(p["id"])] 
 # The name alone is the address (tfilah.com/perek-shira/). When the same prayer exists in more than one nusach,
 # the first in the order Edot HaMizrach, Sefard, Ashkenaz has the plain address and the others add their nusach
 # after the name (tfilah.com/tefilat-haderech/ashkenaz/).
-_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "tefila-lehatzlacha", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
+_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "tefila-lehatzlacha", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "zmanei-shabbat-leatar", "embed", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
              "brand", "fonts", "src", "tools", "functions", "mizrach", "sefard", "ashkenaz", "index", "sitemap", "robots", "config", "shim", "sw", "404"}
 TRANSLIT = json.load(open(os.path.join(ROOT, "tools", "translit.json"), encoding="utf-8"))
 _SLUG_CTX = [("שבת", "shabbat"), ("ראש חודש", "rosh-chodesh"), ("רגלים", "regalim"), ("קבלת שבת", "kabbalat"), ("שחרית", "shacharit"), ("מנחה", "mincha"),
@@ -2297,6 +2308,7 @@ for c in SH_CITIES:
             f'<div class="prose"><p>השבת הקרובה ב{esc(name)}, ערב שבת <span id="zq3">{dtxt(f0)}</span>, נכנסת בשעה <b id="zq1">{cand}</b> (הדלקת נרות) ויוצאת במוצאי שבת בשעה <b id="zq2">{hav}</b>. '
             f'הדף מחשב את הזמנים מחדש בכל כניסה, כך שתמיד מוצגת השבת הקרובה.</p></div>'
             f'<p class="note">הזמנים מחושבים לפי מיקום {esc(name)} ושעון המקום, ועשויים לסטות בדקה או שתיים מלוחות אחרים. הדלקת נרות לפי המנהג המקובל במקום ({mins} דקות לפני השקיעה). למעשה יש להחמיר ולהקדים.</p>'
+            + f'<p class="applink"><a href="/zmanei-shabbat-leatar/">יש לכם אתר? הוסיפו אליו את זמני השבת ב{esc(name)}</a></p>'
             + chips("לקראת שבת", [("/siddur/", "סידור תפילה"), ("/tehillim/", "ספר תהילים"), ("/tehillim/yomi/", "תהילים יומי"), ("/tehillim-yachad/", "תהילים יחד"), (f"/zmanei-hayom/{slug}/", "זמני היום ב" + name), ("/zmanei-shabbat/", "זמני שבת בכל הערים")])
             + chips("ערים נוספות", (lambda i: [sh_links[(i + k) % len(sh_links)] for k in range(1, 13)])(next(n for n, l in enumerate(sh_links) if l[0] == f"/zmanei-shabbat/{slug}/"))))
     page(f"/zmanei-shabbat/{slug}/", f"זמני שבת ב{name}: כניסת שבת ויציאת שבת השבוע | {BRAND}",
@@ -2416,6 +2428,65 @@ page("/zmanei-hayom/", f"זמני היום לפי עיר: הנץ החמה, שק�
           "mainEntity": item_list([f"/zmanei-hayom/{c[0]}/" for c in SH_CITIES])}])
 
 jr = shabbat_rows(SH_CITIES[0])[0]
+# ---------- Shabbat times for other websites: a small card a synagogue pastes into its own site ----------
+# /embed/shabbat/<city>/ is a tiny page made to sit in an <iframe>: it computes the coming Shabbat with the same sun formula
+# as the city pages (SH_CALC), so it never goes stale. It is kept out of search engines (noindex, not in the sitemap).
+# The code people copy also carries a plain link to the city page, written into their own page, so the credit is theirs to keep.
+# /zmanei-shabbat-leatar/ builds that code. _headers lets only /embed/ be framed by other sites.
+EMBED_CSS = ("*{margin:0;box-sizing:border-box}html,body{background:transparent}"
+             "body{font-family:Heebo,Assistant,Arial,sans-serif;direction:rtl;color:#0B2E4F}"
+             ".c{background:#fff;border:1px solid #DCE6F0;border-radius:14px;padding:12px 14px 10px;max-width:420px}"
+             ".h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.h b{font-size:17px;font-weight:800}.h span{font-size:12px;color:#6A7F92}"
+             ".t{display:grid;grid-template-columns:1fr 1fr;gap:8px}.t div{background:#F3F8FD;border-radius:10px;padding:8px 10px;text-align:center}"
+             ".t small{display:block;font-size:12px;color:#4A6279;font-weight:700}.t strong{display:block;font-size:24px;font-weight:800;direction:ltr;margin-top:2px}"
+             ".f{margin-top:8px;font-size:11px;text-align:center}.f a{color:#0A5CA8;text-decoration:none;font-weight:700}"
+             "body.dark .c{background:#13233A;border-color:#24405F;color:#EAF3FB}body.dark .t div{background:#1B3150}body.dark .t small,body.dark .h span{color:#A9C2DA}body.dark .f a{color:#7FC4F5}")
+EMBED_JS = ("(function(){try{var P=__P__,MON=['בינואר','בפברואר','במרץ','באפריל','במאי','ביוני','ביולי','באוגוסט','בספטמבר','באוקטובר','בנובמבר','בדצמבר'];" + SH_CALC +
+            "if(/[?&]theme=dark/.test(location.search))document.body.className='dark';"
+            "var w=week(P,friday(P));if(!w)return;document.getElementById('d').textContent='ערב שבת '+w.f.getUTCDate()+' '+MON[w.f.getUTCMonth()];"
+            "document.getElementById('a').textContent=w.c;document.getElementById('b').textContent=w.h;"
+            # one count per visit, so we know the card is in use; nothing about the visitor or the host site is sent
+            "try{var k='tfe'+P.s;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');fetch('/api/views',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:'/embed/shabbat/'+P.s+'/'}),keepalive:true})}}catch(x){}"
+            "}catch(e){}})();")
+for c in SH_CITIES:
+    slug, name, lat, lon, tz, mins = c
+    r0 = shabbat_rows(c, 1)[0]
+    doc = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+           f'<meta name="robots" content="noindex"><title>זמני שבת ב{esc(name)} | {BRAND}</title><style>{EMBED_CSS}</style></head><body>'
+           f'<div class="c"><div class="h"><b>זמני שבת ב{esc(name)}</b><span id="d">ערב שבת</span></div>'
+           f'<div class="t"><div><small>כניסת שבת</small><strong id="a">{r0[2]}</strong></div><div><small>יציאת שבת</small><strong id="b">{r0[3]}</strong></div></div>'
+           f'<p class="f"><a href="{SITE}/zmanei-shabbat/{slug}/?utm_source=embed" target="_blank" rel="noopener">זמנים מאתר תפילה · tfilah.com</a></p></div>'
+           f'<script>{EMBED_JS.replace("__P__", json.dumps({"lat": lat, "lon": lon, "tz": tz, "m": mins, "s": slug}))}</script></body></html>\n')
+    out = os.path.join(ROOT, "embed", "shabbat", slug, "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8").write(doc)
+
+_emb_opts = "".join(f'<option value="{c[0]}"{" selected" if c[0] == "jerusalem" else ""}>{esc(c[1])}</option>' for c in SH_CITIES)
+EMB_JS = ("(function(){var S=document.getElementById('ecity'),T=document.getElementById('etheme'),F=document.getElementById('eprev'),C=document.getElementById('ecode'),B=document.getElementById('ecopy');"
+          "function code(){var s=S.value,n=S.options[S.selectedIndex].text,q=T.checked?'?theme=dark':'';F.src='/embed/shabbat/'+s+'/'+q;"
+          "C.value='<iframe src=\"https://tfilah.com/embed/shabbat/'+s+'/'+q+'\" title=\"זמני שבת ב'+n+'\" width=\"340\" height=\"150\" style=\"border:0;max-width:100%\" loading=\"lazy\"></iframe>\\n'"
+          "+'<p style=\"font-size:13px;margin:2px 0 0\"><a href=\"https://tfilah.com/zmanei-shabbat/'+s+'/\">זמני שבת ב'+n+'</a> מאתר תפילה</p>'}"
+          "S.addEventListener('change',code);T.addEventListener('change',code);"
+          "B.addEventListener('click',function(){C.select();var done=function(){B.textContent='הועתק ✓';setTimeout(function(){B.textContent='העתקת הקוד'},2000)};"
+          "if(navigator.clipboard)navigator.clipboard.writeText(C.value).then(done,function(){document.execCommand('copy');done()});else{document.execCommand('copy');done()}});code()})();")
+emb_body = ('<div class="emb"><div class="ectl"><label for="ecity">עיר</label><select id="ecity">' + _emb_opts + '</select>'
+            '<label class="ed"><input type="checkbox" id="etheme"> רקע כהה</label></div>'
+            '<div class="eprev"><iframe id="eprev" title="תצוגה מקדימה" width="340" height="150" loading="lazy"></iframe></div>'
+            '<label for="ecode" class="el">הקוד להדבקה באתר שלכם</label><textarea id="ecode" rows="5" readonly dir="ltr"></textarea>'
+            '<button type="button" id="ecopy">העתקת הקוד</button></div>'
+            '<div class="prose"><h2>איך מוסיפים</h2><ol><li>בוחרים עיר, ואם האתר כהה מסמנים ”רקע כהה”.</li><li>לוחצים ”העתקת הקוד”.</li>'
+            '<li>מדביקים את הקוד בעמוד באתר שלכם, במקום שבו רוצים שהזמנים יופיעו. ברוב מערכות האתרים (וורדפרס, Wix ואחרות) מדביקים אותו ברכיב ”HTML” או ”קוד”.</li></ol>'
+            '<h2>מה מקבלים</h2><p>קופסה קטנה עם זמני כניסת השבת ויציאתה לשבת הקרובה. היא מתעדכנת לבד בכל שבוע, בלי שתצטרכו לעשות דבר. '
+            'הזמנים מחושבים כמו בדף זמני השבת באתר: הדלקת נרות לפני השקיעה לפי מנהג העיר, ויציאת שבת בצאת הכוכבים.</p>'
+            '<p>השימוש מותר לכל אתר, בתנאי שהקוד נשאר כמו שהוא, עם הקישור לאתר תפילה שמתחת לקופסה. הקופסה לא שומרת עוגיות ולא אוספת מידע על המבקרים באתר שלכם.</p>'
+            '<p>חסרה לכם עיר? <a href="/odot/#kesher">כתבו לנו</a> ונוסיף.</p></div>'
+            + chips("עוד באתר", [("/zmanei-shabbat/", "זמני שבת בכל הערים"), ("/zmanei-hayom/", "זמני היום"), ("/tefilot-lehadpasa/", "תפילות להדפסה"), ("/stickers/", "סטיקרים לוואטסאפ")]))
+page("/zmanei-shabbat-leatar/", f"זמני שבת לאתר שלכם: קופסה להדבקה שמתעדכנת לבד | {BRAND}",
+     "זמני כניסת ויציאת שבת לאתר של בית הכנסת או הקהילה: בוחרים עיר, מעתיקים קוד אחד ומדביקים. הזמנים מתעדכנים לבד בכל שבוע, בלי עוגיות ובלי פרסומות.",
+     "זמני שבת לאתר שלכם", [("זמני שבת", "/zmanei-shabbat/"), ("זמני שבת לאתר שלכם", "/zmanei-shabbat-leatar/")], after=emb_body, hub=True, prio="0.5", script=EMB_JS,
+     lead="לבתי כנסת, לקהילות ולכל אתר: קופסת זמני שבת שמתעדכנת לבד. בוחרים עיר, מעתיקים ומדביקים.",
+     ld=[{"@type": "WebPage", "name": "זמני שבת לאתר שלכם", "url": SITE + "/zmanei-shabbat-leatar/", "inLanguage": "he", "isPartOf": WEBSITE}])
+
 shhub = ('<ul class="cards">' + "".join(f'<li data-p="{c[2]},{c[3]},{c[4]},{c[5]}"><a href="/zmanei-shabbat/{c[0]}/"><b>{esc(c[1])}</b><small>כניסה {shabbat_rows(c, 1)[0][2]} · יציאה {shabbat_rows(c, 1)[0][3]}</small></a></li>' for c in SH_CITIES) + '</ul>'
          '<p class="note">הזמנים בכרטיסים הם לשבת הקרובה, ומתעדכנים מעצמם בכל שבוע. בדף של כל עיר יש גם לוח לשבתות הבאות.</p>'
          '<div class="prose"><h2>מתי יוצאת שבת השבוע?</h2><p>צאת השבת משתנה מעיר לעיר ומשבוע לשבוע, כי היא תלויה בשעת השקיעה במקום. '

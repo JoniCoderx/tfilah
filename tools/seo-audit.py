@@ -15,7 +15,7 @@ import os, re, sys, html, json, collections
 
 ROOT = os.getcwd()
 SITE = "https://tfilah.com"
-NOT_PAGES = {"data", "brand", "icons", "src", "tools", "functions", "node_modules", "admin", "docs"}
+NOT_PAGES = {"data", "brand", "icons", "src", "tools", "functions", "node_modules", "admin", "docs", "embed"}
 MAX_EXAMPLES = 5
 DESC_MIN, DESC_MAX = 120, 160
 

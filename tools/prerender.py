@@ -185,7 +185,7 @@ CSS_BLOCKS = [
 .emb #ecopy{justify-self:start;min-block-size:2.9rem;padding:0 1.3rem;border:0;border-radius:.8rem;background:#0A5CA8;color:#fff;font:inherit;font-weight:800;cursor:pointer}
 """),
 ("pdfl", """
-.pdfl{display:inline-flex;align-items:center;gap:.4rem;margin:.5rem 0 0;min-block-size:2.75rem;padding:0 1rem;border-radius:999px;border:1px solid #C9DCEC;background:#fff;color:#0A5CA8;font-weight:700;font-size:.95rem;text-decoration:none}
+.pdfl{display:inline-flex;align-items:center;gap:.4rem;margin:.5rem 0 .75rem;min-block-size:2.75rem;padding:0 1rem;border-radius:999px;border:1px solid #C9DCEC;background:#fff;color:#0A5CA8;font-weight:700;font-size:.95rem;text-decoration:none}
 .pdfl:hover{background:#F2F8FD}
 @media print{.pdfl,.pdfh{display:none}}
 .pdfh{display:inline-block;margin:.5rem .6rem 0;font-size:.9rem;color:#0A5CA8}
@@ -283,6 +283,7 @@ html[data-theme=dark] .stkgrid img{filter:invert(1) hue-rotate(180deg)}
 @media print{.acts{display:none!important}}
 /* phones: the buttons always share one row and never wrap */
 @media (max-width:30rem){.acts{gap:.3rem}.acts a,.acts button{flex:1 1 auto;min-inline-size:0;padding-inline:.5rem;gap:.3rem;font-size:.9rem}.acts [data-act=print] span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}.acts [data-act=print]{flex:0 0 2.75rem;padding-inline:0}}
+.rside .acts{gap:.3rem}.rside .acts a,.rside .acts button{flex:1 1 auto;min-inline-size:0;padding-inline:.5rem;gap:.3rem;font-size:.9rem}.rside .acts [data-act=print] span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}.rside .acts [data-act=print]{flex:0 0 2.75rem;padding-inline:0}.rside .bar{flex-wrap:wrap}.rside .nus{flex-wrap:wrap;white-space:normal}
 .sidebar{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:0 0 .6rem}.sidebar .bar{margin:0;min-height:0;flex:0 1 auto}
 .sideacts{display:flex;gap:.35rem;margin:0}
 .sideacts button,.sideacts a{display:grid;place-items:center;inline-size:2.75rem;block-size:2.75rem;padding:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;border-radius:999px}
@@ -708,7 +709,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
         acts = (f'<div class="acts" role="group" aria-label="שיתוף ושמירה"><a class="wa" data-act="wa" target="_blank" rel="noopener" href="https://wa.me/?text={quote(h1 + " | תפילה " + url)}" aria-label="שיתוף בוואטסאפ">{IC_WA}<span>שיתוף</span></a>'
                 f'<button type="button" data-act="copy" aria-label="העתקת קישור">{IC_COPY}<span>קישור</span></button>{_save}'
                 f'<button type="button" data-act="print" aria-label="הדפסה או שמירה כ-PDF">{IC_PRINT}<span>הדפסה</span></button></div><p class="vcount" hidden></p>'
-                + (f'<a class="pdfl" href="/pdf/{PDF_FOR[path]}.pdf" download onclick="try{{fetch(\'/api/views\',{{method:\'POST\',headers:{{\'content-type\':\'application/json\'}},body:JSON.stringify({{p:\'/pdf/{PDF_FOR[path]}/\'}}),keepalive:true}})}}catch(e){{}}">{IC_DL}הורדה כ-PDF להדפסה</a><a class="pdfh" href="/tefilot-lehadpasa/#eich-shomrim">איך שומרים בטלפון?</a>' if path in PDF_FOR else ''))
+                + (f'<a class="pdfl" href="/pdf/{PDF_FOR[path]}.pdf" download onclick="try{{fetch(\'/api/views\',{{method:\'POST\',headers:{{\'content-type\':\'application/json\'}},body:JSON.stringify({{p:\'/pdf/{PDF_FOR[path]}/\'}}),keepalive:true}})}}catch(e){{}}">{IC_DL}הורדה כ-PDF להדפסה</a>' if path in PDF_FOR else ''))
         side = (f'<div class="rside">{acts}{before}<div class="sidebar">{bar}</div></div>'
                 # what a printed copy or a saved PDF carries: the site's mark and address at the top, and the page address at the end
                 )

@@ -90,6 +90,9 @@ ok(au.checked >= 8 && au.sitemapUrls > 1000 && !au.blocksAll, "SEO audit reads t
 ok(au.issues.filter(x => x.sev === "P0").length === 0, "no P0 issues in the built site: " + JSON.stringify(au.issues.filter(x => x.sev === "P0").slice(0, 3)));
 const st = await (await call("/api/admin/data?q=status", { headers: { cookie: c2 } })).json();
 ok(st.integrations.some(x => x.name === "IndexNow" && x.state === "key published"), "IndexNow key file is published");
+const nmx = await (await call("/api/admin/data?q=names&p=" + encodeURIComponent("/siddur/,/tehillim/23/,/no-such-page/,bad"), { headers: { cookie: c2 } })).json();
+ok(nmx.names["/siddur/"] && nmx.names["/tehillim/23/"] === "תהילים פרק כג" && !("/no-such-page/" in nmx.names) && !("bad" in nmx.names), "page names come from the pages themselves (" + JSON.stringify(nmx.names) + ")");
+ok((await call("/api/admin/data?q=names&p=/siddur/")).status === 401, "names need a session");
 ok((await call("/api/admin/logout", { method: "POST" })).headers.get("set-cookie").includes("Max-Age=0"), "logout clears the cookie");
 
 console.log(`${pass + fail} checks, ${pass} passed, ${fail} failed`);

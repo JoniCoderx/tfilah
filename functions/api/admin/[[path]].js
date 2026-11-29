@@ -112,6 +112,29 @@ async function live(db, env) {
            recent: recent.results, series: series.results, lastEvent: (last && last.t) || null };
 }
 
+// The dashboard shows each page by its name, not its address: the name is the page's own <h1> (or its title),
+// read from the built site, so a new page is named as soon as it is published. Kept in memory while the worker lives.
+const NAMES = new Map();
+async function pageNames(env, list) {
+  const ps = [...new Set(list.split(","))].filter(p => /^\/[a-z0-9][a-z0-9\-\/]{0,90}\/$/.test(p)).slice(0, 80);
+  const out = {};
+  await Promise.all(ps.map(async p => {
+    if (!NAMES.has(p) && env.ASSETS) {
+      let name = "";
+      try {
+        const r = await env.ASSETS.fetch(new Request(SITE + p));
+        if (r.status === 200) {
+          const s = await r.text(), h = s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/), t = s.match(/<title>([^<]*)/);
+          name = ((h && h[1].replace(/<[^>]+>/g, " ")) || (t && t[1].split(" | ")[0]) || "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim().slice(0, 80);
+        }
+      } catch (e) { /* the address is shown instead */ }
+      NAMES.set(p, name);
+    }
+    if (NAMES.get(p)) out[p] = NAMES.get(p);
+  }));
+  return { names: out };
+}
+
 async function trend(db, env, days) {
   await ensureAnalytics(db);
   const end = new Date(nowMs(env)), d0 = new Date(end - (days - 1) * 864e5).toISOString().slice(0, 10), p0 = new Date(end - (2 * days - 1) * 864e5).toISOString().slice(0, 10);
@@ -198,6 +221,7 @@ export async function onRequest(context) {
   const u = new URL(request.url), q = u.searchParams.get("q"), db = env.DB;
   try {
     if (q === "me") return json({ email: s.e, expires: s.x });
+    if (q === "names") return json(await pageNames(env, u.searchParams.get("p") || ""));
     if (q === "status") return json(await status(db, env));
     if (q === "audit") return json(await seoAudit(env));
     if (!db) return json({ error: "database not connected" }, 503);

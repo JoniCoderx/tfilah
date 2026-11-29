@@ -30,7 +30,7 @@ svg.chart{width:100%;height:150px;display:block}.note{color:var(--muted);font-si
 .err{color:var(--bad);min-height:1.5em;margin-top:8px}.sev{font-weight:700;border-radius:6px;padding:0 6px}.sev.P0{color:#fff;background:var(--bad)}.sev.P1{color:#fff;background:var(--warn)}.sev.P2{background:var(--chip)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
+.pp{display:block;font-size:11px;color:var(--muted);direction:ltr;text-align:right;unicode-bidi:isolate}</style></head><body>
 <div id="loginView" hidden>
   <form class="card login" id="loginForm" autocomplete="on">
     <h1>מרכז הבקרה של תפילה</h1><p class="sub">כניסה למנהלים בלבד.</p>
@@ -63,7 +63,7 @@ svg.chart{width:100%;height:150px;display:block}.note{color:var(--muted);font-si
         <div class="card"><h2>עמודים פתוחים עכשיו</h2><table><tbody id="tLivePages"></tbody></table></div>
         <div class="card"><h2>מקורות, עכשיו</h2><table><tbody id="tLiveCh"></tbody></table><h2 style="margin-top:12px">מכשירים</h2><table><tbody id="tLiveDev"></tbody></table></div>
       </div>
-      <div class="card" style="margin-top:12px"><h2>אירועים אחרונים</h2><table><thead><tr><th>שעה</th><th>אירוע</th><th>עמוד</th><th>מקור</th><th>מכשיר</th></tr></thead><tbody id="tRecent"></tbody></table>
+      <div class="card" style="margin-top:12px"><h2>אירועים אחרונים</h2><div style="overflow-x:auto"><table><thead><tr><th>שעה</th><th>אירוע</th><th>עמוד</th><th>מקור</th><th>מכשיר</th></tr></thead><tbody id="tRecent"></tbody></table></div>
         <p class="note">אין כאן שום פרט מזהה: רק עמוד ציבורי, קטגוריית מקור וסוג מכשיר. התנועה של המנהלים עצמם לא נספרת בדפדפן הזה.</p></div>
     </section>
     <section id="tab-trend" hidden>
@@ -97,12 +97,17 @@ svg.chart{width:100%;height:150px;display:block}.note{color:var(--muted);font-si
 var $=function(id){return document.getElementById(id)},paused=false,timer=null,lastOk=0,trendData=null,days=30;
 function api(q){return fetch('/api/admin/data?q='+q,{credentials:'same-origin',cache:'no-store'}).then(function(r){if(r.status===401){show(false);throw new Error('401')}if(!r.ok)throw new Error(String(r.status));return r.json()})}
 function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
-function rows(tbody,list,label,max){tbody.textContent='';if(!list||!list.length){var tr=el('tr');tr.appendChild(el('td','אין נתונים עדיין','sub'));tbody.appendChild(tr);return}
-  var top=Math.max.apply(null,list.map(function(r){return r.n}));list.slice(0,max||20).forEach(function(r){var tr=el('tr'),a=el('td',label(r)),b=el('td'),c=el('td',fmt(r.n),'n');a.className='ltr';
+function rows(tbody,list,label,max,isPage){tbody.textContent='';if(!list||!list.length){var tr=el('tr');tr.appendChild(el('td','אין נתונים עדיין','sub'));tbody.appendChild(tr);return}
+  var top=Math.max.apply(null,list.map(function(r){return r.n}));list.slice(0,max||20).forEach(function(r){var tr=el('tr'),a=isPage?pcell(label(r)):el('td',label(r)),b=el('td'),c=el('td',fmt(r.n),'n');
   var bar=el('div',null,'bar'),i=el('i');i.style.width=Math.max(3,Math.round(r.n/top*100))+'%';bar.appendChild(i);b.appendChild(bar);b.style.width='35%';tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tbody.appendChild(tr)})}
 function fmt(n){return Number(n||0).toLocaleString('he-IL')}
-var CH={direct:'ישירה / לא ידוע',internal:'מתוך האתר',referral:'אתרים אחרים'};function chName(c){return CH[c]||c}
+var CH={direct:'ישירה / לא ידוע',internal:'מתוך האתר',referral:'אתרים אחרים','search:google':'חיפוש בגוגל','search:bing':'חיפוש בבינג','search:duckduckgo':'חיפוש ב-DuckDuckGo','search:yahoo':'חיפוש ביאהו','social:facebook':'פייסבוק','social:instagram':'אינסטגרם','social:whatsapp':'וואטסאפ','social:telegram':'טלגרם','social:x':'X (טוויטר)','social:youtube':'יוטיוב','ai:chatgpt':'ChatGPT','ai:perplexity':'Perplexity','ai:gemini':'Gemini','ai:copilot':'Copilot','ai:claude':'Claude','ai:grok':'Grok','utm:fb':'פוסט בפייסבוק','utm:whatsapp':'קישור בוואטסאפ','utm:share':'שיתוף מהאתר','utm:popup':'החלון של חנוכה','utm:embed':'קופסת זמני שבת באתר אחר','utm:chanukah':'שיתוף זמני חנוכה','utm:shabbat':'שיתוף זמני שבת'};function chName(c){return CH[c]||c}
 var DV={m:'טלפון',t:'טאבלט',d:'מחשב'};
+var APP={'/':'דף הבית','/#home':'דף הבית (באפליקציה)','/#siddur':'סידור (באפליקציה)','/#tehillim':'ספר תהילים (באפליקציה)','/#sifriya':'ספרייה (באפליקציה)','/#zikaron':'תהילים יחד: רשימת הקריאות','/#m':'תהילים יחד: קורא בקריאה משותפת','/#kelim':'כלים (באפליקציה)','/#tmicha':'תמיכה באתר','/#rav':'שאלה לעוזר','/#favorites':'תפילות שמורות','/#p':'תפילה מהסידור (באפליקציה)','/#t':'פרק תהילים (באפליקציה)','/#k':'תהילים לפי בקשה (באפליקציה)','/#b':'ספר מהספרייה (באפליקציה)','/#kli':'כלי (באפליקציה)','/#shem':'תהילים לפי שם (באפליקציה)','/#n':'תפילה (באפליקציה)','/y/':'תהילים יחד: קישור לקריאה'},NAMES={},asked={};
+function nm(p){return APP[p]||NAMES[p]||p}
+function pcell(p){var td=el('td');td.setAttribute('data-p',p);fillp(td);return td}
+function fillp(td){var p=td.getAttribute('data-p'),n=nm(p);td.textContent='';td.appendChild(el('span',n));if(n!==p){var s=el('small',p,'pp');td.appendChild(s)}}
+function names(){var need=[].slice.call(document.querySelectorAll('[data-p]')).map(function(td){return td.getAttribute('data-p')}).filter(function(p){return !APP[p]&&!(p in NAMES)&&!asked[p]&&/^\/[a-z0-9]/.test(p)});need=need.filter(function(p,i){return need.indexOf(p)===i}).slice(0,80);if(!need.length)return;need.forEach(function(p){asked[p]=1});api('names&p='+encodeURIComponent(need.join(','))).then(function(d){Object.keys(d.names||{}).forEach(function(k){NAMES[k]=d.names[k]});[].forEach.call(document.querySelectorAll('[data-p]'),fillp)}).catch(function(){})}
 function bars(svg,points){svg.textContent='';var W=svg.clientWidth||600,H=150,n=points.length;svg.setAttribute('viewBox','0 0 '+W+' '+H);if(!n)return;var mx=Math.max(1,Math.max.apply(null,points.map(function(p){return p[1]}))),bw=W/n;
   points.forEach(function(p,i){var h=Math.round(p[1]/mx*(H-24)),r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',W-(i+1)*bw+1);r.setAttribute('y',H-h-14);r.setAttribute('width',Math.max(1,bw-2));r.setAttribute('height',h);r.setAttribute('rx',2);r.setAttribute('fill','var(--accent2)');
   var t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=p[0]+': '+p[1];r.appendChild(t);svg.appendChild(r)});
@@ -110,17 +115,17 @@ function bars(svg,points){svg.textContent='';var W=svg.clientWidth||600,H=150,n=
   var t2=tx.cloneNode();t2.setAttribute('x',2);t2.setAttribute('text-anchor','start');t2.textContent=points[n-1][0];svg.appendChild(t2)}
 function hhmm(t){var d=new Date(t*1000);return d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function loadLive(){if(paused)return;api('live').then(function(d){lastOk=Date.now();$('kActive').textContent=fmt(d.active);$('k5').textContent=fmt(d.pv.m5);$('k30').textContent=fmt(d.pv.m30);$('k15').textContent='15 דקות: '+fmt(d.pv.m15);$('k24').textContent=fmt(d.pv.h24);
-  $('kPrev').textContent='24 השעות שלפני כן: '+fmt(d.prev24);rows($('tLivePages'),d.pages,function(r){return r.p});rows($('tLiveCh'),d.channels,function(r){return chName(r.c)});rows($('tLiveDev'),d.devices,function(r){return DV[r.d]||r.d});
+  $('kPrev').textContent='24 השעות שלפני כן: '+fmt(d.prev24);rows($('tLivePages'),d.pages,function(r){return r.p},20,true);rows($('tLiveCh'),d.channels,function(r){return chName(r.c)});rows($('tLiveDev'),d.devices,function(r){return DV[r.d]||r.d});
   var by={};(d.series||[]).forEach(function(s){by[s.m]=s.n});var pts=[];for(var m=Math.floor(d.now/60)*60-3540;m<=d.now;m+=60)pts.push([hhmm(m).slice(0,5),by[m]||0]);bars($('chartLive'),pts);
   var tb=$('tRecent');tb.textContent='';if(!d.recent.length){var tr=el('tr');tr.appendChild(el('td','אין אירועים ב-24 השעות האחרונות','sub'));tb.appendChild(tr)}
-  d.recent.forEach(function(r){var tr=el('tr');[hhmm(r.t),{pv:'צפייה',print:'הדפסה',share:'שיתוף',stk:'סטיקר נשלח',dl:'סטיקר הורד'}[r.k]||r.k,r.p,chName(r.c),DV[r.d]||r.d].forEach(function(x,i){var td=el('td',x);if(i===2)td.className='ltr';tr.appendChild(td)});tb.appendChild(tr)});
+  d.recent.forEach(function(r){var tr=el('tr');[hhmm(r.t),{pv:'צפייה',print:'הדפסה',share:'שיתוף',stk:'סטיקר נשלח',dl:'סטיקר הורד'}[r.k]||r.k,r.p,chName(r.c),DV[r.d]||r.d].forEach(function(x,i){tr.appendChild(i===2?pcell(x):el('td',x))});tb.appendChild(tr)});names();
   state()}).catch(function(e){if(e.message!=='401')state(e.message)})}
 function state(err){var age=(Date.now()-lastOk)/1000,dot=$('liveDot'),s=$('liveState');if(paused){dot.className='dot warn';s.textContent='מושהה';return}
   if(err&&age>30){dot.className='dot bad';s.textContent='אין חיבור ('+err+')';return}if(age>30){dot.className='dot warn';s.textContent='הנתונים לא עודכנו '+Math.round(age)+' שניות';return}dot.className='dot ok';s.textContent='מחובר · עודכן '+new Date(lastOk).toLocaleTimeString('he-IL')}
 function loadTrend(){api('trend&days='+days).then(function(d){trendData=d;$('tTotal').textContent=fmt(d.total);$('tPrev').textContent='בתקופה הקודמת: '+fmt(d.previous);
   var ev={};(d.events||[]).forEach(function(e){ev[e.k]=e.n});var st={},zip=0,tb=$('tStk');tb.textContent='';(d.stickers||[]).forEach(function(r){var n=r.p.split('/')[2];if(n==='all'){zip+=r.n;return}st[n]=st[n]||{s:0,d:0};st[n][r.k==='stk'?'s':'d']+=r.n});$('sSent').textContent=fmt(ev.stk);$('sDl').textContent=fmt((ev.dl||0)-zip);$('sZip').textContent=fmt(zip);Object.keys(st).sort(function(a,b){return(st[b].s+st[b].d)-(st[a].s+st[a].d)}).forEach(function(n){var tr=el('tr');[n,'נשלח '+fmt(st[n].s),'הורד '+fmt(st[n].d)].forEach(function(x,i){var td=el('td',x);if(!i)td.className='ltr';tr.appendChild(td)});tb.appendChild(tr)});$('tShare').textContent=fmt(ev.share);$('tPrint').textContent=fmt(ev.print);
   var by={};d.daily.forEach(function(r){by[r.day]=r.n});var pts=[];for(var i=d.days-1;i>=0;i--){var k=new Date(Date.now()-i*864e5).toISOString().slice(0,10);pts.push([k.slice(5),by[k]||0])}bars($('chartDays'),pts);
-  rows($('tPages'),d.pages,function(r){return r.p},25);rows($('tCh'),d.channels,function(r){return chName(r.c)});rows($('tDev'),d.devices,function(r){return DV[r.d]||r.d})}).catch(function(){})}
+  rows($('tPages'),d.pages,function(r){return r.p},25,true);names();rows($('tCh'),d.channels,function(r){return chName(r.c)});rows($('tDev'),d.devices,function(r){return DV[r.d]||r.d})}).catch(function(){})}
 function csv(name,head,list){var s=head.join(',')+'\n'+list.map(function(r){return head.map(function(h){return '"'+String(r[h]==null?'':r[h]).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
   var a=el('a');a.href=URL.createObjectURL(new Blob(['﻿'+s],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function loadStatus(){api('status').then(function(d){var tb=$('tInt');tb.textContent='';d.integrations.forEach(function(x){var tr=el('tr'),a=el('td',x.name),b=el('td'),c=el('td',x.note||'','sub');

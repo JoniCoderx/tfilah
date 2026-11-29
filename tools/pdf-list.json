@@ -610,5 +610,93 @@
    }
   ],
   "cat": "סגולות ובקשות"
+ },
+ {
+  "name": "תפילה להצלחה",
+  "cat": "סגולות ובקשות",
+  "versions": [
+   {
+    "path": "/tefila-lehatzlacha/",
+    "nusach": "",
+    "file": "tefila-lehatzlacha"
+   }
+  ]
+ },
+ {
+  "name": "תפילת השל״ה",
+  "cat": "סגולות ובקשות",
+  "versions": [
+   {
+    "path": "/tefilat-hashelah-hakadosh/",
+    "nusach": "ספרד",
+    "file": "tefilat-hashelah-hakadosh"
+   }
+  ]
+ },
+ {
+  "name": "תפילה לזיווג הגון",
+  "cat": "סגולות ובקשות",
+  "versions": [
+   {
+    "path": "/tehillim/shidduch/",
+    "nusach": "",
+    "file": "tehillim-shidduch"
+   }
+  ]
+ },
+ {
+  "name": "תפילה ללידה קלה",
+  "cat": "סגולות ובקשות",
+  "versions": [
+   {
+    "path": "/tehillim/leida/",
+    "nusach": "",
+    "file": "tehillim-leida"
+   }
+  ]
+ },
+ {
+  "name": "תפילה לרפואה שלמה",
+  "cat": "סגולות ובקשות",
+  "versions": [
+   {
+    "path": "/tehillim/refuah/",
+    "nusach": "",
+    "file": "tehillim-refuah"
+   }
+  ]
+ },
+ {
+  "name": "תפילה לזרע של קיימא",
+  "cat": "סגולות ובקשות",
+  "versions": [
+   {
+    "path": "/tehillim/banim/",
+    "nusach": "",
+    "file": "tehillim-banim"
+   }
+  ]
+ },
+ {
+  "name": "תפילה לעת צרה",
+  "cat": "סגולות ובקשות",
+  "versions": [
+   {
+    "path": "/tehillim/tzara/",
+    "nusach": "",
+    "file": "tehillim-tzara"
+   }
+  ]
+ },
+ {
+  "name": "תפילה לשמירה",
+  "cat": "סגולות ובקשות",
+  "versions": [
+   {
+    "path": "/tehillim/shmira/",
+    "nusach": "",
+    "file": "tehillim-shmira"
+   }
+  ]
  }
 ]

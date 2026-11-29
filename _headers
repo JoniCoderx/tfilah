@@ -52,6 +52,15 @@ https://:version.:project.pages.dev/*
 /pdf/*
   Content-Disposition: attachment
 
+# Shabbat times cards for other websites: the only pages other sites may show in a frame. The site-wide
+# X-Frame-Options and CSP (which forbid framing) are detached here and replaced by a policy that allows it.
+/embed/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors *; base-uri 'none'; form-action 'none'
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600
+
 # The admin dashboard: never indexed, never cached.
 /admin/*
   X-Robots-Tag: noindex, nofollow

@@ -588,7 +588,7 @@ FOOT_JS = "document.addEventListener('click',function(e){var a=e.target.closest&
 FOOT_NAV = ('<details class="fmap"><summary>עוד דפים באתר</summary><nav aria-label="קישורי תחתית"><a href="/siddur/">סידור תפילה</a><a href="/tehillim/">ספר תהילים</a>'
             '<a href="/tehillim/#bakasha">תהילים לפי בקשה</a><a href="/tehillim/yomi/">תהילים יומי</a>'
             '<a href="/tehillim-yachad/">תהילים יחד</a><a href="/sefer/">ספרייה</a><a href="/kelim/">כלים אישיים</a>'
-            '<a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a><a href="/kotel/">תפילה בכותל</a><a href="/leiluy-nishmat/">תהילים לעילוי נשמה</a><a href="/segulat-rachel-imenu/">סגולת רחל אמנו</a><a href="/segula-lemetziat-aveida/">תפילה למציאת אבידה</a><a href="/birkat-kala/">ברכת כלה</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/odot/">אודות ומקורות</a></nav><p class="dclose"><button type="button" data-dclose><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>סגירה</button></p></details>')
+            '<a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a><a href="/kotel/">תפילה בכותל</a><a href="/leiluy-nishmat/">תהילים לעילוי נשמה</a><a href="/segulat-rachel-imenu/">סגולת רחל אמנו</a><a href="/segula-lemetziat-aveida/">תפילה למציאת אבידה</a><a href="/tefila-lehatzlacha/">תפילה להצלחה</a><a href="/birkat-kala/">ברכת כלה</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/odot/">אודות ומקורות</a></nav><p class="dclose"><button type="button" data-dclose><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>סגירה</button></p></details>')
 FONT_HEAD = '<link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-900.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-700.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-600.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-700.woff2" crossorigin><style>@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/heebo-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/heebo-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/heebo-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/heebo-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Heebo";font-style:normal;font-weight:900;font-display:optional;src:url(/fonts/heebo-hebrew-900.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:900;font-display:optional;src:url(/fonts/heebo-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/assistant-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/assistant-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/assistant-hebrew-600.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/assistant-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/assistant-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/assistant-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>'
 
 WEBSITE = {"@type": "WebSite", "name": BRAND, "url": SITE + "/"}
@@ -815,7 +815,7 @@ by_nus = {n: [p for p in I["prayers"] if p["n"] == n and TEXTS[n].get(p["id"])] 
 # The name alone is the address (tfilah.com/perek-shira/). When the same prayer exists in more than one nusach,
 # the first in the order Edot HaMizrach, Sefard, Ashkenaz has the plain address and the others add their nusach
 # after the name (tfilah.com/tefilat-haderech/ashkenaz/).
-_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
+_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "tefila-lehatzlacha", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
              "brand", "fonts", "src", "tools", "functions", "mizrach", "sefard", "ashkenaz", "index", "sitemap", "robots", "config", "shim", "sw", "404"}
 TRANSLIT = json.load(open(os.path.join(ROOT, "tools", "translit.json"), encoding="utf-8"))
 _SLUG_CTX = [("שבת", "shabbat"), ("ראש חודש", "rosh-chodesh"), ("רגלים", "regalim"), ("קבלת שבת", "kabbalat"), ("שחרית", "shacharit"), ("מנחה", "mincha"),
@@ -1257,6 +1257,10 @@ for c in range(1, 151):
 # ---------- Tehillim by need ----------
 NEED_ALT = {"refuah": "לרפואת חולה", "shidduch": "לשידוך", "banim": "לפרי בטן", "kever": "לאזכרה וליום השנה",
             "tzara": "ליום צרה", "shmira": "להצלה", "hodaya": "לתודה"}
+# These pages are what people want when they search for a prayer for that need: the title says so plainly.
+NEED_TITLE = {"shidduch": "תפילה לזיווג הגון: פרקי תהילים לשידוך", "leida": "תפילה ללידה קלה: פרקי תהילים כ, א, קכא",
+              "refuah": "תפילה לרפואה שלמה: פרקי תהילים לחולה", "banim": "תפילה לזרע של קיימא: פרקי תהילים לפרי בטן",
+              "tzara": "תפילה לעת צרה: פרקי תהילים כ, כב, כה, קל, קמב", "shmira": "תפילה לשמירה והגנה: פרקי תהילים צא, כ, קכא, קמב"}
 NEED_NOTE = {
     "refuah": "נוהגים להזכיר בתפילה את שם החולה ואת שם אמו.",
     "tikkun": "עשרת הפרקים נאמרים ברצף, לפי הסדר הזה. את הסדר תיקן רבי נחמן מברסלב.",
@@ -1273,7 +1277,7 @@ for i, (k, t, chs) in enumerate(NEEDS):
         desc = fit_desc(f"תיקון הכללי, עשרת פרקי התהילים לפי הסדר: {names}. הנוסח המלא בניקוד בעמוד אחד, עם קישור לכל פרק", tails=("קריאה נוחה בנייד.",))
     else:
         alt = f" ({NEED_ALT[k]})" if k in NEED_ALT else ""
-        title = f"{h1}: פרקים {names} | {BRAND}"
+        title = f"{NEED_TITLE[k]} | {BRAND}" if k in NEED_TITLE else f"{h1}: פרקים {names} | {BRAND}"
         lead = f"{cnt} שנוהגים לומר {t}{alt}: {names}. כל הפרקים כאן ברצף, בניקוד מלא."
         desc = fit_desc(f"{h1}{alt}: {cnt} שנוהגים לומר, פרקים {names}. כל הפרקים ברצף בעמוד אחד, בניקוד מלא",
                         tails=("עם קישור לכל פרק בנפרד.", "קריאה נוחה בנייד.", "באתר תפילה."))
@@ -1913,6 +1917,30 @@ page("/kotel/", f"תפילה בכותל המערבי: פסוקים ומזמור�
      "תפילה בכותל המערבי", [("תפילה בכותל המערבי", "/kotel/")], text=k_text, before=k_before, after=k_after, prio="0.8",
      lead="הפסוקים והמזמורים שנהגו לומר ליד הכותל, עם המקור של כל מנהג.",
      ld=[{"@type": "CreativeWork", "name": "תפילה בכותל המערבי", "inLanguage": "he", "isAccessibleForFree": True, "url": SITE + "/kotel/"}])
+
+# ---------- A prayer for success: the Ben Ish Chai, Leshon Chakhamim II:7 ----------
+# The text is data/hatzlacha.json, read from Sefaria (Bakhshi edition, CC-BY-SA). The Ben Ish Chai writes that it is said
+# after Psalm 67 read "in the shape of the menorah"; the psalm is given from the site's own Tehillim text, plainly.
+HATZ = json.load(open(os.path.join(DATA, "hatzlacha.json"), encoding="utf-8"))
+_h_src = HATZ["source"]
+h_before = ('<div class="prose"><p>בספר ”לשון חכמים” כתב רבי יוסף חיים מבגדד, בעל הבן איש חי, תפילה מיוחדת להצלחה. '
+            'לפי דבריו אומרים קודם את מזמור סז בתהילים, ”אלהים יחננו ויברכנו”, ואחריו את הבקשה.</p>'
+            f'<blockquote><p>{esc(HATZ["intro"].rstrip(":"))}.</p></blockquote>'
+            '<p>”בצורת המנורה” הוא מנהג לקרוא את המזמור כשהוא כתוב בצורת המנורה של בית המקדש. כאן המזמור מובא כרגיל, בניקוד מלא.</p></div>')
+h_text = ('<h2 id="mizmor">מזמור סז</h2>' + verses(67)
+          + '<h2 id="bakasha">הבקשה</h2><p><small>במקום ”פב״פ” אומרים את שמכם ואת שם האם.</small></p>'
+          + "".join(f"<p>{clean(x)}</p>" for x in HATZ["prayer"]))
+h_after = ('<div class="prose"><h2 class="sec">מקור</h2><ul>'
+           f'<li>הבקשה: <a href="https://www.sefaria.org.il/{_h_src["ref"]}" target="_blank" rel="noopener">{esc(_h_src["heRef"])}</a>, '
+           f'לרבי יוסף חיים מבגדד, מהדורת בכשי 2021 (CC-BY-SA), דרך ספריא.</li>'
+           '<li>המזמור: <a href="/tehillim/67/">תהילים פרק סז</a>, מתוך ספר התהילים שבאתר.</li></ul>'
+           '<p><small>הבן איש חי כתב שטוב לומר זאת בעשרת ימי תשובה. רבים אומרים אותה בכל עת שמבקשים הצלחה. בכל שאלה שואלים רב.</small></p></div>'
+           + chips("עוד באתר", [("/tefila-al-haparnasa/", "תפילה על הפרנסה"), ("/tehillim/parnasa/", "תהילים לפרנסה"), ("/tefilat-hashelah-hakadosh/", "תפילת השל״ה"), ("/segula-lemetziat-aveida/", "תפילה למציאת אבידה"), ("/tefilot-lehadpasa/", "תפילות להדפסה")]))
+page("/tefila-lehatzlacha/", f"תפילה להצלחה: הבקשה של הבן איש חי ומזמור סז | {BRAND}",
+     "תפילה להצלחה מספר לשון חכמים של הבן איש חי: מזמור סז ”אלהים יחננו ויברכנו” והבקשה שאחריו, בניקוד מלא ועם המקור. להצלחה בעבודה, בלימוד ובכל דבר.",
+     "תפילה להצלחה", [("תפילה להצלחה", "/tefila-lehatzlacha/")], text=h_text, before=h_before, after=h_after, prio="0.8",
+     lead="מזמור סז והבקשה להצלחה שכתב הבן איש חי, בניקוד מלא.",
+     ld=[{"@type": "Article", "headline": "תפילה להצלחה", "inLanguage": "he", "url": SITE + "/tefila-lehatzlacha/"}])
 
 # ---------- A prayer for finding something lost: the custom of Rabbi Meir Baal HaNes ----------
 # Every text on this page is quoted from a source that was read (data/aveida.json, from Sefaria): the wording in the name of

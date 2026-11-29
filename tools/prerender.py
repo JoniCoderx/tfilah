@@ -629,6 +629,7 @@ OG_OWN = (("/perek-shira/", "og-perek"), ("/sefer/perek/", "og-perek"), ("/paras
           ("/nishmat-kol-chai/", "og-nishmat"), ("/mizmor-letoda/", "og-toda"), ("/tefilat-haderech/", "og-derech"), ("/birkat-hamazon/", "og-mazon"),
           ("/kriat-shema-al-hamita/", "og-shema"), ("/modeh-ani/", "og-modeh"), ("/asher-yatzar/", "og-asher"))
 BEACON_JS = open(os.path.join(ROOT, "tools", "beacon.js"), encoding="utf-8").read().strip()  # anonymous page views for /admin/
+PROMO_JS = open(os.path.join(ROOT, "tools", "promo.js"), encoding="utf-8").read().strip()  # a seasonal card (Chanukah 5787); see the file
 OG_V = "5"  # raise when the pictures are redrawn, so chat apps fetch them again
 
 def og_for(path):
@@ -743,7 +744,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
 <style>{css_for(body)}</style><script>{JS_HEAD}</script>
 {FONT_HEAD}
 {''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)}
-<script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}});</script>{'' if notfound else '<script>' + BEACON_JS + '</script>'}
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}});</script>{'' if notfound else '<script>' + BEACON_JS + '</script><script>' + PROMO_JS + '</script>'}
 </head><body{' class="hub"' if hub else ' class="rd"' if text else ''}><i class="tint" aria-hidden="true"></i>
 {body}
 </body></html>

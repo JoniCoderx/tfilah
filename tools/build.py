@@ -25,6 +25,7 @@ for l in links:
 
 DESC = "סידור תפילה אונליין בניקוד מלא, בנוסח עדות המזרח, ספרד ואשכנז, עם ספר תהילים, פרשת השבוע, זמני היום ותהילים יחד. בלי פרסומות, נוח לקריאה בנייד."
 BEACON = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beacon.js"), encoding="utf-8").read().strip()
+PROMO = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "promo.js"), encoding="utf-8").read().strip()  # seasonal card, Chanukah 5787
 TITLE = "סידור תפילה אונליין ותהילים בניקוד מלא | תפילה Tfilah"
 
 head = f"""<!doctype html>
@@ -58,7 +59,7 @@ head = f"""<!doctype html>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script defer src="/shim.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{{}}));</script>
-<script>{BEACON}</script>
+<script>{BEACON}</script><script>{PROMO}</script>
 <noscript><style>.boot{{visibility:visible!important;animation:none!important}}</style></noscript>
 </head>
 <body>

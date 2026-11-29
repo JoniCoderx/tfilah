@@ -26,7 +26,57 @@ S("pv");setInterval(function(){if(D.visibilityState==="visible")S("hb")},60000);
 addEventListener("hashchange",function(){var q=P();if(q!==p){p=q;v=id();c="internal";S("pv")}});
 addEventListener("beforeprint",function(){S("print")});
 D.addEventListener("click",function(e){var l=e.target&&e.target.closest&&e.target.closest("a[href]");if(l&&/wa\.me|whatsapp:|api\.whatsapp|t\.me\/share/.test(l.getAttribute("href")||""))S("share");if(p==="/stickers/"){var s=e.target.closest&&e.target.closest("[data-stk]");if(s)S("stk","/stickers/"+s.getAttribute("data-stk")+"/");var m=l&&!l.hasAttribute("data-nostat")&&(l.getAttribute("href")||"").match(/^\/stickers\/([a-z-]+)\.(?:png|zip)/);if(m)S("dl","/stickers/"+(m[1]==="tfilah-stickers"?"all":m[1])+"/")}},true)}catch(e){}})();
-(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-share-site]');if(!a||!navigator.share)return;e.preventDefault();navigator.share({title:'תפילה',text:'סידור תפילה, ספר תהילים, קריאה משותפת וזמני שבת. כל התפילות במקום אחד 🙏',url:'https://tfilah.com/?utm_source=share'}).catch(function(){})});}catch(e){}})();</script>
+(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-share-site]');if(!a||!navigator.share)return;e.preventDefault();navigator.share({title:'תפילה',text:'סידור תפילה, ספר תהילים, קריאה משותפת וזמני שבת. כל התפילות במקום אחד 🙏',url:'https://tfilah.com/?utm_source=share'}).catch(function(){})});}catch(e){}})();</script><script>/* Chanukah 5787: a small card at the bottom of the screen pointing to the Chanukah prayers.
+   It shows at most once before the festival and once during it (remembered in this browser only), never on the Chanukah
+   pages themselves, and not at all after the last day. Dates are those on /chanukah/: first candle Friday evening 4.12.2026,
+   eighth candle Friday evening 11.12.2026. Remove this file and its two includes (tools/prerender.py, tools/build.py) after Chanukah. */
+(function () {
+  try {
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    if (y !== 2026 || m !== 11 && m !== 12 || m === 12 && d > 12) return;
+    var p = location.pathname, h = location.hash;
+    if (/^\/(chanukah|maoz-tzur|hanerot-halalu|al-hanisim-|embed|admin|y)\b/.test(p) || /^#ch/.test(h)) return;
+    var phase = m === 12 && d >= 4 ? "chag" : "pre", key = "tf-chanukah-" + phase;
+    try { if (localStorage.getItem(key)) return; } catch (e) { return; }
+    var ORD = ["", "ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שביעי", "שמיני"];
+    var title, text;
+    if (phase === "pre") {
+      var left = Math.round((Date.UTC(2026, 11, 4) - Date.UTC(y, m - 1, d)) / 864e5);
+      title = left === 1 ? "חנוכה מתחיל מחר בערב" : "חנוכה מתחיל בעוד " + left + " ימים";
+      text = "ברכות הדלקת הנרות, הנרות הללו ומעוז צור, בניקוד מלא ובכל הנוסחים.";
+    } else if (d <= 11) {
+      title = "חנוכה שמח!";
+      text = "הערב מדליקים את הנר ה" + ORD[d - 3] + ". ברכות ההדלקה, הנרות הללו ומעוז צור מחכים לכם.";
+    } else {
+      title = "חנוכה שמח!";
+      text = "היום יום אחרון של חנוכה. על הניסים, הלל וכל תפילות החג.";
+    }
+    var css = ".chp{position:fixed;inset-inline:12px;bottom:12px;z-index:60;max-width:420px;margin-inline-start:auto;background:#0B2E4F;color:#fff;border-radius:18px;"
+      + "padding:16px 16px 14px;box-shadow:0 18px 40px -12px rgba(0,20,50,.55);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-family:inherit;"
+      + "transform:translateY(130%);transition:transform .35s ease}.chp.on{transform:none}"
+      + ".chp .ci{grid-row:span 2;font-size:34px;line-height:1;align-self:start;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}"
+      + ".chp b{font-size:17px;font-weight:800;padding-inline-end:26px}.chp p{margin:0;font-size:14px;line-height:1.5;color:#CFE3F5}"
+      + ".chp .ca{grid-column:1/-1;display:flex;gap:8px;margin-top:10px}"
+      + ".chp .ca a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:#FFE48A;color:#3A2A00;font-weight:800;text-decoration:none;font-size:15px}"
+      + ".chp .ca button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}"
+      + ".chp .cx{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:36px;cursor:pointer}"
+      + "html[data-theme=dark] .chp{filter:invert(1) hue-rotate(180deg)}"
+      + "@media (prefers-reduced-motion:reduce){.chp{transition:none}}@media print{.chp{display:none}}";
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    var box = document.createElement("div");
+    box.className = "chp"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "תפילות לחנוכה");
+    box.innerHTML = '<span class="ci" aria-hidden="true">🕎</span><b></b><p></p><div class="ca"><a href="/chanukah/?utm_source=popup">לתפילות חנוכה</a>'
+      + '<button type="button" data-close>לא עכשיו</button></div><button type="button" class="cx" data-close aria-label="סגירה">×</button>';
+    box.querySelector("b").textContent = title; box.querySelector("p").textContent = text;
+    var close = function () { try { localStorage.setItem(key, "1"); } catch (e) {} box.classList.remove("on"); setTimeout(function () { box.remove(); }, 400); document.removeEventListener("keydown", esc); };
+    var esc = function (e) { if (e.key === "Escape") close(); };
+    box.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) close(); else if (e.target.closest("a")) { try { localStorage.setItem(key, "1"); } catch (x) {} } });
+    setTimeout(function () {
+      document.body.appendChild(box); document.addEventListener("keydown", esc);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("on"); }); });
+    }, 2500);
+  } catch (e) {}
+})();</script>
 </head><body class="rd"><i class="tint" aria-hidden="true"></i>
 <a class="skip" href="#text">דילוג לטקסט</a>
 <header class="top"><div class="in"><a class="logo" href="/" aria-label="תפילה, לדף הבית"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 133.2 32" aria-hidden="true" focusable="false"><g transform="translate(101.19999999999999 0)"><defs><linearGradient id="tfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC6F7"/><stop offset=".52" stop-color="#35A9EC"/><stop offset="1" stop-color="#1493DB"/></linearGradient></defs><path d="M23 26.5V13.5A7 7 0 0 0 9 13.5V22.5Q9 26.5 5 26.5" fill="none" stroke="url(#tfg)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19.4" r="2.6" fill="url(#tfg)"/></g><path transform="translate(4.03 25.6)" d="M11.91 0V-11.6Q11.91 -12.48 11.37 -12.96Q10.84 -13.45 9.84 -13.45H2.09V-17.72H10.27Q13.64 -17.72 15.54 -16.02Q17.45 -14.31 17.45 -11.32V0ZM1.99 0V-6.09Q1.99 -8.06 2.47 -8.91Q2.94 -9.77 3.19 -9.93H7.57Q7.49 -9.4 7.41 -8.61Q7.34 -7.81 7.34 -6.74V0ZM20.08 -13.45V-22.5H25.63V-17.72H35.07V-14.17L29.5 0H23.66L29.15 -13.45ZM39.32 -7.5V-13.45H36.77V-17.72H44.85V-7.5ZM56.21 0.42Q54.62 0.42 52.74 0.12Q50.86 -0.18 49.26 -0.75L50.27 -4.78Q51.8 -4.37 53.3 -4.15Q54.8 -3.93 55.78 -3.93Q57.74 -3.94 58.7 -4.76Q59.65 -5.58 59.65 -7.22V-13.45H55.27Q55.03 -12.6 54.95 -12.01Q54.87 -11.43 54.87 -10.71V-10.09Q55.18 -10.05 55.54 -10.03Q55.9 -10 56.04 -10.03V-6.53Q54.99 -6.25 53.78 -6.28Q52.57 -6.31 51.45 -6.61Q50.33 -6.91 49.54 -7.44V-8.77Q49.54 -10.15 49.79 -11.37Q50.04 -12.6 50.54 -13.45H48.84V-17.72H65.2V-7.95Q65.2 -4.92 63.96 -3.08Q62.72 -1.23 60.68 -0.4Q58.64 0.42 56.21 0.42ZM78.28 -17.72Q81.74 -17.72 83.55 -16.03Q85.37 -14.33 85.37 -11.04V0H79.85L79.8 -11.54Q79.8 -12.45 79.41 -12.95Q79.01 -13.45 78.3 -13.45H76.11Q76.01 -12.61 75.97 -11.78Q75.94 -10.96 75.94 -10.34V-5.7Q75.94 -2.87 74.38 -1.28Q72.83 0.31 70.12 0.31Q69.42 0.31 68.85 0.25Q68.28 0.19 67.63 0.09V-4.15Q67.85 -4.15 68.09 -4.14Q68.32 -4.13 68.57 -4.13Q69.48 -4.13 70 -4.62Q70.53 -5.11 70.53 -6.14V-9.81Q70.53 -10.49 70.72 -11.54Q70.91 -12.6 71.38 -13.45H68.89V-17.72Z" fill="#0B2E4F"/></svg></a>

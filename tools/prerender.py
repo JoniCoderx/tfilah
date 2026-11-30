@@ -2864,9 +2864,15 @@ page("/404.html", f"העמוד לא נמצא | {BRAND}", "העמוד שחיפש�
 # =====================================================================
 paths = [u for u, _, _, _ in URLS]
 assert len(set(paths)) == len(paths)
-sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+# Pictures that belong to a page are listed with it (the sitemap image extension), so Google Images finds them sooner:
+# the Tehillim Yachad picture and the WhatsApp stickers. Only real images shown on the page itself.
+SM_IMAGES = {"/tehillim-yachad/": ["/icons/tehillim-yachad.png?v=2"],
+             "/stickers/": [f"/stickers/{n}.png?v=2" for n in json.load(open(os.path.join(ROOT, "stickers", "list.json")))]}
+def _sm_img(u):
+    return "".join(f"<image:image><image:loc>{SITE}{i}</image:loc></image:image>" for i in SM_IMAGES.get(u, []))
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
       f"  <url><loc>{SITE}/</loc><lastmod>{max(l for _, _, l, _ in URLS)}</lastmod><priority>1.0</priority></url>"]
-sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{l}</lastmod><priority>{pr}</priority></url><!--{fp}-->" for u, pr, l, fp in URLS]
+sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{l}</lastmod><priority>{pr}</priority>{_sm_img(u)}</url><!--{fp}-->" for u, pr, l, fp in URLS]
 sm.append("</urlset>")
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write("\n".join(sm) + "\n")

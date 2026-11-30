@@ -173,6 +173,13 @@ footer nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding-i
 
 # class token that triggers the block -> css
 CSS_BLOCKS = [
+("tjump", """
+.tjump{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;background:var(--surface,#fff);border:1px solid var(--line,#E1EAF2);border-radius:1rem;padding:.75rem .85rem;margin:.2rem 0 1rem}
+.tjump label{font-weight:800;flex:none}
+.tjump input{flex:1 1 6rem;min-width:0;min-block-size:2.9rem;border:1px solid #C9DCEC;border-radius:.75rem;padding-inline:.9rem;font:inherit;font-size:1.05rem;background:#fff;color:inherit}
+.tjump button{flex:none;min-block-size:2.9rem;padding:0 1.2rem;border:0;border-radius:.75rem;background:#0A5CA8;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.tjump .tjm{flex:1 0 100%;margin:0;font-size:.9rem;color:#A3361A}.tjump .tjm:empty{display:none}
+"""),
 ("emb", """
 .emb{background:#F7FAFD;border:1px solid #E1EAF2;border-radius:1rem;padding:1rem;display:grid;gap:.75rem;margin:.5rem 0 1rem}
 .emb .ectl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
@@ -1399,7 +1406,10 @@ page("/tehillim/yomi/", f"תהילים יומי: חלוקת התהילים לי�
 # ---------- Tehillim hub ----------
 SEFARIM = [("ספר ראשון", 1, 41), ("ספר שני", 42, 72), ("ספר שלישי", 73, 89), ("ספר רביעי", 90, 106), ("ספר חמישי", 107, 150)]
 POPULAR = [86, 84, 1, 20, 23, 130, 90, 100, 27, 30, 91, 121, 119, 13, 145, 142, 24, 16, 67, 51]
-hub = '<h2 class="sec" style="margin-block-start:.5rem">הפרקים המבוקשים</h2><div class="related">' + "".join(
+hub = ('<form class="tjump" id="tjump" action="/tehillim/" role="search"><label for="tjq">מעבר לפרק</label>'
+       '<input id="tjq" name="p" inputmode="text" autocomplete="off" placeholder="מספר או אותיות, למשל 23 או כג" aria-describedby="tjm">'
+       '<button type="submit">לפרק</button><p id="tjm" class="tjm" aria-live="polite"></p></form>')
+hub += '<h2 class="sec" style="margin-block-start:.5rem">הפרקים המבוקשים</h2><div class="related">' + "".join(
     f'<a href="/tehillim/{c}/">תהילים פרק {gem(c)}</a>' for c in POPULAR) + '</div><h2 class="sec">תהילים לפי פרקים: כל 150 הפרקים</h2>'
 for name, a, b in SEFARIM:
     hub += (f'<h3 class="grp">{name}: {rng(a, b)}</h3><div class="grid">'
@@ -1415,9 +1425,16 @@ hub += ('<h2 class="sec">סדר קריאה</h2><ul class="cards">'
         '<li><a href="/tehillim/yomi/"><b>תהילים יומי</b><small>החלוקה לימי החודש ולימי השבוע</small></a></li>'
         '<li><a href="/tehillim-yachad/"><b>תהילים יחד</b><small>כל אחד פרק. ביחד ספר שלם.</small></a></li>'
         '<li><a href="/kelim/"><b>כלים אישיים</b><small>תהילים לפי השם, פרק לפי גיל ועוד</small></a></li></ul>')
+# The jump box reads a number (1 to 150) or Hebrew letters (כג, קיט, ט״ו), ignoring the words "פרק" and "תהילים".
+TJUMP_JS = ("(function(){var f=document.getElementById('tjump');if(!f)return;var q=document.getElementById('tjq'),m=document.getElementById('tjm');"
+            "var V={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100};"
+            "function num(t){t=(t||'').replace(/תהי?לים|תהלים|פרק/g,'').replace(/[\\s\"'׳״.,-]/g,'');if(!t)return 0;if(/^\\d{1,3}$/.test(t))return +t;"
+            "var n=0;for(var i=0;i<t.length;i++){if(!(t[i] in V))return 0;n+=V[t[i]]}return n}"
+            "f.addEventListener('submit',function(e){e.preventDefault();var n=num(q.value);"
+            "if(n>=1&&n<=150){location.href='/tehillim/'+n+'/'}else{m.textContent='לא מצאנו פרק כזה. בספר תהילים יש 150 פרקים: כתבו מספר מ-1 עד 150, או אותיות כמו כג.';q.focus()}})})();")
 page("/tehillim/", f"ספר תהילים אונליין לפי פרקים: כל 150 הפרקים בניקוד מלא | {BRAND}",
      "ספר תהילים המלא אונליין בניקוד: כל 150 הפרקים, פרק בכל עמוד, תהילים לפי בקשה (לרפואה, לפרנסה, לעילוי נשמה), תיקון הכללי וחלוקה יומית.",
-     "ספר תהילים", [("תהילים", "/tehillim/")], after=hub, app_hash="tehillim", hub=True, prio="0.9",
+     "ספר תהילים", [("תהילים", "/tehillim/")], after=hub, app_hash="tehillim", hub=True, prio="0.9", script=TJUMP_JS,
      lead="ספר תהילים המלא (תהלים): כל 150 הפרקים בניקוד מלא. בחרו פרק והתחילו לקרוא.",
      ld=[collection("ספר תהילים", "/tehillim/", [f"/tehillim/{c}/" for c in range(1, 151)])])
 

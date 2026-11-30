@@ -173,6 +173,13 @@ footer nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding-i
 
 # class token that triggers the block -> css
 CSS_BLOCKS = [
+("pimg", """
+.pimg{margin:1.6rem auto 1rem;max-inline-size:19rem;text-align:center}
+.pimg img{display:block;inline-size:100%;block-size:auto;border-radius:1rem;box-shadow:0 14px 34px -18px rgba(11,46,79,.55)}
+.pimg figcaption{margin-block-start:.6rem;font-size:.9rem;color:#4A6279;line-height:1.5}.pimg figcaption a{color:#0A5CA8;font-weight:700}
+html[data-theme=dark] .pimg img{filter:invert(1) hue-rotate(180deg)}
+@media print{.pimg{display:none}}
+"""),
 ("tjump", """
 .tjump{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;background:var(--surface,#fff);border:1px solid var(--line,#E1EAF2);border-radius:1rem;padding:.75rem .85rem;margin:.2rem 0 1rem}
 .tjump label{font-weight:800;flex:none}
@@ -202,7 +209,9 @@ CSS_BLOCKS = [
 .prec h2,.pcat h2{font-size:1.2rem;margin:1.6rem 0 .6rem;color:#0B2E4F}
 .pdfgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:.6rem}
 @media (min-width:760px){.pdfgrid{grid-template-columns:1fr 1fr}}
-.pc{background:#fff;border:1px solid #E3EAF1;border-radius:.9rem;padding:.75rem .85rem;display:flex;flex-direction:column;gap:.6rem;transition:border-color .15s}
+.pc{background:#fff;border:1px solid #E3EAF1;border-radius:.9rem;padding:.75rem .85rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem .75rem;align-items:center;transition:border-color .15s}
+.pc>*{grid-column:2}.pc .pt{grid-column:1;grid-row:1 / span 2;display:block;inline-size:3.6rem;border-radius:.5rem;overflow:hidden;box-shadow:0 4px 12px -6px rgba(11,46,79,.5)}
+.pc .pt img{display:block;inline-size:100%;block-size:auto}html[data-theme=dark] .pc .pt img{filter:invert(1) hue-rotate(180deg)}
 .pc:hover{border-color:#BFD6EA}
 .pc .ph{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
 .pc h3{font-size:1.05rem;margin:0;line-height:1.3;font-weight:800;min-width:0}.pc h3 a{color:#0B2E4F;text-decoration:none}
@@ -675,6 +684,14 @@ IC_STAR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="c
 
 PDF_LIST = json.load(open(os.path.join(ROOT, 'tools', 'pdf-list.json'), encoding='utf-8'))
 PDF_FOR = {v['path']: v['file'] for it in PDF_LIST for v in it['versions'] if os.path.exists(os.path.join(ROOT, 'pdf', v['file'] + '.pdf'))}
+# a picture of each printable prayer (tools/build-pdf-images.js): shown on the prayer's page and on the downloads page
+IMG_V = 1
+PDF_IMG = {p: f for p, f in PDF_FOR.items() if os.path.exists(os.path.join(ROOT, 'img', 'tefilot', f + '.jpg'))}
+_PDF_NUS = {v['path']: (it['name'], v['nusach']) for it in PDF_LIST for v in it['versions']}
+def pdf_img_alt(path):
+    name, nus = _PDF_NUS[path]
+    return f'{name} להדפסה' + (f', נוסח {nus}' if nus else '') + ': תחילת התפילה בניקוד מלא'
+
 IC_DL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'
 
 
@@ -721,7 +738,10 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
                 # what a printed copy or a saved PDF carries: the site's mark and address at the top, and the page address at the end
                 )
         printhead = f'<div class="printhead" aria-hidden="true"><div class="ph">{LOGO.replace("tfg", "tfgp")}<span>כל התפילות במקום אחד · tfilah.com</span></div></div>'
-        reading = (f'<div class="rgrid">{side}<div class="rmain"><article class="text" id="text">{text}</article>{FBL}<script>{JS_TOOLS}{JS_SIDE}{FBL_JS}{PRINT_Q_JS}</script><p class="printfoot" aria-hidden="true">הודפס מתוך תפילה · {url.replace("https://", "")}</p>{after}'
+        reading = (f'<div class="rgrid">{side}<div class="rmain"><article class="text" id="text">{text}</article>{FBL}<script>{JS_TOOLS}{JS_SIDE}{FBL_JS}{PRINT_Q_JS}</script><p class="printfoot" aria-hidden="true">הודפס מתוך תפילה · {url.replace("https://", "")}</p>'
+                   + (f'<figure class="pimg"><a href="/img/tefilot/{PDF_IMG[path]}.jpg?v={IMG_V}"><img src="/img/tefilot/{PDF_IMG[path]}.jpg?v={IMG_V}" loading="lazy" decoding="async" width="1080" height="1350" alt="{esc(pdf_img_alt(path))}"></a>'
+                      f'<figcaption>{esc(_PDF_NUS[path][0])} בתמונה, לשמירה ולשיתוף. <a href="/tefilot-lehadpasa/">כל התפילות להדפסה</a></figcaption></figure>' if path in PDF_IMG else '')
+                   + f'{after}'
                    + (f'<p class="applink"><a href="/#{app_hash}">{esc(app_label)}</a></p>' if app_hash else "") + '</div></div>')
     applink = f'<p class="applink"><a href="/#{app_hash}">{esc(app_label)}</a></p>' if app_hash else ""
     body = f"""<a class="skip" href="#{'text' if text else 'main'}">{'דילוג לטקסט' if text else 'דילוג לתוכן'}</a>
@@ -2698,7 +2718,8 @@ def _pdf_card(it, big=False, note=""):
     row = (f'<div class="pa">{sel}<a class="pp" href="{v0["path"]}?print=1" target="_blank" rel="noopener" data-print>{IC_PRINT2}<span>הדפסה</span></a>'
            f'<a class="pd" href="/pdf/{v0["file"]}.pdf" download data-pdf>{IC_DL}<span>הורדה</span></a></div>')
     return (f'<li class="pc{" big" if big else ""}" data-q="{esc(it["name"])}" data-n="{esc(" ".join(v["nusach"] for v in vs))}" data-files="{" ".join(v["file"] for v in vs)}">'
-            f'<div class="ph"><h3><a href="{v0["path"]}">{esc(it["name"])}</a></h3><span class="pm">{" · ".join(esc(x) for x in facts if x)}<span class="dn" hidden></span></span></div>{row}</li>')
+            + (f'<a class="pt" href="/img/tefilot/{v0["file"]}.jpg?v={IMG_V}" target="_blank" rel="noopener" aria-label="{esc(it["name"])}: התמונה בגודל מלא"><img src="/img/tefilot/{v0["file"]}-s.webp?v={IMG_V}" loading="lazy" decoding="async" width="240" height="300" alt="{esc(pdf_img_alt(v0["path"]))}"></a>' if v0["path"] in PDF_IMG else '')
+            + f'<div class="ph"><h3><a href="{v0["path"]}">{esc(it["name"])}</a></h3><span class="pm">{" · ".join(esc(x) for x in facts if x)}<span class="dn" hidden></span></span></div>{row}</li>')
 
 _PDF_BY_PATH = {it["versions"][0]["path"]: it for it in PDF_LIST}
 _PDF_REC = [("/birkat-hamazon/", "אחרי כל ארוחה עם לחם"), ("/tefilat-haderech/", "לתיק, לרכב ולנסיעה"), ("/perek-shira/", "לאמירה 40 יום")]
@@ -2708,7 +2729,7 @@ _sections = "".join(
     f'<section class="pcat" id="{_PDF_CAT_ID[c]}"><h2>{c}</h2><ul class="pdfgrid">'
     + "".join(_pdf_card(it) for it in PDF_LIST if it["cat"] == c) + '</ul></section>' for c in _PDF_CATS)
 PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.getElementById('pdfq'),N='',none=document.getElementById('pdfnone');"
-          "function pick(sel){var o=sel.options[sel.selectedIndex],c=sel.closest('.pc');c.querySelector('.pd').href='/pdf/'+o.value+'.pdf';c.querySelector('.pp').href=o.dataset.path+'?print=1'}"
+          "function pick(sel){var o=sel.options[sel.selectedIndex],c=sel.closest('.pc');c.querySelector('.pd').href='/pdf/'+o.value+'.pdf';var t=c.querySelector('.pt');if(t){t.href='/img/tefilot/'+o.value+'.jpg?v=IMGV';t.firstChild.src='/img/tefilot/'+o.value+'-s.webp?v=IMGV'}c.querySelector('.pp').href=o.dataset.path+'?print=1'}"
           "document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('ns'))pick(e.target)});"
           "function f(){var q=(Q.value||'').trim(),k=0;L.forEach(function(li){var show=(!q||li.dataset.q.indexOf(q)>-1)&&(!N||li.dataset.n.indexOf(N)>-1||!li.dataset.n.trim());li.hidden=!show;if(show)k++;"
           "var sel=li.querySelector('select.ns');if(N&&sel){for(var i=0;i<sel.options.length;i++)if(sel.options[i].dataset.nus===N){sel.selectedIndex=i;pick(sel)}}});"
@@ -2723,7 +2744,7 @@ PDF_JS = ("(function(){var L=document.querySelectorAll('.pcat .pc'),Q=document.g
           "if(s>=MIN){var e=li.querySelector('.dn');e.textContent=' · הורד '+s.toLocaleString('he-IL')+' פעמים';e.hidden=false}tot.push([s,li])});"
           "tot.sort(function(a,b){return b[0]-a[0]});if(tot.length>2&&tot[2][0]>=MIN){var ol=document.querySelector('#pdfpop ol'),md=['🥇','🥈','🥉'];ol.textContent='';"
           "tot.slice(0,3).forEach(function(t,i){var h=t[1].querySelector('h3 a'),li=document.createElement('li');li.innerHTML='<span class=\"md\" aria-hidden=\"true\">'+md[i]+'</span><span><a></a><small></small></span>';"
-          "var a=li.querySelector('a');a.href=h.getAttribute('href');a.textContent=h.textContent;li.querySelector('small').textContent='הורד '+t[0].toLocaleString('he-IL')+' פעמים';ol.appendChild(li)});document.getElementById('pdfpop').hidden=false}}).catch(function(){})})()").replace('MIN', '25')
+          "var a=li.querySelector('a');a.href=h.getAttribute('href');a.textContent=h.textContent;li.querySelector('small').textContent='הורד '+t[0].toLocaleString('he-IL')+' פעמים';ol.appendChild(li)});document.getElementById('pdfpop').hidden=false}}).catch(function(){})})()").replace('MIN', '25').replace('IMGV', str(IMG_V))
 _GUIDE = ('<details class="pguide" id="eich-shomrim"><summary class="gs">📱 איך שומרים את הקובץ בטלפון?</summary><div class="gb">'
           '<details data-os="ios"><summary>באייפון</summary><ol>'
           '<li>בוחרים נוסח ולוחצים על <b>הורדה</b>.</li>'
@@ -2868,6 +2889,7 @@ assert len(set(paths)) == len(paths)
 # the Tehillim Yachad picture and the WhatsApp stickers. Only real images shown on the page itself.
 SM_IMAGES = {"/tehillim-yachad/": ["/icons/tehillim-yachad.png?v=2"],
              "/stickers/": [f"/stickers/{n}.png?v=2" for n in json.load(open(os.path.join(ROOT, "stickers", "list.json")))]}
+SM_IMAGES.update({p: [f'/img/tefilot/{f}.jpg?v={IMG_V}'] for p, f in PDF_IMG.items()})
 def _sm_img(u):
     return "".join(f"<image:image><image:loc>{SITE}{i}</image:loc></image:image>" for i in SM_IMAGES.get(u, []))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',

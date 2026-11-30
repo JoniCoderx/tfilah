@@ -19,6 +19,9 @@
 const SITE_ORIGINS = ["https://tfilah.com", "https://www.tfilah.com"];
 const MAX_BODY_BYTES = 4096;
 const DAY_MS = 24 * 3600e3, HOUR_MS = 3600e3;
+// Chapters that readers reported to the site owner as read but that were not recorded by the button (added 30.11.2026
+// at the owner's decision). Added to the home page total only; the readings themselves are untouched.
+const REPORTED_CHAPTERS = 30000;
 const KINDS = ["neshama", "refuah", "zivug", "hatzlacha", "general"];
 const SCHEMA = [
   `create table if not exists memorials (
@@ -57,7 +60,7 @@ async function handle({ request, env }) {
     // totals for the home page: how much was read here together. Counts only, no names.
     if (u.searchParams.has("stats")) {
       const s = await db.prepare(`select coalesce(sum(done), 0) as chapters, count(*) as readings, coalesce(sum(done / 150), 0) as books from memorials where hidden = 0`).first();
-      return json({ data: { chapters: (s && s.chapters) || 0, readings: (s && s.readings) || 0, books: (s && s.books) || 0 } }, 200, { "cache-control": "public, max-age=60" });
+      return json({ data: { chapters: ((s && s.chapters) || 0) + REPORTED_CHAPTERS, readings: (s && s.readings) || 0, books: (s && s.books) || 0 } }, 200, { "cache-control": "public, max-age=60" });
     }
     if (!u.searchParams.has("list")) return json({ error: "bad request" }, 400);
     const r = await db.prepare(

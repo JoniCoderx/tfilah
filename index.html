@@ -1528,6 +1528,13 @@ const tehillim=async()=>TEH||(TEH=await load('/data/tehillim.json'));
 
 /* ---------- shared memorial store ---------- */
 let DB=null, canWrite=null, mems=null, memWaiters=[];
+// Chapters marked as read while offline: [{id,k,by,t}], sent again on the next visit or when the connection returns.
+const finQ={get:()=>{const q=store.get('finq',[]);return Array.isArray(q)?q.filter(x=>x&&x.id&&x.k&&Date.now()-x.t<7*864e5):[]},
+  add(x){const q=finQ.get().filter(y=>!(y.id===x.id&&y.k===x.k));q.push(x);store.set('finq',q.slice(-60))},
+  async flush(){if(finQ.busy||!navigator.onLine)return;await dbReady;if(!DB)return;const q=finQ.get();if(!q.length)return;finQ.busy=1;const left=[];
+    for(const x of q){try{await DB.doc(`memorials/${x.id}/chapters/${x.k}`).set({s:'done',by:x.by||'',at:x.t})}catch(e){left.push(x)}}
+    store.set('finq',left);finQ.busy=0;if(left.length<q.length){yStats=null;drawYstat.asked=0}}};
+addEventListener('online',()=>finQ.flush());setTimeout(()=>finQ.flush(),4000);
 const dbReady=(async()=>{try{
   const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
   DB=db||null; if(user){try{canWrite=user.can('data.write')}catch(e){}}
@@ -2400,6 +2407,7 @@ async function viewTehillim(a,b){setNav('tehillim');
     if($('#finbar')&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{const bar=$('#finbar');if(bar)bar.classList.toggle('away',es[0].isIntersecting)});io.observe($('#finbox'))}
     $('#fin')&&($('#fin').onclick=async e=>{const btn=e.currentTarget;if(btn.disabled)return;btn.disabled=true;await dbReady;if(!DB){btn.disabled=false;toast('אין חיבור כרגע. הפרק לא סומן');return}
       try{const out=await DB.doc(`memorials/${ctx.id}/chapters/${ctx.k||a}`).set({s:'done',by:myName||'',at:Date.now()});let n=out&&typeof out.done==='number'?out.done:null;
+        if(n==null&&out&&'done' in out){btn.disabled=false;toast('הפרק לא נרשם הפעם. נסו שוב בעוד רגע');return}
         if(n==null){const s=await DB.collection(`memorials/${ctx.id}/chapters`).get();n=s.docs.filter(d=>d.data().s==='done').length;await DB.doc('memorials/'+ctx.id).update({done:n})}
         const id=ctx.id,inR=n%150,whole=n>0&&inR===0;sessionStorage.removeItem('mctx');
         {const mine=store.get('mine',{}),kk=ctx.k||a;if(mine[id]){mine[id]=mine[id].filter(x=>x!==kk);if(!mine[id].length)delete mine[id];store.set('mine',mine)}}$('#finbar')?.remove();
@@ -2409,7 +2417,7 @@ async function viewTehillim(a,b){setNav('tehillim');
           <div class="row" style="justify-content:center"><button class="btn gold" type="button" id="more">${NEXT_IC}לקבלת פרק נוסף</button></div>
           ${DONATE_URL?'<p class="note" style="margin:0">רוצים לעזור לנו להשאיר את האתר פתוח לכולם? <a href="#tmicha">לתמיכה באתר</a></p>':''}`;
           box.setAttribute('role','status');const mb=$('#more');mb.onclick=async()=>{if(mb.disabled)return;mb.disabled=true;viewMemorialData(id);const r=await giveChapter(id);if(r==null)mb.disabled=false};mb.focus()}
-        ctx=null}catch(err){btn.disabled=false;toast('הפרק לא סומן. בדקו את החיבור ונסו שוב')}})};
+        ctx=null}catch(err){if(!navigator.onLine){finQ.add({id:ctx.id,k:ctx.k||a,by:myName||'',t:Date.now()});btn.textContent='נשמר. יירשם כשהחיבור יחזור';toast('אין חיבור כרגע. שמרנו את הפרק, והוא יירשם לבד כשהחיבור יחזור')}else{btn.disabled=false;toast('הפרק לא סומן. בדקו את החיבור ונסו שוב')}}})};
   draw();reading=true;scrollTo(0,0)}
 
 

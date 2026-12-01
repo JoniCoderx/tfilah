@@ -1536,7 +1536,7 @@ const finQ={get:()=>{const q=store.get('finq',[]);return Array.isArray(q)?q.filt
   async flush(){if(finQ.busy||!navigator.onLine)return;await dbReady;if(!DB)return;const q=finQ.get();if(!q.length)return;finQ.busy=1;const left=[];
     for(const x of q){try{await DB.doc(`memorials/${x.id}/chapters/${x.k}`).set({s:'done',by:x.by||'',at:x.t})}catch(e){left.push(x)}}
     store.set('finq',left);finQ.busy=0;if(left.length<q.length){yStats=null;drawYstat.asked=0}}};
-addEventListener('online',()=>finQ.flush());setTimeout(()=>finQ.flush(),4000);
+addEventListener('online',()=>finQ.flush());setTimeout(()=>finQ.flush(),4000);setInterval(()=>finQ.flush(),180000);
 const dbReady=(async()=>{try{
   const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
   DB=db||null; if(user){try{canWrite=user.can('data.write')}catch(e){}}
@@ -2419,7 +2419,7 @@ async function viewTehillim(a,b){setNav('tehillim');
           <div class="row" style="justify-content:center"><button class="btn gold" type="button" id="more">${NEXT_IC}לקבלת פרק נוסף</button></div>${(()=>{try{if(localStorage.getItem('tf-rated-yachad'))return''}catch(e){}return `<section class="ratebox mini" data-rate="yachad" aria-label="דירוג"><p class="rq">הקריאה המשותפת עזרה לכם?</p><div class="rstars" role="group" aria-label="דירוג מאחד עד חמישה כוכבים">${['כוכב אחד','שני כוכבים','שלושה כוכבים','ארבעה כוכבים','חמישה כוכבים'].map((n,i)=>`<button type="button" data-stars="${i+1}" aria-label="${n}">★</button>`).join('')}</div><p class="rsum" hidden></p><p class="rthx" role="status" hidden></p></section>`})()}
           ${DONATE_URL?'<p class="note" style="margin:0">רוצים לעזור לנו להשאיר את האתר פתוח לכולם? <a href="#tmicha">לתמיכה באתר</a></p>':''}`;
           box.setAttribute('role','status');window.tfRate&&box.querySelector('[data-rate]')&&window.tfRate(box.querySelector('[data-rate]'));const mb=$('#more');mb.onclick=async()=>{if(mb.disabled)return;mb.disabled=true;viewMemorialData(id);const r=await giveChapter(id);if(r==null)mb.disabled=false};mb.focus()}
-        ctx=null}catch(err){if(!navigator.onLine){finQ.add({id:ctx.id,k:ctx.k||a,by:myName||'',t:Date.now()});btn.textContent='נשמר. יירשם כשהחיבור יחזור';toast('אין חיבור כרגע. שמרנו את הפרק, והוא יירשם לבד כשהחיבור יחזור')}else{btn.disabled=false;toast('הפרק לא סומן. בדקו את החיבור ונסו שוב')}}})};
+        ctx=null}catch(err){finQ.add({id:ctx.id,k:ctx.k||a,by:myName||'',t:Date.now()});btn.textContent='נשמר. יירשם לבד בהמשך';toast(navigator.onLine?'לא הצלחנו לרשום את הפרק כרגע. שמרנו אותו, והוא יירשם לבד בהמשך':'אין חיבור כרגע. שמרנו את הפרק, והוא יירשם לבד כשהחיבור יחזור')}})};
   draw();reading=true;scrollTo(0,0)}
 
 

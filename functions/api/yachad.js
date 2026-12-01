@@ -60,7 +60,9 @@ async function handle({ request, env }) {
     // totals for the home page: how much was read here together. Counts only, no names.
     if (u.searchParams.has("stats")) {
       const s = await db.prepare(`select coalesce(sum(done), 0) as chapters, count(*) as readings, coalesce(sum(done / 150), 0) as books from memorials where hidden = 0`).first();
-      return json({ data: { chapters: ((s && s.chapters) || 0) + REPORTED_CHAPTERS, readings: (s && s.readings) || 0, books: (s && s.books) || 0 } }, 200, { "cache-control": "public, max-age=60" });
+      const chapters = ((s && s.chapters) || 0) + REPORTED_CHAPTERS;
+      // books: how many whole books the total amounts to (150 chapters each), so the two numbers always agree
+      return json({ data: { chapters, readings: (s && s.readings) || 0, books: Math.floor(chapters / 150) } }, 200, { "cache-control": "public, max-age=60" });
     }
     if (!u.searchParams.has("list")) return json({ error: "bad request" }, 400);
     const r = await db.prepare(

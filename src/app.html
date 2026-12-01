@@ -2916,7 +2916,7 @@ function yachadBand(){return `<section class="yhero" aria-labelledby="zh"><div c
 let yStats=null;
 function drawYstat(){const el=$('#ystat');if(!el||el.dataset.done)return;
   const paint=s=>{const el=$('#ystat');if(!el||el.dataset.done||!s||!(s.chapters>0))return;el.dataset.done='1';const n=s.chapters,fmt=v=>Math.round(v).toLocaleString('he-IL');
-    el.innerHTML=`<b>${reduce?fmt(n):'0'}</b><span>פרקי תהילים כבר נקראו כאן יחד</span><small>${[s.readings>=100?'ב־'+fmt(s.readings)+' קריאות':'',s.books>0?(s.books===1?'ספר שלם אחד הושלם':fmt(s.books)+' ספרים שלמים הושלמו'):''].filter(Boolean).join(' · ')||'כל פרק שתקראו מצטרף'}</small>`;
+    el.innerHTML=`<b>${reduce?fmt(n):'0'}</b><span>פרקי תהילים כבר נקראו כאן יחד</span><small>${[s.readings>=100?'ב־'+fmt(s.readings)+' קריאות':'',s.books>0?(s.books===1?'כמו ספר תהילים שלם אחד':'כמו '+fmt(s.books)+' ספרי תהילים שלמים'):''].filter(Boolean).join(' · ')||'כל פרק שתקראו מצטרף'}</small>`;
     if(reduce)return;const b=el.querySelector('b'),run=()=>{const t0=performance.now(),D=1100;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=fmt(n*e);if(k<1&&b.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)};
     if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();run()}},{threshold:.4});io.observe(el)}else run()};
   if(yStats){paint(yStats);return}

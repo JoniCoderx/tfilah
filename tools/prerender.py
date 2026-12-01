@@ -2125,7 +2125,7 @@ Y_JS = ("(function(){var PIN='" + Y_PIN + "',K={neshama:['לעילוי נשמה'
         "q.addEventListener('input',draw);draw();if(rest.length||pin)s.hidden=false})})();")
 yachad = ('<div class="yhero"><p>כל אחד פרק.<br>ביחד ספר שלם.</p>'
           + ('<a class="btn" href="/#znew">פתחו קריאה משותפת</a>'
-             '<ul class="ynum" id="ynum" hidden><li><b data-k="chapters">0</b>פרקים נקראו</li><li><b data-k="readings">0</b>קריאות נפתחו</li></ul></div>' if SB_ON else
+             '<ul class="ynum" id="ynum" hidden><li><b data-k="chapters">0</b> פרקים נקראו</li> <li><b data-k="readings">0</b> קריאות נפתחו</li></ul></div>' if SB_ON else
              '<a class="btn" href="/tehillim/">לקריאת תהילים עכשיו</a><small>הקריאה המשותפת תיפתח בקרוב. בינתיים כל ספר התהילים פתוח לקריאה באתר.</small></div>')
           + ('<section id="ypin" hidden><h2 class="sec">קריאה פתוחה עכשיו</h2><ul class="yrec ypin"></ul></section>' if SB_ON else '')
           + '<h2 class="sec">איך פותחים קריאת תהילים משותפת</h2><ol class="st3">'

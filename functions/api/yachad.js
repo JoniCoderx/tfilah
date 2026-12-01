@@ -35,6 +35,9 @@ const SCHEMA = [
   `create index if not exists memorials_created_at_idx on memorials (created_at desc)`
 ];
 let ready = null;
+// kept in memory for a short while, so many visitors cost one read of the database
+let STATS = null, LIST = null;
+export function _resetCache() { STATS = null; LIST = null; }
 
 export async function onRequest(context) {
   try {
@@ -59,16 +62,20 @@ async function handle({ request, env }) {
     const u = new URL(request.url);
     // totals for the home page: how much was read here together. Counts only, no names.
     if (u.searchParams.has("stats")) {
+      if (STATS && now() - STATS.t < 60000) return json({ data: STATS.v }, 200, { "cache-control": "public, max-age=60" });
       const s = await db.prepare(`select coalesce(sum(done), 0) as chapters, count(*) as readings, coalesce(sum(done / 150), 0) as books from memorials where hidden = 0`).first();
       const chapters = ((s && s.chapters) || 0) + REPORTED_CHAPTERS;
       // books: how many whole books the total amounts to (150 chapters each), so the two numbers always agree
-      return json({ data: { chapters, readings: (s && s.readings) || 0, books: Math.floor(chapters / 150) } }, 200, { "cache-control": "public, max-age=60" });
+      STATS = { t: +now(), v: { chapters, readings: (s && s.readings) || 0, books: Math.floor(chapters / 150) } };
+      return json({ data: STATS.v }, 200, { "cache-control": "public, max-age=60" });
     }
     if (!u.searchParams.has("list")) return json({ error: "bad request" }, 400);
+    if (LIST && now() - LIST.t < 20000) return json({ data: LIST.v }, 200, { "cache-control": "public, max-age=15" });
     const r = await db.prepare(
       `select id, name, parent, rel, kind, by_name, msg, candles, done, listed, created_at from memorials
         where hidden = 0 and listed = 1 order by created_at desc limit 200`).all();
-    return json({ data: (r.results || []).map(pub) }, 200, { "cache-control": "public, max-age=15" });
+    LIST = { t: +now(), v: (r.results || []).map(pub) };
+    return json({ data: LIST.v }, 200, { "cache-control": "public, max-age=15" });
   }
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405, { allow: "GET, POST" });
   if (!sameSite(request, env)) return json({ error: "forbidden" }, 403);

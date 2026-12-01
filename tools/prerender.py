@@ -695,7 +695,7 @@ def pdf_img_alt(path):
 IC_DL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'
 
 
-PRINT_Q_JS = "(function(){if(/[?&]print=1(&|$)/.test(location.search))addEventListener('load',function(){(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){setTimeout(function(){window.print()},300)})})})();"
+PRINT_Q_JS = "(function(){if(!/[?&]print=1(&|$)/.test(location.search))return;var r='';try{r=new URL(document.referrer).hostname}catch(e){}if(r!==location.hostname){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}return}addEventListener('load',function(){(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){setTimeout(function(){window.print()},300)})})})();"
 
 
 def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after="", before="", lead="", app_hash="",
@@ -1700,7 +1700,7 @@ for n in NUS:
     body += chips("הסידור בנוסח אחר", [(f"/siddur/{m}/", f"סידור נוסח {NUS[m]}") for m in NUS if m != n])
     body += f'<h2 class="sec big" id="kol">כל התפילות בנוסח {esc(NUS[n])}</h2>' + nusach_lists(n, "h3", "g")
     cnt = len(by_nus[n])
-    page(path, f"סידור נוסח {NUS[n]} אונליין: כל התפילות בניקוד מלא | {BRAND}",
+    page(path, f"סידור תפילה {NUS[n]} אונליין: כל התפילות בניקוד מלא | {BRAND}",
          fit_desc(f"סידור תפילה בנוסח {NUS[n]}, {cnt} תפילות וברכות בניקוד מלא: שחרית, מנחה וערבית לימי חול, שבת, ראש חודש וחגים, ברכת המזון, תפילת הדרך וקריאת שמע שעל המיטה", tails=()),
          f"סידור נוסח {NUS[n]}", [("סידור", "/siddur/"), (f"נוסח {NUS[n]}", path)], after=body, hub=True, prio="0.9",
          app_hash="siddur", app_label="לסידור באפליקציה",
@@ -2079,7 +2079,7 @@ r_after = ('<div class="prose"><h2 class="sec">מקורות</h2><ul>'
            + '<li>נוסח התפילה: כפי שהוא נפוץ בין הנוהגות בסגולה. המחבר והמקור הראשון אינם ידועים לנו.</li><li>נוסח הפסוקים: ”תנ״ך עם ניקוד” (נחלת הכלל).</li></ul>'
            '<p><small>האתר מתאר את המנהג כפי שהוא מתואר במקורות האלה ואינו פוסק בו. מי שרוצה הדרכה שואל רב.</small></p></div>'
            + chips("עוד באתר", [("/tikun-rachel/", "תיקון רחל"), ("/birkat-kala/", "ברכת כלה"), ("/mizmor-letoda/", "מזמור לתודה"), ("/nishmat-kol-chai/", "נשמת כל חי"), ("/sefer/haman/", "פרשת המן"), ("/tehillim/", "ספר תהילים"), ("/kelim/shem/", "תהילים לפי שם")]))
-page("/segulat-rachel-imenu/", f"סגולת רחל אמנו 40 יום: התפילה ואיך נוהגים | {BRAND}",
+page("/segulat-rachel-imenu/", f"סגולת רחל אמנו 40 יום: התפילה להדפסה ואיך נוהגים | {BRAND}",
      "סגולת רחל אמנו ל-40 יום: איך נוהגים שלב אחרי שלב, התפילה ”קומי רחל אמנו” בניקוד מלא, מעקב ימים שנשמר בטלפון והפסוקים על רחל אמנו.",
      "סגולת רחל אמנו", [("סגולת רחל אמנו", "/segulat-rachel-imenu/")], text=r_text, before=r_before, after=r_after, prio="0.8", script=R40_JS,
      lead="40 יום של נר, צדקה ותפילה. איך נוהגים, ומעקב ימים.",
@@ -2715,7 +2715,7 @@ def _pdf_card(it, big=False, note=""):
     if len(vs) > 1:
         sel = (f'<label class="sr" for="ns{_pdf_seq[0]}">נוסח</label><select class="ns" id="ns{_pdf_seq[0]}">' + "".join(
             f'<option value="{v["file"]}" data-path="{v["path"]}" data-nus="{v["nusach"]}">{v["nusach"]}</option>' for v in vs) + '</select>')
-    row = (f'<div class="pa">{sel}<a class="pp" href="{v0["path"]}?print=1" target="_blank" rel="noopener" data-print>{IC_PRINT2}<span>הדפסה</span></a>'
+    row = (f'<div class="pa">{sel}<a class="pp" href="{v0["path"]}?print=1" target="_blank" rel="noopener nofollow" data-print>{IC_PRINT2}<span>הדפסה</span></a>'
            f'<a class="pd" href="/pdf/{v0["file"]}.pdf" download data-pdf>{IC_DL}<span>הורדה</span></a></div>')
     return (f'<li class="pc{" big" if big else ""}" data-q="{esc(it["name"])}" data-n="{esc(" ".join(v["nusach"] for v in vs))}" data-files="{" ".join(v["file"] for v in vs)}">'
             + (f'<a class="pt" href="/img/tefilot/{v0["file"]}.jpg?v={IMG_V}" target="_blank" rel="noopener" aria-label="{esc(it["name"])}: התמונה בגודל מלא"><img src="/img/tefilot/{v0["file"]}-s.webp?v={IMG_V}" loading="lazy" decoding="async" width="240" height="300" alt="{esc(pdf_img_alt(v0["path"]))}"></a>' if v0["path"] in PDF_IMG else '')

@@ -201,7 +201,7 @@ def frag_docs(target):
 def check_jsonld(path, doc, need_breadcrumb=True):
     global n_ld
     types = []
-    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, flags=re.S):
+    for raw in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', doc, flags=re.S):
         n_ld += 1
         try:
             obj = json.loads(raw)

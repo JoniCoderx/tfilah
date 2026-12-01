@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def face(s):
     g = lambda rx: (lambda m: html.unescape(m.group(1)).strip() if m else "")(re.search(rx, s, re.S))
     types = []
-    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+    for b in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', s, re.S):
         try:
             x = json.loads(b); types.append(x.get("@type", "?") if isinstance(x, dict) else "list")
         except ValueError:

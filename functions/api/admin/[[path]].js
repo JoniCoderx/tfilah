@@ -148,7 +148,10 @@ async function trend(db, env, days) {
     q("select sum(n) as n from day where k = 'pv' and day >= ?1 and day < ?2", p0, d0),
     q("select k, p, sum(n) as n from day where k in ('stk', 'dl') and day >= ?1 group by k, p order by n desc", d0)
   ]);
-  return { days, from: d0, daily, pages, channels, devices, events, stickers, total: daily.reduce((s, r) => s + r.n, 0), previous: (prev[0] && prev[0].n) || 0 };
+  // star ratings of the tools, as they are (the public pages show them only from 10 ratings); the table appears with the first rating
+  let ratings = [];
+  try { ratings = (await db.prepare("select k, sum, n from ratings order by k").all()).results || []; } catch (e) { ratings = []; }
+  return { days, from: d0, daily, pages, channels, devices, events, stickers, ratings, total: daily.reduce((s, r) => s + r.n, 0), previous: (prev[0] && prev[0].n) || 0 };
 }
 
 async function seoAudit(env) {

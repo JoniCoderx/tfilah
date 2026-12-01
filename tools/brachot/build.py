@@ -69,7 +69,10 @@ LD = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListEle
       {"@context": "https://schema.org", "@type": "WebApplication", "name": "מה מברכים על", "url": "https://tfilah.com" + PATH, "inLanguage": "he", "applicationCategory": "ReferenceApplication",
        "operatingSystem": "Any", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "description": DESC}]
 head = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", head, flags=re.S)
-head = head.replace("</head>", "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "</script>" for x in LD) + "\n</head>", 1)
+head = head.replace("</head>", "".join('<script type="application/ld+json"' + (' id="ldapp"' if x["@type"] == "WebApplication" else "") + ">" + json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "</script>" for x in LD) + "\n</head>", 1)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from rate_widget import rate_box, RATE_CSS, RATE_JS
+RATE = "<style>" + RATE_CSS + "</style>" + rate_box("brachot", "מצאתם את הברכה?") + "<script>" + RATE_JS + "</script>"
 body = open(os.path.join(H, "page.html"), encoding="utf-8").read()
 js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 search_js = open(os.path.join(H, "search.js"), encoding="utf-8").read().split("if (typeof module")[0]
@@ -81,7 +84,7 @@ for k, v in (("<!--PAGES-->", pages_nav), ("/*SEARCH*/", search_js), ("/*DATA*/"
     body = body.replace(k, v)
 os.makedirs(os.path.join(ROOT, "ma-mevarchim"), exist_ok=True)
 crumbs = '<div class="rhead" style="padding-block-end:0"><nav class="crumbs" aria-label="מיקום באתר"><a href="/">תפילה</a></nav></div>'
-open(os.path.join(ROOT, "ma-mevarchim", "index.html"), "w", encoding="utf-8").write(head + '<main id="main">' + crumbs + body + "</main>" + tail)
+open(os.path.join(ROOT, "ma-mevarchim", "index.html"), "w", encoding="utf-8").write(head + '<main id="main">' + crumbs + body + RATE + "</main>" + tail)
 
 # ---- the table for the rabbi ----
 BN = {"etz": "העץ", "adama": "האדמה", "mezonot": "מזונות", "motzi": "המוציא", "shehakol": "שהכל", "gefen": "הגפן", None: "-"}
@@ -209,7 +212,7 @@ def food_page(f):
     page_body = (style + '<div class="mm mmf">' + f"<h1>מה מברכים על <span>{E(name)}</span>?</h1>" + f'<p class="mm-lead">{E(lead)}</p>'
                  + f'<section class="mm-ans"><div class="mm-head"><div class="mm-pic" aria-hidden="true">{icon_list[f["icon"]]}</div><h2>הברכה על<b>{E(name)}</b></h2></div>' + ans + f'<p class="mm-src">{src}</p></section>'
                  + (f'<p class="mmf-alias">בכלי החיפוש המאכל מופיע גם בשמות: {E(", ".join(alias))}.</p>' if alias else "")
-                 + '<a class="mmf-back" href="/ma-mevarchim/">חיפוש מאכל אחר</a>'
+                 + RATE + '<a class="mmf-back" href="/ma-mevarchim/">חיפוש מאכל אחר</a>'
                  + f'<h2 class="mmf-h">{more_h}</h2><ul class="mmf-links">' + "".join(link(x) for x in near[:9]) + "</ul>" + foot_html + "</div>")
     p = f"/ma-mevarchim/{f['id']}/"
     h = shell_head

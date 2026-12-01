@@ -1,6 +1,6 @@
 // Tests for functions/api/yachad.js against a local SQLite stand-in for D1 (no network).
 //   node --no-warnings tools/test-yachad.mjs
-import { onRequest, _reset, readPublic } from "../functions/api/yachad.js";
+import { onRequest, _reset, _resetCache, readPublic } from "../functions/api/yachad.js";
 import { onRequest as sharePage } from "../functions/y/[id].js";
 import { fakeD1 } from "./d1-fake.mjs";
 
@@ -14,7 +14,7 @@ const post = async (fn, args, { headers = {}, e = env(), raw } = {}) => {
   const r = await onRequest({ request: new Request(SITE + "/api/yachad", { method: "POST", headers: { "content-type": "application/json", origin: SITE, ...headers }, body: raw !== undefined ? raw : JSON.stringify({ fn, args }) }), env: e });
   let j = null; try { j = await r.json(); } catch {} return { s: r.status, j, d: j && j.data };
 };
-const list = async () => (await (await onRequest({ request: new Request(SITE + "/api/yachad?list=1"), env: env() })).json()).data;
+const list = async () => { _resetCache(); return (await (await onRequest({ request: new Request(SITE + "/api/yachad?list=1"), env: env() })).json()).data; };
 const mk = (over = {}) => post("create_memorial", { p_name: "שרה", p_parent: "רחל", p_rel: "בת", p_by: "דוד", p_msg: "", p_kind: "refuah", p_listed: false, ...over });
 
 // ---- create and read ----
@@ -144,7 +144,7 @@ ok("and allowed again later", (await mk()).s === 200);
 // ---- totals for the home page ----
 {
   DB = fakeD1(); _reset(); clock = Date.parse("2026-11-23T12:00:00Z");
-  const stats = async () => (await (await onRequest({ request: new Request(SITE + "/api/yachad?stats=1"), env: env() })).json()).data;
+  const stats = async () => { _resetCache(); return (await (await onRequest({ request: new Request(SITE + "/api/yachad?stats=1"), env: env() })).json()).data; };
   ok("totals start at the reported chapters", JSON.stringify(await stats()) === JSON.stringify({ chapters: 30000, readings: 0, books: 200 }), await stats());
   const a1 = (await mk({ p_name: "א" })).d, a2 = (await mk({ p_name: "ב" })).d;
   for (let n = 1; n <= 150; n++) await post("finish_chapter", { p_mid: a1, p_n: n, p_by: "" });

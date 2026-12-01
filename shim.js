@@ -69,7 +69,7 @@
   }
 
   // poller אחד לכל קריאה, משותף למאזיני המסמך והפרקים. מודיע רק כשמשהו השתנה.
-  var POLL_MS = 8000, pollers = {};
+  var POLL_MS = 20000, pollers = {};
   function part(sub, state) {
     return sub.what === "chapters" ? snapQuery(state.chapters) : snapDoc(sub.id, state.mem);
   }

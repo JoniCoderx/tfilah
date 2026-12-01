@@ -93,6 +93,19 @@ async function login(request, env) {
 }
 
 // ---------- data ----------
+// The database has a daily allowance of rows read. The dashboard used to read every event of the last two days on each
+// refresh, every ten seconds, which used the whole allowance when it was left open (1.12.2026: the shared reading stopped
+// answering). Now an answer is kept in memory for a short while, and the two whole-day counts for ten minutes.
+let DAYS_CACHE = null;
+const MEMO = new Map();
+async function memo(key, seconds, env, make) {
+  const now = nowMs(env), hit = MEMO.get(key);
+  if (hit && now - hit.t < seconds * 1000) return hit.v;
+  const v = await make();
+  MEMO.set(key, { t: now, v });
+  return v;
+}
+
 async function live(db, env) {
   await ensureAnalytics(db);
   const t = Math.floor(nowMs(env) / 1000), q = (sql, ...a) => db.prepare(sql).bind(...a);
@@ -106,8 +119,13 @@ async function live(db, env) {
     q("select (t / 60) * 60 as m, count(*) as n from ev where k = 'pv' and t > ?1 group by m order by m", t - 3600).all(),
     q("select max(t) as t from ev").first()
   ]);
-  const pv = { m5: await cnt(300), m15: await cnt(900), m30: await cnt(1800), h24: await cnt(86400) };
-  const prev24 = ((await q("select count(*) as n from ev where k = 'pv' and t > ?1 and t <= ?2", t - 172800, t - 86400).first()) || {}).n || 0;
+  if (!DAYS_CACHE || t - DAYS_CACHE.t > 600) {
+    const h24 = await cnt(86400);
+    const prev24 = ((await q("select count(*) as n from ev where k = 'pv' and t > ?1 and t <= ?2", t - 172800, t - 86400).first()) || {}).n || 0;
+    DAYS_CACHE = { t, h24, prev24 };
+  }
+  const pv = { m5: await cnt(300), m15: await cnt(900), m30: await cnt(1800), h24: DAYS_CACHE.h24 };
+  const prev24 = DAYS_CACHE.prev24;
   return { now: t, active: (active && active.n) || 0, pv, prev24, pages: pages.results, channels: channels.results, devices: devices.results,
            recent: recent.results, series: series.results, lastEvent: (last && last.t) || null };
 }
@@ -228,8 +246,8 @@ export async function onRequest(context) {
     if (q === "status") return json(await status(db, env));
     if (q === "audit") return json(await seoAudit(env));
     if (!db) return json({ error: "database not connected" }, 503);
-    if (q === "live") return json(await live(db, env));
-    if (q === "trend") { const d = [7, 30, 90].includes(+u.searchParams.get("days")) ? +u.searchParams.get("days") : 30; return json(await trend(db, env, d)); }
+    if (q === "live") return json(await memo("live", 25, env, () => live(db, env)));
+    if (q === "trend") { const d = [7, 30, 90].includes(+u.searchParams.get("days")) ? +u.searchParams.get("days") : 30; return json(await memo("trend" + d, 300, env, () => trend(db, env, d))); }
     return json({ error: "unknown query" }, 400);
   } catch (e) {
     return json({ error: "server error" }, 500);

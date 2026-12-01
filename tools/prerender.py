@@ -172,7 +172,9 @@ footer nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding-i
 """
 
 # class token that triggers the block -> css
+from rate_widget import rate_box, RATE_CSS, RATE_JS
 CSS_BLOCKS = [
+("ratebox", RATE_CSS),
 ("pimg", """
 .pimg{margin:1.6rem auto 1rem;max-inline-size:19rem;text-align:center}
 .pimg img{display:block;inline-size:100%;block-size:auto;border-radius:1rem;box-shadow:0 14px 34px -18px rgba(11,46,79,.55)}
@@ -774,7 +776,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
 
 <style>{css_for(body)}</style><script>{JS_HEAD}</script>
 {FONT_HEAD}
-{''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)}
+{''.join(f'<script type="application/ld+json"{chr(32) + 'id="ldapp"' if x.get("@type") == "WebApplication" else ""}>{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)}
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}});</script>{'' if notfound else '<script>' + BEACON_JS + '</script><script>' + PROMO_JS + '</script>'}
 </head><body{' class="hub"' if hub else ' class="rd"' if text else ''}><i class="tint" aria-hidden="true"></i>
 {body}
@@ -2140,16 +2142,21 @@ yachad = ('<div class="yhero"><p>כל אחד פרק.<br>ביחד ספר שלם.<
           'alt="תהילים יחד: קריאת תהילים משותפת באתר תפילה, כפי שהיא נראית בטלפון, עם מספר הפרקים שנקראו וכפתור לקבלת פרק"></figure>'
           + "".join(f'<details class="qa"><summary>{q}</summary><p>{a_}</p></details>' for q, a_ in Y_QA)
           + ('' if SB_ON else '<p class="note">העמוד הזה מסביר איך הקריאה המשותפת תעבוד. היא עדיין לא פתוחה לשימוש.</p>'))
+yachad += rate_box("yachad", "הקריאה המשותפת עזרה לכם?")
 yachad += chips("לקריאה עצמית", [("/tehillim/", "ספר תהילים, כל 150 הפרקים"), ("/kelim/shem/", "תהילים לפי שם"), ("/tehillim/refuah/", "תהילים לרפואה שלמה"),
                                  ("/tehillim/neshama/", "תהילים לעילוי נשמה"), ("/tehillim/kever/", "תהילים לבית העלמין"),
                                  ("/tehillim/tikkun/", "תיקון הכללי"), ("/tehillim/yomi/", "תהילים יומי"), ("/kelim/shem/", "תהילים קיט לפי שם")])
 page("/tehillim-yachad/", f"תהילים יחד: חלוקת תהילים וקריאה משותפת | {BRAND}",
      "תהילים יחד: קוראים תהילים ביחד, משפחה וחברים, בלי הרשמה. פותחים קריאה לרפואה או לעילוי נשמה, שולחים קישור בוואטסאפ, וכל אחד קורא פרק עד שהספר נשלם.",
-     "תהילים יחד", [("תהילים יחד", "/tehillim-yachad/")], after=yachad, hub=True, prio="0.8", h1_ctx="קריאת תהילים משותפת", script=Y_JS if SB_ON else "",
+     "תהילים יחד", [("תהילים יחד", "/tehillim-yachad/")], after=yachad, hub=True, prio="0.8", h1_ctx="קריאת תהילים משותפת", script=(Y_JS if SB_ON else "") + ";" + RATE_JS,
      lead="קוראים תהילים ביחד: מחלקים את 150 הפרקים בין כל מי שמצטרף, עד שהספר כולו נקרא.",
      ld=[{"@type": "WebPage", "name": "תהילים יחד", "url": SITE + "/tehillim-yachad/", "inLanguage": "he", "isPartOf": WEBSITE, "about": BOOK_T,
           "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/icons/tehillim-yachad.png?v=2", "width": 1200, "height": 1200,
-                                 "caption": "תהילים יחד: קריאת תהילים משותפת באתר תפילה"}}])
+                                 "caption": "תהילים יחד: קריאת תהילים משותפת באתר תפילה"}},
+         # the tool itself, as search engines name it; the visitors' rating is added to this one on the server (functions/api/rate.js)
+         {"@type": "WebApplication", "name": "תהילים יחד", "url": SITE + "/tehillim-yachad/", "inLanguage": "he", "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Any", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"},
+          "description": "קריאת תהילים משותפת: מחלקים את 150 הפרקים בין כל מי שמצטרף, עד שהספר כולו נקרא."}])
 
 # ---------- personal tools: what each one does and how it calculates (read from the app's own code), then into the app ----------
 ABC = "אבגדהוזחטיכלמנסעפצקרשת"
@@ -2820,7 +2827,7 @@ page("/odot/", f"אודות האתר תפילה ומקורות הטקסטים | 
 
 # ---------- Privacy, terms, accessibility: short and in plain words ----------
 LEGAL_DATE = "י״ב בכסלו תשפ״ז (22.11.2026)"
-PRIV_DATE = "ח׳ בכסלו תשפ״ז (28.11.2026)"
+PRIV_DATE = "כ״א בכסלו תשפ״ז (1.12.2026)"
 _mail = f'<!--email_off--><a href="mailto:{CONTACT}">{CONTACT}</a><!--/email_off-->' if CONTACT else '<a href="/odot/#kesher">טופס צור קשר</a>'
 _legal_chips = chips("עוד על האתר", [("/odot/", "אודות ומקורות"), ("/pratiyut/", "פרטיות"), ("/tnaim/", "תנאי שימוש"), ("/negishut/", "נגישות"), ("/odot/#kesher", "צור קשר")])
 pratiyut = ('<div class="prose"><h2>בקצרה</h2><p>אין הרשמה, אין פרסומות, אין עוגיות מעקב, ואיננו מוכרים או מעבירים מידע לאף אחד. רוב מה שהאתר זוכר נשמר רק במכשיר שלכם.</p>'
@@ -2830,6 +2837,8 @@ pratiyut = ('<div class="prose"><h2>בקצרה</h2><p>אין הרשמה, אין 
             'לכל פרק שנקרא נשמרים מספר הפרק, שעת הקריאה, ושם הקורא רק אם בחר לכתוב אותו. כדי לספור קוראים בלי הרשמה, הדפדפן שולח מזהה אקראי שאינו מזהה אתכם אישית.</p>'
             '<p>כל מי שקיבל את הקישור לקריאה רואה את הפרטים האלה. קריאה חדשה מופיעה ברשימת הקריאות הפתוחות באתר, אלא אם סימנתם בזמן הפתיחה ”קריאה פרטית”. '
             'לפני שכותבים שם של חולה, כדאי לוודא שהדבר מקובל עליו ועל משפחתו.</p>'
+            '<h2>מה נשמר אצלנו: דירוג בכוכבים</h2><p>כשמדרגים כלי באתר בכוכבים, נשמרים מספר הכוכבים והתאריך. כדי שכל גולש ידרג פעם אחת, נשמר לצידם קוד קצר וחד־כיווני שנוצר מכתובת ה-IP ומסוג הדפדפן. '
+            'אי אפשר לשחזר ממנו את הכתובת, והכתובת עצמה אינה נשמרת. הדירוג הממוצע מוצג באתר רק כשיש מספיק דירוגים.</p>'
             f'<h2>מחיקה ותיקון</h2><p>רוצים למחוק קריאה שפתחתם, או לתקן שם? כתבו אל {_mail} עם הקישור לקריאה, ונמחק או נתקן בהקדם.</p>'
             '<h2>פנייה אלינו</h2><p>כשאתם כותבים אלינו, אנחנו מקבלים את ההודעה ואת כתובת המייל שמסרתם, ומשתמשים בהן רק כדי לענות לכם.</p>'
             '<h2>מיקום</h2><p>כלי כיוון התפילה מבקש את מיקום המכשיר רק אחרי שאישרתם. החישוב נעשה במכשיר עצמו, והמיקום לא נשלח אלינו ולא נשמר.</p>'

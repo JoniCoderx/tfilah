@@ -224,7 +224,8 @@ def food_page(f):
               {"@type": "ListItem", "position": 1, "name": "תפילה", "item": "https://tfilah.com/"}, {"@type": "ListItem", "position": 2, "name": "מה מברכים על", "item": "https://tfilah.com/ma-mevarchim/"},
               {"@type": "ListItem", "position": 3, "name": name, "item": "https://tfilah.com" + p}]},
           {"@context": "https://schema.org", "@type": "WebPage", "name": title.replace(" | תפילה", ""), "url": "https://tfilah.com" + p, "inLanguage": "he", "description": desc,
-           "isPartOf": {"@type": "WebSite", "name": "תפילה", "url": "https://tfilah.com/"}}]
+           "isPartOf": {"@type": "WebSite", "name": "תפילה", "url": "https://tfilah.com/"},
+           "primaryImageOfPage": {"@type": "ImageObject", "url": "https://tfilah.com/icons/thumb.png?v=1", "width": 1200, "height": 1200}}]
     h = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", h, flags=re.S)
     h = h.replace("</head>", "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "</script>" for x in ld) + "\n</head>", 1)
     cr = '<div class="rhead" style="padding-block-end:0"><nav class="crumbs" aria-label="מיקום באתר"><a href="/">תפילה</a><span aria-hidden="true">›</span><a href="/ma-mevarchim/">מה מברכים על</a></nav></div>'

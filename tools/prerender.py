@@ -718,7 +718,10 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
         x = dict(x)
         # the square logo card (tools/build-thumb.js) is named as the page's preferred image, which Google reads for the result thumbnail
         if x.get("@type") in ("WebPage", "CollectionPage", "CreativeWork") and not notfound and "primaryImageOfPage" not in x:
-            x["primaryImageOfPage"] = {"@type": "ImageObject", "url": f"{SITE}/icons/thumb.png?v=1", "width": 1200, "height": 1200}
+            x["primaryImageOfPage"] = ({"@type": "ImageObject", "url": f"{SITE}/img/tefilot/{PDF_IMG[path]}.jpg?v={IMG_V}", "width": 1080, "height": 1350} if path in PDF_IMG
+                                       else {"@type": "ImageObject", "url": f"{SITE}/icons/thumb.png?v=1", "width": 1200, "height": 1200})
+        if not notfound and "image" not in x and (path in PDF_IMG and x.get("@type") in ("WebPage", "CollectionPage", "CreativeWork") or x.get("@type") in ("Article", "Chapter", "AboutPage")):
+            x["image"] = f"{SITE}/img/tefilot/{PDF_IMG[path]}.jpg?v={IMG_V}" if path in PDF_IMG else f"{SITE}/icons/thumb.png?v=1"
         lds.append({"@context": "https://schema.org", **x})
     crumb_html = "<span>›</span>".join(f'<a href="{u}">{esc(n)}</a>' for n, u in allc[:-1])
     h1_html = esc(h1) + (f' <span class="ctx">{esc(h1_ctx)}</span>' if h1_ctx and not ctx_out else "")
@@ -756,7 +759,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
 <p class="flegal"><a href="/pratiyut/">פרטיות</a><a href="/tnaim/">תנאי שימוש</a><a href="/negishut/">נגישות</a><button type="button" class="dkb" data-dark aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>מצב לילה</span></button></p>
 {FOOT_NAV}</div></footer><button type="button" class="totop" id="totop" aria-label="חזרה לראש העמוד" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><script>{FOOT_JS}{DARK_JS}{TOP_JS}{DCLOSE_JS}</script>{f'<script>{script}</script>' if script else ''}"""
     canon = ('<meta name="robots" content="noindex">' if notfound else
-             f'<link rel="canonical" href="{SITE + canon_to if canon_to else url}">\n<meta property="og:url" content="{url}">')
+             f'<meta name="robots" content="max-image-preview:large">\n<link rel="canonical" href="{SITE + canon_to if canon_to else url}">\n<meta property="og:url" content="{url}">')
     doc = f"""<!doctype html>
 <html lang="he" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{DARK_EARLY}{BACK_TO_APP.replace("__H__", app_hash) if app_hash and app_hash != "home" and not notfound else ""}

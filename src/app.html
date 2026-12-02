@@ -3024,6 +3024,9 @@ const SITEPG=[['מה מברכים על: הברכה לכל מאכל','/ma-mevarch
  ['תפילה בכותל המערבי','/kotel/','hands','','כותל|הכותל'],
  ['תהילים לעילוי נשמה','/leiluy-nishmat/','flame','','עילוי נשמה|אזכרה|נפטר'],
  ['סגולת רחל אמנו','/segulat-rachel-imenu/','spark','40 יום · נר, צדקה ותפילה','רחל אמנו|סגולת רחל']].map(x=>[x[0],x[1],x[2],x[3],x[4].split('|')]);
+const NEEDSYN={'שידוך':'זיווג','שידוכים':'זיווג','חתונה':'זיווג','חולה':'רפואה','בריאות':'רפואה','מחלה':'רפואה','כסף':'פרנסה','עבודה':'פרנסה','ילדים':'זרע','הריון':'זרע','פוריות':'זרע','נסיעה':'בדרך','פחד':'שמירה','תודה':'הודיה','נפטר':'עילוי נשמה','קבר':'בית העלמין'};
+/* the app's main screens and tools by their names in Latin letters */
+const LATGO={tehillim:['ספר תהילים','#tehillim','scroll'],tehilim:['ספר תהילים','#tehillim','scroll'],psalms:['ספר תהילים','#tehillim','scroll'],siddur:['כל הסידור','#siddur','book'],sidur:['כל הסידור','#siddur','book'],shabbat:['זמני שבת','/zmanei-shabbat/','flame'],shabat:['זמני שבת','/zmanei-shabbat/','flame'],zmanim:['זמני היום','/zmanei-hayom/','clock'],parasha:['פרשת השבוע','/parasha/','scroll'],parsha:['פרשת השבוע','/parasha/','scroll'],brachot:['מה מברכים על','/ma-mevarchim/','search'],bracha:['מה מברכים על','/ma-mevarchim/','search'],chanukah:['חנוכה','/chanukah/','flame'],hanukkah:['חנוכה','/chanukah/','flame'],yachad:['תהילים יחד','#zikaron','scroll'],pdf:['תפילות להדפסה','/tefilot-lehadpasa/','book']};
 const ROUTES=[['זמני היום ופרשת השבוע','#home','sun'],['כל הסידור','#siddur','book'],['ספר תהילים','#tehillim','scroll'],['תהילים יחד: קריאה משותפת','#zikaron','scroll'],['כלים אישיים','#kelim','star'],['שאלו שאלה בהלכה','#rav','chat'],['התפילות השמורות שלי','#favorites','star'],['תזכורות: שלא יעבור הזמן','#home','bell'],['ספרייה: כל התפילות והסגולות','#sifriya','book']];
 const GV={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100,'ר':200,'ש':300,'ת':400};
 function gemToNum(s){s=s.replace(/["'״׳\s]/g,'');if(!s||s.length>4)return 0;let n=0;for(const c of s){if(!GV[c])return 0;n+=GV[c]}return n}
@@ -3063,7 +3066,7 @@ function palRender(raw){palWait=false;const q=norm(raw||'').trim(),out=[];
   if(!q){const np=nowPrayer(),g=groups[nus][np.g];out.push(['hd','עכשיו']);if(g)out.push(['it','התפילה של עכשיו: '+np.label,'נוסח '+nusName(nus),`#p-${g.items[0].id}`,'sun']);
     out.push(['hd','מעבר מהיר']);ROUTES.forEach(r=>out.push(['it',r[0],'',r[1],r[2]]))}
   else{const Q=parseQ(raw),qq=Q.q,first=Q.hint||nus,others=NUS.map(x=>x[0]).filter(n=>n!==first);
-    {const lat=raw.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    {const lat=raw.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');if(LATGO[lat]&&!/[\u05D0-\u05EA]/.test(raw)){out.push(['hd','באתר'],['it',LATGO[lat][0],'',LATGO[lat][1],LATGO[lat][2]])}
       if(lat.length>=3&&!/[\u05D0-\u05EA]/.test(raw)&&typeof URLS==='object'&&URLS){const hit=[];
         for(const p of INDEX.prayers){const u=URLS[p.id];if(!u)continue;const s=u.split('/')[1];const sc=s===lat?0:s.startsWith(lat)?1:s.includes(lat)?2:-1;if(sc>=0)hit.push([sc+(u.split('/').length>3?.5:0)+(p.n===first?0:.2),p])}
         hit.sort((a,b)=>a[0]-b[0]||a[1].t.length-b[1].t.length);
@@ -3090,11 +3093,12 @@ function palRender(raw){palWait=false;const q=norm(raw||'').trim(),out=[];
       alt.sort((a,b)=>a[2]-b[2]);{const got=new Set(out.filter(x=>x[0]==='it').map(x=>x[3]));for(let i=alt.length-1;i>=0;i--)if(got.has('#p-'+alt[i][1].id))alt.splice(i,1)}
       const foundHere=ps.length||gh.length||out.some(x=>x[0]==='hd'&&/^בתוך התפילות/.test(x[1]));
       if(alt.length){out.push(['hd',foundHere||palWait?'בנוסחים אחרים':'לא נמצא בנוסח '+nusName(first)+'. בנוסחים אחרים']);alt.slice(0,6).forEach(([n,p])=>out.push(['it',p.t,p.s.join(' / ')||'סידור',`#p-${p.id}`,'book',null,nusName(n)]))}
-      const nd=NEEDS.filter(n=>n[2].includes(qq));if(nd.length){out.push(['hd','תהילים לבקשה']);nd.forEach(n=>out.push(['it','תהילים '+n[2],'פרקים '+n[3],`#k-${n[0]}`,n[1]]))}
+      const sq=NEEDSYN[qq]||qq,nd=NEEDS.filter(n=>n[2].includes(sq));if(nd.length){out.push(['hd','תהילים לבקשה']);nd.forEach(n=>out.push(['it','תהילים '+n[2],'פרקים '+n[3],`#k-${n[0]}`,n[1]]))}
       const have=new Set(out.filter(x=>x[0]==='it').map(x=>x[3]));
       const lb=libAll().filter(x=>norm(x.t).includes(qq)&&!have.has(x.href)&&!have.has('lib'+x.href)&&have.add('lib'+x.href)).slice(0,8);if(lb.length){out.push(['hd','ספרייה']);lb.forEach(x=>out.push(['it',x.t,x.sub,x.href,x.ic]))}
       if(exact)routes()}
     if(out.filter(x=>x[0]==='it').length<2){const got2=new Set(out.filter(x=>x[0]==='it').map(x=>x[3])),dm=didYouMean(raw,4).filter(x=>!got2.has(x.href));if(dm.length){out.push(['hd','אולי התכוונתם ל…']);dm.forEach(x=>out.push(['it',x.t,x.sub||'',x.href==='#b-perek'?'#p-sefard-32':x.href,'book']))}}
+    if(!out.some(x=>x[0]==='it')&&/^[\u05D0-\u05EA][\u05D0-\u05EA '"־-]{1,24}$/.test(raw.trim()))out.push(['hd','אולי זה מאכל?'],['it',`מה מברכים על ${raw.trim()}?`,'חיפוש בכלי הברכות','/ma-mevarchim/?q='+encodeURIComponent(raw.trim()),'search']);
     out.push(['hd','חיפוש בתוך הטקסט'],['it',`חיפוש "${raw.trim()}" בתוך כל התפילות`,'גם מילים מתוך התפילות עצמן, עם ובלי ניקוד','#search','search',raw.trim()])}
   palItems=out.filter(x=>x[0]==='it');palSel=0;let i=0;$('#palq').setAttribute('aria-activedescendant',palItems.length?'po0':'');
   $('#pallist').innerHTML=out.map(x=>x[0]==='hd'?`<div class="palhd">${esc(x[1])}</div>`:

@@ -618,7 +618,7 @@ FOOT_JS = "document.addEventListener('click',function(e){var a=e.target.closest&
 FOOT_NAV = ('<details class="fmap"><summary>עוד דפים באתר</summary><nav aria-label="קישורי תחתית"><a href="/siddur/">סידור תפילה</a><a href="/tehillim/">ספר תהילים</a>'
             '<a href="/tehillim/#bakasha">תהילים לפי בקשה</a><a href="/tehillim/yomi/">תהילים יומי</a>'
             '<a href="/tehillim-yachad/">תהילים יחד</a><a href="/sefer/">ספרייה</a><a href="/kelim/">כלים אישיים</a>'
-            '<a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a><a href="/kotel/">תפילה בכותל</a><a href="/leiluy-nishmat/">תהילים לעילוי נשמה</a><a href="/segulat-rachel-imenu/">סגולת רחל אמנו</a><a href="/segula-lemetziat-aveida/">תפילה למציאת אבידה</a><a href="/tefila-lehatzlacha/">תפילה להצלחה</a><a href="/birkat-kala/">ברכת כלה</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/odot/">אודות ומקורות</a></nav><p class="dclose"><button type="button" data-dclose><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>סגירה</button></p></details>')
+            '<a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a><a href="/kotel/">תפילה בכותל</a><a href="/leiluy-nishmat/">תהילים לעילוי נשמה</a><a href="/segulat-rachel-imenu/">סגולת רחל אמנו</a><a href="/segula-lemetziat-aveida/">תפילה למציאת אבידה</a><a href="/tefila-lehatzlacha/">תפילה להצלחה</a><a href="/tefila-ketzara/">תפילה קצרה בעת סכנה</a><a href="/birkat-kala/">ברכת כלה</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/odot/">אודות ומקורות</a></nav><p class="dclose"><button type="button" data-dclose><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>סגירה</button></p></details>')
 FONT_HEAD = '<link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-900.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-700.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-600.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-700.woff2" crossorigin><style>@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/heebo-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/heebo-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/heebo-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/heebo-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Heebo";font-style:normal;font-weight:900;font-display:optional;src:url(/fonts/heebo-hebrew-900.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:900;font-display:optional;src:url(/fonts/heebo-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/assistant-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/assistant-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/assistant-hebrew-600.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/assistant-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/assistant-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/assistant-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>'
 
 WEBSITE = {"@type": "WebSite", "name": BRAND, "url": SITE + "/"}
@@ -860,7 +860,7 @@ by_nus = {n: [p for p in I["prayers"] if p["n"] == n and TEXTS[n].get(p["id"])] 
 # The name alone is the address (tfilah.com/perek-shira/). When the same prayer exists in more than one nusach,
 # the first in the order Edot HaMizrach, Sefard, Ashkenaz has the plain address and the others add their nusach
 # after the name (tfilah.com/tefilat-haderech/ashkenaz/).
-_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "tefila-lehatzlacha", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "zmanei-shabbat-leatar", "embed", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
+_RESERVED = {"n", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "tefila-lehatzlacha", "tefila-ketzara", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "zmanei-shabbat-leatar", "embed", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
              "brand", "fonts", "src", "tools", "functions", "mizrach", "sefard", "ashkenaz", "index", "sitemap", "robots", "config", "shim", "sw", "404"}
 TRANSLIT = json.load(open(os.path.join(ROOT, "tools", "translit.json"), encoding="utf-8"))
 _SLUG_CTX = [("שבת", "shabbat"), ("ראש חודש", "rosh-chodesh"), ("רגלים", "regalim"), ("קבלת שבת", "kabbalat"), ("שחרית", "shacharit"), ("מנחה", "mincha"),
@@ -1536,6 +1536,9 @@ for n, plist in by_nus.items():
         if p["id"] == "mizrach-11":
             h1_name = lead_name
             meta += f" · כותרת הקטע בסידור: {esc(p['t'])}"
+        if p["id"] == "sefard-85":
+            h1_name = "תפילת הדרך לטיסה במטוס"
+            meta += f" · בסידור נכתב: {esc(p['t'])}"
         if also:
             meta += f" · נקראת גם {esc(also)}"
         if alt:
@@ -1544,7 +1547,9 @@ for n, plist in by_nus.items():
         if p["id"] == "mizrach-11":
             before += '<p class="note">זהו קטע הפתיחה בלבד. <a href="/siddur/mizrach/shacharit/">לסדר תפילת שחרית המלא, נוסח עדות המזרח</a></p>'
         if norm_t(p["t"]) == "תפילת הדרך":
-            after = TD_BOX + after
+            after = TD_BOX + '<p class="note">טסים? בסידור ספרד מובאת תוספת שמוסיפים במטוס: <a href="/tefilat-haderech-latasim-baaviron/">תפילת הדרך לטיסה</a>.</p>' + after
+        if p["id"] == "sefard-85":
+            before += '<p class="note">זו התוספת בלבד. קודם אומרים את תפילת הדרך: <a href="/tefilat-haderech/">עדות המזרח</a> · <a href="/tefilat-haderech/sefard/">ספרד</a> · <a href="/tefilat-haderech/ashkenaz/">אשכנז</a></p>'
         crumbs = [("סידור", "/siddur/"), (f"נוסח {NUS[n]}", f"/siddur/{n}/")]
         if p["id"] in SVC_OF:
             crumbs.append((sec_label, sec_href))
@@ -1554,6 +1559,8 @@ for n, plist in by_nus.items():
         if p["id"] == "sefard-32": _tt = f"פרק שירה המלא בניקוד: שירת הבריאה, עם מעקב 40 יום | {BRAND}"
         # searched in these words by people of every nusach (Search Console, 2.12.2026): the title leads with the prayer and the printing
         if p["id"] == "ashkenaz-302": _tt = f"{tname}: הנוסח המלא בניקוד, להדפסה | {BRAND}"
+        # people search "תפילת הדרך לטיסה" and "למטוס"; the siddur prints "לטסים באוירון"
+        if p["id"] == "sefard-85": _tt = f"תפילת הדרך לטיסה במטוס: התוספת לטסים, בניקוד | {BRAND}"
         if len(_tt) > 62 and f"{tname} | נוסח {NUS[n]} | {BRAND}" not in TITLES: _tt = f"{tname} | נוסח {NUS[n]} | {BRAND}"
         if len(_tt) > 62 and CTX.get(p["id"]) and p["id"] not in PRIMARY:
             _parts = CTX[p["id"]].split(" · ")
@@ -1573,6 +1580,8 @@ for n, plist in by_nus.items():
             if len(plain(x)) > 3:
                 _open.append(x)
         _desc = fit_desc(head, " ".join(_open[:3]) if _open else " ".join(paras[:3]))
+        if p["id"] == "sefard-85":
+            _desc = "תפילת הדרך לטיסה: התוספת שמוסיפים במטוס אחרי תפילת הדרך, ”שתשמרנו מרוח סועה וסער”, בניקוד מלא מתוך סידור ספרד, עם קישור לתפילת הדרך המלאה בכל הנוסחים."
         if p["id"] == "ashkenaz-302":
             _desc = "מי שברך לחיילי צה״ל, הנוסח המלא בניקוד: התפילה לשלום חיילי צבא הגנה לישראל, מתוך תפילות הציבור של שבת בבוקר. לקריאה בטלפון, ועם קובץ להדפסה לבית הכנסת."
         if p["id"] == "sefard-32":
@@ -2000,6 +2009,41 @@ page("/tefila-lehatzlacha/", f"תפילה להצלחה: הבקשה של הבן �
      "תפילה להצלחה", [("תפילה להצלחה", "/tefila-lehatzlacha/")], text=h_text, before=h_before, after=h_after, prio="0.8",
      lead="מזמור סז והבקשה להצלחה שכתב הבן איש חי, בניקוד מלא.",
      ld=[{"@type": "Article", "headline": "תפילה להצלחה", "inLanguage": "he", "url": SITE + "/tefila-lehatzlacha/"}])
+
+# ---------- The short prayer in a place of danger (תפילה קצרה) ----------
+# Every text on this page was read from Sefaria and is kept in data/tefila-ketzara.json with its edition and license:
+# the Mishnah (Berakhot 4:4), the Gemara's list of wordings and Rav Huna's ruling (Berakhot 29b), the Rambam, who writes the
+# wording out in full (Tefila 4:19), and the Shulchan Arukh (OC 110:3). The page states only what these sources say.
+KETZ = json.load(open(os.path.join(DATA, "tefila-ketzara.json"), encoding="utf-8"))
+_kz = lambda k: f'<a href="https://www.sefaria.org.il/{KETZ[k]["ref"]}" target="_blank" rel="noopener">{esc(KETZ[k]["heRef"])}</a>'
+_kg = KETZ["gemara"]["segments"]
+kz_before = ('<div class="prose"><p>במשנה אמר רבי יהושע: ”המהלך במקום סכנה מתפלל תפילה קצרה”. מי שנמצא במקום סכנה והגיע זמן התפילה, '
+             'אינו מתפלל את תפילת העמידה כולה אלא ברכה אחת קצרה. בגמרא מובאים כמה נוסחים, ורב הונא פסק כנוסח ”צרכי עמך ישראל”. '
+             'הרמב״ם כותב את הנוסח במלואו, והוא המובא כאן.</p></div>')
+kz_text = ('<h2 id="nusach">הנוסח</h2>' + f"<p>{clean(KETZ['prayer'])}.</p>"
+           + '<h2 id="rambam">לשון הרמב״ם</h2>' + f"<p>{clean(KETZ['rambam_halacha'])}</p>"
+           + '<h2 id="mishna">המשנה</h2>' + f"<p>{clean(KETZ['mishnah_part'])}</p>"
+           + '<h2 id="shulchan-aruch">שולחן ערוך</h2>' + f"<p>{clean(KETZ['shulchan_arukh']['text'])}</p>")
+kz_after = ('<div class="prose"><h2 class="sec">הנוסחים שבגמרא</h2>'
+            '<p>בגמרא מובאת ברייתא עם ארבעה נוסחים לתפילה הקצרה, ואחריה הפסיקה. זו לשון הגמרא:</p><blockquote>'
+            + "".join(f"<p>{esc(x)}.</p>" for x in _kg) + '</blockquote>'
+            '<h2 class="sec">מה כתוב במקורות על אופן התפילה</h2><ul>'
+            '<li>הרמב״ם והשולחן ערוך כותבים שמתפללים אותה ”בדרך כשהוא מהלך, ואם יכול לעמוד עומד”.</li>'
+            '<li>השולחן ערוך כותב שאין צריך לומר לפניה את שלוש הברכות הראשונות ולא אחריה את שלוש האחרונות.</li>'
+            '<li>שניהם כותבים שכשמגיע ליישוב ודעתו מתיישבת, חוזר ומתפלל את התפילה המלאה.</li></ul>'
+            '<h2 class="sec">מקורות</h2><ul>'
+            f'<li>{_kz("mishnah")}, מהדורת תורת אמת, דרך ספריא.</li>'
+            f'<li><a href="https://www.sefaria.org.il/{KETZ["gemara"]["ref"]}" target="_blank" rel="noopener">תלמוד בבלי, ברכות כט ע״ב</a>, מהדורת ויקיטקסט (CC-BY-SA), דרך ספריא.</li>'
+            f'<li>{_kz("rambam")}, מהדורת תורת אמת, דרך ספריא.</li>'
+            f'<li>{_kz("shulchan_arukh")}, מהדורת תורת אמת, דרך ספריא.</li></ul>'
+            '<p><small>הדף מביא את לשון המקורות בלבד. מתי בדיוק נוהגת התפילה הקצרה בימינו, שואלים רב.</small></p></div>'
+            + chips("עוד באתר", [("/tefilat-haderech/", "תפילת הדרך"), ("/tehillim/shmira/", "תהילים לשמירה והגנה"), ("/tehillim/tzara/", "תהילים לעת צרה"),
+                                 ("/mi-sheberach-lechayalei-tzahal/", "מי שברך לחיילי צה״ל"), ("/siddur/", "הסידור המלא")]))
+page("/tefila-ketzara/", f"תפילה קצרה בעת סכנה: הנוסח המלא בניקוד והמקורות | {BRAND}",
+     "תפילה קצרה למי שנמצא במקום סכנה: הנוסח ”צרכי עמך ישראל מרובים” בניקוד מלא, כלשון הרמב״ם, עם המשנה, הגמרא והשולחן ערוך שמהם היא נלמדת.",
+     "תפילה קצרה בעת סכנה", [("תפילה קצרה", "/tefila-ketzara/")], text=kz_text, before=kz_before, after=kz_after, prio="0.8",
+     lead="הברכה הקצרה שמתפללים במקום סכנה, בניקוד מלא ועם המקורות.",
+     ld=[{"@type": "Article", "headline": "תפילה קצרה בעת סכנה", "inLanguage": "he", "url": SITE + "/tefila-ketzara/"}])
 
 # ---------- A prayer for finding something lost: the custom of Rabbi Meir Baal HaNes ----------
 # Every text on this page is quoted from a source that was read (data/aveida.json, from Sefaria): the wording in the name of

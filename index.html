@@ -990,6 +990,7 @@ a{color:var(--ink)}
 .q4 b{font-family:var(--f-ui);font-weight:700;font-size:1.08rem;line-height:1.25}
 .q4 small{color:var(--muted);font-size:.82rem}
 .q4.q4w{grid-column:1/-1}.q4.q4w small{display:block}
+.kfo{position:fixed;inset:0;z-index:200;background:rgba(6,18,36,.62);display:grid;place-items:center;padding:16px}.kfb{inline-size:min(100%,26rem);max-block-size:calc(100dvh - 32px);background:#fff;color:#16283A;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px -20px rgba(0,16,44,.7)}.kfh{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;border-block-end:1px solid #E1EAF2}.kfh b{font-size:1.05rem;padding-inline-start:6px}.kfx{inline-size:44px;block-size:44px;border:0;border-radius:50%;background:#F0F5FA;color:#16283A;font-size:1.5rem;line-height:1;cursor:pointer}.kff{position:relative;flex:1 1 auto;min-block-size:0;background:#f9f9f9}.kff iframe{display:block;inline-size:100%;block-size:min(712px,calc(100dvh - 150px));border:0}.kfl{position:absolute;inset-inline:0;inset-block-start:40%;margin:0;text-align:center;color:#4A6279;font-size:.95rem}.kfa{display:block;padding:12px 16px;text-align:center;font-size:.9rem;color:#0A5CA8;border-block-start:1px solid #E1EAF2}@media (max-width:520px){.kfo{padding:0}.kfb{inline-size:100%;block-size:100dvh;max-block-size:none;border-radius:0}.kff iframe{block-size:100%;position:absolute;inset:0}}html[data-theme=dark] .kfo{filter:invert(1) hue-rotate(180deg)}@media print{.kfo{display:none}}
 .ratebox.mini{background:transparent;border:0;padding:.4rem 0 0;margin:.5rem auto 0}.ratebox.mini .rq,.ratebox.mini .rthx{color:inherit;font-size:.98rem}
 .svc button{font-family:var(--f-ui);font-weight:600;font-size:1.15rem;color:var(--muted);letter-spacing:0;min-height:48px}
 .svc button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--stamp)}
@@ -1755,7 +1756,20 @@ function viewHome(){setNav('home');
 }
 const CFGX=window.TFILAH_CONFIG||{};
 /* support: the reader chooses. Reading and the tools stay free; nothing here is shown inside a prayer. */
-function donateBlock(m){if(!DONATE_URL)return'';const mon=!!CFGX.donateMonthlyUrl;
+const KOFI=(()=>{try{const u=new URL(DONATE_URL);return /^(www\.)?ko-fi\.com$/.test(u.hostname)&&/^\/[A-Za-z0-9_]{2,40}\/?$/.test(u.pathname)?'https://ko-fi.com'+u.pathname.replace(/\/$/,''):''}catch(e){return''}})();
+/* Ko-fi: the amount and the payment are chosen in Ko-fi's own form, shown in a window over the page. The form is loaded only
+   when the window is opened. If it does not load (some browsers block embedded forms), the link under it opens the same page. */
+function openKofi(){if($('#kfo'))return;const back=document.activeElement,o=document.createElement('div');o.id='kfo';o.className='kfo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','תרומה לאתר דרך Ko-fi');
+  o.innerHTML=`<div class="kfb"><div class="kfh"><b>תמיכה בתפילה</b><button type="button" class="kfx" aria-label="סגירה">×</button></div>
+    <div class="kff"><p class="kfl">טוען את טופס התרומה…</p><iframe title="תרומה דרך Ko-fi" allow="payment" referrerpolicy="strict-origin-when-cross-origin" src="${esc(KOFI)}/?hidefeed=true&widget=true&embed=true"></iframe></div>
+    <a class="kfa" href="${esc(KOFI)}" target="_blank" rel="noopener">הטופס לא נטען? לתרומה בעמוד שלנו ב-Ko-fi</a></div>`;
+  const close=()=>{o.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',key);back&&back.focus&&back.focus()},key=e=>{if(e.key==='Escape')close()};
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.kfx'))close()});o.querySelector('iframe').addEventListener('load',()=>{const l=o.querySelector('.kfl');l&&l.remove()});
+  document.addEventListener('keydown',key);document.documentElement.style.overflow='hidden';document.body.appendChild(o);o.querySelector('.kfx').focus()}
+function donateBlock(m){if(!DONATE_URL)return'';if(KOFI)return `<section class="donate glass" aria-labelledby="dh"><div><h2 id="dh" style="margin:0">תומכים באתר</h2>
+    <p class="note" style="margin:6px 0 0">בוחרים סכום ומשלמים בטופס המאובטח של Ko-fi, בלי לצאת מהאתר. פרטי התשלום לא עוברים דרך האתר ולא נשמרים בו.</p></div>
+    <div class="row"><button class="btn primary" type="button" id="kgo">${icon('hands')}לתרומה מאובטחת</button>
+    <a class="note" href="${esc(KOFI)}" target="_blank" rel="noopener">או בעמוד שלנו ב-Ko-fi</a></div></section>`;const mon=!!CFGX.donateMonthlyUrl;
   return `<section class="donate glass" aria-labelledby="dh"><div><h2 id="dh" style="margin:0">בוחרים סכום</h2>
     <p class="note" style="margin:6px 0 0">התשלום נעשה בעמוד המאובטח של חברת הסליקה. פרטי התשלום לא עוברים דרך האתר ולא נשמרים בו.</p></div>
     ${mon?'<div class="kseg" role="radiogroup" aria-label="תדירות"><label><input type="radio" name="dfreq" value="once" checked> פעם אחת</label><label><input type="radio" name="dfreq" value="month"> כל חודש</label></div>':''}
@@ -1769,7 +1783,7 @@ function viewSupport(){setNav('');
   ${CFGX.donateNote?`<h2>לאן הולכת התרומה</h2><p>${esc(CFGX.donateNote)}</p>`:''}</div>
   ${donateBlock()||'<div class="empty"><b>עדיין אין באתר אפשרות לתרום</b>כשתיפתח אפשרות כזאת, היא תופיע כאן. בינתיים הדרך הטובה לעזור היא לשתף את האתר עם מי שיכול להיעזר בו.</div>'}
   <div class="prose supp"><h2>דרכים אחרות לעזור</h2><p>לשלוח את האתר למי שמחפש סידור נוח בטלפון, ולדווח כשמוצאים טעות בנוסח. <a href="/odot/#taut" data-taut>לדיווח על טעות</a></p></div>${footer()}`;bindDonate();scrollTo(0,0)}
-function bindDonate(){const a=$('#dgo');if(!a)return;let amt=AMOUNTS[1][0];
+function bindDonate(){const k=$('#kgo');if(k)k.onclick=openKofi;const a=$('#dgo');if(!a)return;let amt=AMOUNTS[1][0];
   const upd=()=>{const mon=($('input[name=dfreq]:checked')||{}).value==='month';$('#damt').textContent=`נבחר: ₪${amt}${mon?' בכל חודש':''}`;
     try{const u=new URL(mon&&CFGX.donateMonthlyUrl?CFGX.donateMonthlyUrl:DONATE_URL);u.searchParams.set('amount',amt);a.href=u.href}catch(e){}};
   $$('[data-amt]').forEach(b=>b.onclick=()=>{$$('[data-amt]').forEach(x=>x.setAttribute('aria-pressed',x===b));amt=+b.dataset.amt;const f=$('#dfree');if(f)f.value='';upd()});

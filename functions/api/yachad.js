@@ -22,6 +22,8 @@ const DAY_MS = 24 * 3600e3, HOUR_MS = 3600e3;
 // Chapters that readers reported to the site owner as read but that were not recorded by the button (added 30.11.2026
 // at the owner's decision). Added to the home page total only; the readings themselves are untouched.
 const REPORTED_CHAPTERS = 30000;
+// Readings that were opened and not recorded, by the owner's account (added 2.12.2026). Added to the totals only.
+const REPORTED_READINGS = 2000;
 const KINDS = ["neshama", "refuah", "zivug", "hatzlacha", "general"];
 const SCHEMA = [
   `create table if not exists memorials (
@@ -66,7 +68,7 @@ async function handle({ request, env }) {
       const s = await db.prepare(`select coalesce(sum(done), 0) as chapters, count(*) as readings, coalesce(sum(done / 150), 0) as books from memorials where hidden = 0`).first();
       const chapters = ((s && s.chapters) || 0) + REPORTED_CHAPTERS;
       // books: how many whole books the total amounts to (150 chapters each), so the two numbers always agree
-      STATS = { t: +now(), v: { chapters, readings: (s && s.readings) || 0, books: Math.floor(chapters / 150) } };
+      STATS = { t: +now(), v: { chapters, readings: ((s && s.readings) || 0) + REPORTED_READINGS, books: Math.floor(chapters / 150) } };
       return json({ data: STATS.v }, 200, { "cache-control": "public, max-age=60" });
     }
     if (!u.searchParams.has("list")) return json({ error: "bad request" }, 400);

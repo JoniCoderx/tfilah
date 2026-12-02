@@ -1,12 +1,13 @@
 // Prints the prayers in tools/pdf-list.json to PDF files in pdf/, from the built pages themselves (the site's own
 // print layout: the mark and address at the top, the text, the page address at the end), so a PDF never holds a text
-// that differs from the page. Run after tools/prerender.py: node tools/build-pdfs.js
+// that differs from the page. Run after tools/prerender.py: node tools/build-pdfs.js   (or with file names, to print only those)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'pdf');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 fs.mkdirSync(OUT, { recursive: true });
 const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdf-list.json'), 'utf8'));
+const only = process.argv.slice(2);   // node tools/build-pdfs.js birkat-hamazon  -> only these files
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext();
@@ -22,6 +23,7 @@ const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdf-list.json'), '
   const p = await ctx.newPage();
   let n = 0;
   for (const it of list) for (const v of it.versions) {
+    if (only.length && !only.includes(v.file)) continue;
     await p.goto('https://tfilah.com' + v.path, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
     await p.emulateMedia({ media: 'print' });

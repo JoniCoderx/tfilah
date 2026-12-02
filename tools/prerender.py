@@ -1552,6 +1552,8 @@ for n, plist in by_nus.items():
         _tt = f"{tname}: הנוסח המלא בניקוד | נוסח {NUS[n]} | {BRAND}"
         # where the same name opens two different editions, the title says which one this is
         if p["id"] == "sefard-32": _tt = f"פרק שירה המלא בניקוד: שירת הבריאה, עם מעקב 40 יום | {BRAND}"
+        # searched in these words by people of every nusach (Search Console, 2.12.2026): the title leads with the prayer and the printing
+        if p["id"] == "ashkenaz-302": _tt = f"{tname}: הנוסח המלא בניקוד, להדפסה | {BRAND}"
         if len(_tt) > 62 and f"{tname} | נוסח {NUS[n]} | {BRAND}" not in TITLES: _tt = f"{tname} | נוסח {NUS[n]} | {BRAND}"
         if len(_tt) > 62 and CTX.get(p["id"]) and p["id"] not in PRIMARY:
             _parts = CTX[p["id"]].split(" · ")
@@ -1571,6 +1573,8 @@ for n, plist in by_nus.items():
             if len(plain(x)) > 3:
                 _open.append(x)
         _desc = fit_desc(head, " ".join(_open[:3]) if _open else " ".join(paras[:3]))
+        if p["id"] == "ashkenaz-302":
+            _desc = "מי שברך לחיילי צה״ל, הנוסח המלא בניקוד: התפילה לשלום חיילי צבא הגנה לישראל, מתוך תפילות הציבור של שבת בבוקר. לקריאה בטלפון, ועם קובץ להדפסה לבית הכנסת."
         if p["id"] == "sefard-32":
             _desc = "פרק שירה המלא בניקוד, עם ההקדמה ”תניא רבי אליעזר הגדול”: שירת השמים והארץ, הצמחים, העופות ובעלי החיים. עם מעקב 40 יום למי שנוהג לומר אותו ברצף."
             meta += ' · <a href="#maakav">מעקב 40 יום</a>'

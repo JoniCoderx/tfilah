@@ -27,7 +27,8 @@ ok((await post({ k: "brachot", stars: 5 }, "2.2.2.2", { "user-agent": "Googlebot
 ok((await rate({ request: new Request(SITE + "/api/rate", { method: "DELETE" }), env })).status === 405, "other methods are refused");
 ok((await rate({ request: new Request(SITE + "/api/rate?k=brachot"), env: {} })).status === 503, "without a database the answer is 503");
 
-// --- one rating per visitor, two a day per address ---
+// --- one rating per visitor, a daily limit per address (set to 2 here; IP_DAY on the site) ---
+env.RATE_IP_DAY = "2";
 let a = await readRating(env, "brachot");
 ok(a.n === 1 && a.sum === 5, "the first rating is stored");
 const again = await (await post({ k: "brachot", stars: 1 })).json();

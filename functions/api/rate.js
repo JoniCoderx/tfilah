@@ -3,13 +3,15 @@
 //   GET  /api/rate?k=brachot                 -> {avg, count, show}
 // Rules:
 //   * one rating per visitor per tool: the visitor is a one-way, shortened hash of the address and the browser, never the address itself
-//   * at most 2 ratings a day from one address, whatever the browser
+//   * at most IP_DAY ratings a day from one address, whatever the browser. Phone networks put many people behind one address,
+//     so a low limit silently dropped real ratings (it was 2 until 2.12.2026)
 //   * the score is shown, and handed to search engines, only from MIN_SHOW real ratings; before that nothing is shown.
 //     The ratings are never topped up: a score that visitors did not give is against the search engines' rules and ours.
 // The tool pages (functions/ma-mevarchim/index.js, functions/tehillim-yachad/index.js) add the score and the matching
 // structured data to the page on the server, with decorate() below. Tests: node --no-warnings tools/test-rate.mjs
 
 export const MIN_SHOW = 5;
+export const IP_DAY = 20;
 // the tools that can be rated, and the question each one asks
 export const TOOLS = { brachot: "מה מברכים על", yachad: "תהילים יחד" };
 const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp|python|curl|wget|httpclient|java\//i;
@@ -62,7 +64,7 @@ export async function onRequest({ request, env }) {
     const cur = async () => (await db.prepare("select sum, n from ratings where k = ?1").bind(k).first()) || { sum: 0, n: 0 };
     if (await db.prepare("select 1 as x from rate_votes where k = ?1 and voter = ?2").bind(k, voter).first()) return json({ ok: true, already: true, ...pub(await cur()) });
     const today = await db.prepare("select count(*) as c from rate_votes where ipd = ?1").bind(ipd).first();
-    if (today && today.c >= 2) return json({ ok: true, already: true, ...pub(await cur()) });
+    if (today && today.c >= (Number(env.RATE_IP_DAY) || IP_DAY)) return json({ ok: true, already: true, ...pub(await cur()) });
     // the vote and the total change together; a second request from the same visitor loses on the primary key and changes nothing
     await db.batch([
       db.prepare("insert into rate_votes (k, voter, day, ipd, stars) values (?1, ?2, ?3, ?4, ?5) on conflict (k, voter) do nothing").bind(k, voter, day, ipd, stars),

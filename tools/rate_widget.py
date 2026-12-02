@@ -5,11 +5,12 @@ tools/brachot/build.py and tools/build.py. The numbers come from /api/rate (func
 def rate_box(k, question, cls=""):
     names = ["כוכב אחד", "שני כוכבים", "שלושה כוכבים", "ארבעה כוכבים", "חמישה כוכבים"]
     stars = "".join(f'<button type="button" data-stars="{i + 1}" aria-label="{names[i]}">★</button>' for i in range(5))
-    return (f'<section class="ratebox{" " + cls if cls else ""}" data-rate="{k}" aria-label="דירוג"><p class="rq">{question}</p>'
+    return (f'<section class="ratebox{" " + cls if cls else ""}" id="dirug" data-rate="{k}" aria-label="דירוג"><p class="rq">{question}</p>'
             f'<div class="rstars" role="group" aria-label="דירוג מאחד עד חמישה כוכבים">{stars}</div>'
             '<p class="rsum" hidden></p><p class="rthx" role="status" hidden></p></section>')
 
 RATE_CSS = (".ratebox{margin:1.6rem auto 1rem;max-inline-size:26rem;padding:1rem 1.1rem;border:1px solid #E1EAF2;border-radius:1rem;background:#fff;text-align:center}"
+            ".ratebox{scroll-margin-top:6rem}.ratebox:target{border-color:#F2B01E;box-shadow:0 0 0 3px rgba(242,176,30,.28)}"
             ".ratebox .rq{margin:0 0 .35rem;font-weight:800;font-size:1.05rem;color:#0B2E4F}"
             ".ratebox .rstars{display:inline-flex;gap:.15rem;direction:rtl}"
             ".ratebox .rstars button{inline-size:2.75rem;block-size:2.75rem;border:0;background:none;font-size:1.9rem;line-height:1;color:#C9D6E2;cursor:pointer;border-radius:.6rem;padding:0;transition:color .12s,transform .12s}"
@@ -38,4 +39,5 @@ RATE_JS = ("(function(){function wire(bx){if(!bx||bx.getAttribute('data-wired'))
             "else thx.textContent=d.already?'תודה, הדירוג שלכם כבר נרשם.':'תודה! הדירוג נרשם.';thx.hidden=false;score(d)})"
             ".catch(function(){busy=false;paint(0);thx.textContent='הדירוג לא נרשם. נסו שוב בעוד רגע.';thx.hidden=false})});"
             "if(sum.hidden)fetch('/api/rate?k='+k).then(function(r){return r.ok?r.json():null}).then(score).catch(function(){})}"
-            "window.tfRate=wire;[].forEach.call(document.querySelectorAll('[data-rate]'),wire)})();")
+            "window.tfRate=wire;[].forEach.call(document.querySelectorAll('[data-rate]'),wire);"
+           "if(location.hash==='#dirug'){var go=function(){var d=document.getElementById('dirug');if(d)d.scrollIntoView({block:'center'})};addEventListener('load',function(){go();setTimeout(go,700)})}})();")

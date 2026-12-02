@@ -1789,6 +1789,7 @@ function openKofi(){if($('#kfo'))return;const back=document.activeElement,o=docu
   const close=()=>{o.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',key);back&&back.focus&&back.focus()},key=e=>{if(e.key==='Escape')close()};
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.kfx'))close()});o.querySelector('iframe').addEventListener('load',()=>{const l=o.querySelector('.kfl');l&&l.remove()});
   document.addEventListener('keydown',key);document.documentElement.style.overflow='hidden';document.body.appendChild(o);o.querySelector('.kfx').focus()}
+function rateMini(k,q){try{if(localStorage.getItem('tf-rated-'+k))return''}catch(e){}return `<section class="ratebox mini" data-rate="${k}" aria-label="דירוג"><p class="rq">${q}</p><div class="rstars" role="group" aria-label="דירוג מאחד עד חמישה כוכבים">${['כוכב אחד','שני כוכבים','שלושה כוכבים','ארבעה כוכבים','חמישה כוכבים'].map((n,i)=>`<button type="button" data-stars="${i+1}" aria-label="${n}">★</button>`).join('')}</div><p class="rsum" hidden></p><p class="rthx" role="status" hidden></p></section>`}
 function donateBlock(m){if(!DONATE_URL)return'';if(KOFI)return `<section class="donate glass" aria-labelledby="dh"><div><h2 id="dh" style="margin:0">תומכים באתר</h2>
     <p class="note" style="margin:6px 0 0">בוחרים סכום ומשלמים בטופס המאובטח של Ko-fi, בלי לצאת מהאתר. פרטי התשלום לא עוברים דרך האתר ולא נשמרים בו.</p></div>
     <div class="row"><button class="btn primary" type="button" id="kgo">${icon('hands')}לתרומה מאובטחת</button>
@@ -2011,7 +2012,8 @@ function drawMemorial(){const id=ROUTE.slice(2);if(!id||id!==memId)return;
   `:''}
   <section class="endcard" aria-label="שיתוף הקריאה"><b>שתפו את הקריאה</b><p>ככל שיצטרפו יותר קוראים, הספר יושלם מהר יותר.</p>
     <div class="row"><button class="btn primary" type="button" data-endwa data-url="${esc(url)}" data-txt="${esc(shareText(readTotal,m).replace(/ לקבלת פרק: $/,''))}">${WA_IC}שליחה בוואטסאפ</button><button class="btn ghost" type="button" data-endcp data-url="${esc(url)}">${CP_IC}העתקת קישור</button></div></section>
-  ${donateBlock(m)}${footer()}`;
+  ${rateMini('yachad','הקריאה המשותפת עוזרת לכם?')}${donateBlock(m)}${footer()}`;
+  window.tfRate&&$('#app [data-rate]')&&window.tfRate($('#app [data-rate]'));
   scrollTo(0,y);
   const lb=$('#light');if(lb)lb.onclick=async()=>{if(ro||lb.disabled)return;lb.disabled=true;const n=(m.candles||0)+1;
     try{await DB.doc('memorials/'+id).update({candles:n});m.candles=n;$('#cn').textContent=n.toLocaleString('he-IL');toast('הנר הודלק')}catch(err){toast('לא הצלחנו להדליק כרגע. נסו שוב.')}finally{setTimeout(()=>{const b=$('#light');if(b)b.disabled=false},1500)}};

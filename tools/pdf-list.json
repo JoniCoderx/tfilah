@@ -200,6 +200,17 @@
   "cat": "שבת"
  },
  {
+  "name": "מי שברך לחיילי צה\"ל",
+  "versions": [
+   {
+    "path": "/mi-sheberach-lechayalei-tzahal/",
+    "nusach": "אשכנז",
+    "file": "mi-sheberach-lechayalei-tzahal"
+   }
+  ],
+  "cat": "שבת"
+ },
+ {
   "name": "ברכת הלבנה",
   "versions": [
    {

@@ -20,7 +20,7 @@
 "pages": 8
 },
 "amida-sefard": {
-"kb": 203,
+"kb": 200,
 "pages": 10
 },
 "asher-yatzar": {
@@ -32,7 +32,7 @@
 "pages": 3
 },
 "birkat-habanim": {
-"kb": 52,
+"kb": 69,
 "pages": 1
 },
 "birkat-habanim-ashkenaz": {
@@ -96,7 +96,7 @@
 "pages": 1
 },
 "igeret-haramban": {
-"kb": 99,
+"kb": 96,
 "pages": 2
 },
 "igeret-rabeinu-shimshon-magid-meostropolia": {
@@ -128,8 +128,12 @@
 "pages": 4
 },
 "kriat-shema-sheal-hamita-sefard": {
-"kb": 121,
+"kb": 141,
 "pages": 4
+},
+"mi-sheberach-lechayalei-tzahal": {
+"kb": 72,
+"pages": 1
 },
 "mizmor-letoda": {
 "kb": 75,
@@ -148,11 +152,11 @@
 "pages": 1
 },
 "nishmat-kol-chai": {
-"kb": 73,
+"kb": 77,
 "pages": 1
 },
 "nishmat-kol-chai-mizrach": {
-"kb": 83,
+"kb": 79,
 "pages": 1
 },
 "nishmat-kol-chai-sefard": {
@@ -168,11 +172,11 @@
 "pages": 3
 },
 "perek-shira": {
-"kb": 209,
+"kb": 214,
 "pages": 9
 },
 "seder-bedikat-chametz": {
-"kb": 58,
+"kb": 74,
 "pages": 1
 },
 "seder-birkat-hailanot": {
@@ -180,7 +184,7 @@
 "pages": 3
 },
 "seder-eruv-tavshilin": {
-"kb": 83,
+"kb": 62,
 "pages": 2
 },
 "seder-hafrashat-chala": {
@@ -196,7 +200,7 @@
 "pages": 2
 },
 "seder-havdala-sefard": {
-"kb": 58,
+"kb": 76,
 "pages": 1
 },
 "seder-yom-kippur-katan": {
@@ -224,7 +228,7 @@
 "pages": 2
 },
 "shalom-aleichem": {
-"kb": 75,
+"kb": 58,
 "pages": 1
 },
 "shalom-aleichem-ashkenaz": {
@@ -232,7 +236,7 @@
 "pages": 1
 },
 "shalom-aleichem-sefard": {
-"kb": 88,
+"kb": 92,
 "pages": 2
 },
 "shir-hashirim": {
@@ -288,11 +292,11 @@
 "pages": 1
 },
 "tehillim-leida": {
-"kb": 56,
+"kb": 71,
 "pages": 2
 },
 "tehillim-refuah": {
-"kb": 102,
+"kb": 120,
 "pages": 7
 },
 "tehillim-shidduch": {
@@ -304,19 +308,19 @@
 "pages": 3
 },
 "tehillim-tzara": {
-"kb": 99,
+"kb": 84,
 "pages": 5
 },
 "tikun-rachel": {
-"kb": 83,
+"kb": 98,
 "pages": 2
 },
 "vidui": {
-"kb": 158,
+"kb": 162,
 "pages": 6
 },
 "yigdal": {
-"kb": 69,
+"kb": 73,
 "pages": 2
 }
 }

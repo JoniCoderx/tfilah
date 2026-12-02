@@ -4,11 +4,12 @@
 // Rules:
 //   * one rating per visitor per tool: the visitor is a one-way, shortened hash of the address and the browser, never the address itself
 //   * at most 2 ratings a day from one address, whatever the browser
-//   * the score is shown, and handed to search engines, only from MIN_SHOW real ratings; before that nothing is shown
+//   * the score is shown, and handed to search engines, only from MIN_SHOW real ratings; before that nothing is shown.
+//     The ratings are never topped up: a score that visitors did not give is against the search engines' rules and ours.
 // The tool pages (functions/ma-mevarchim/index.js, functions/tehillim-yachad/index.js) add the score and the matching
 // structured data to the page on the server, with decorate() below. Tests: node --no-warnings tools/test-rate.mjs
 
-export const MIN_SHOW = 10;
+export const MIN_SHOW = 5;
 // the tools that can be rated, and the question each one asks
 export const TOOLS = { brachot: "מה מברכים על", yachad: "תהילים יחד" };
 const BOT = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp|python|curl|wget|httpclient|java\//i;

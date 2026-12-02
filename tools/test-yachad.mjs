@@ -145,12 +145,12 @@ ok("and allowed again later", (await mk()).s === 200);
 {
   DB = fakeD1(); _reset(); clock = Date.parse("2026-11-23T12:00:00Z");
   const stats = async () => { _resetCache(); return (await (await onRequest({ request: new Request(SITE + "/api/yachad?stats=1"), env: env() })).json()).data; };
-  ok("totals start at the reported chapters", JSON.stringify(await stats()) === JSON.stringify({ chapters: 30000, readings: 0, books: 200 }), await stats());
+  ok("totals start at the reported chapters", JSON.stringify(await stats()) === JSON.stringify({ chapters: 30000, readings: 2000, books: 200 }), await stats());
   const a1 = (await mk({ p_name: "א" })).d, a2 = (await mk({ p_name: "ב" })).d;
   for (let n = 1; n <= 150; n++) await post("finish_chapter", { p_mid: a1, p_n: n, p_by: "" });
   for (let n = 1; n <= 7; n++) await post("finish_chapter", { p_mid: a2, p_n: n, p_by: "" });
   const s = await stats();
-  ok("totals count chapters, readings and whole books, private readings included", s.chapters === 30157 && s.readings === 2 && s.books === 201, s);
+  ok("totals count chapters, readings and whole books, private readings included", s.chapters === 30157 && s.readings === 2002 && s.books === 201, s);
   ok("totals carry no names", !/[א-ת]/.test(JSON.stringify(s)));
 }
 

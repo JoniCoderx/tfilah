@@ -130,7 +130,10 @@ function show(f,opts){opts=opts||{};cur=f;$('#mm-hw').textContent=opts.noHead?'�
   const more=(opts.more||[]).filter(x=>x.id!==f.id).slice(0,4);
   $('#mm-ans').innerHTML=head+body+(f.status==='review'&&(f.before||(f.ops||[]).length)?'<p class="mm-tag">מחכה לאישור רב</p>':'')+srcHtml(f)+(f.status==='ok'?`<a class="mm-page" href="${'/ma-mevarchim/'+f.id+'/'}">לעמוד של ${esc(f.name)}</a>`:'')+(more.length?`<div class="mm-row"><span>אולי התכוונתם ל:</span>${more.map(m=>`<button class="mm-chip" type="button" data-f="${m.id}">${IC[m.icon]}${esc(m.name)}</button>`).join('')}</div>`:'');
   if(opts.after&&$('#mm-after'))$('#mm-after').style.outline='3px solid var(--stamp)';
-  if(!opts.keepHash)try{history.replaceState(null,'','#'+f.id)}catch(e){location.hash=f.id}}
+  if(!opts.keepHash)try{history.replaceState(null,'','#'+f.id)}catch(e){location.hash=f.id}
+  if(!opts.noHead)rateUp()}
+// once a visitor has an answer, the rating question (built at the foot of the page) moves up to sit right under it; a visitor who already rated is not asked again
+function rateUp(){try{if(localStorage.getItem('tf-rated-brachot'))return}catch(e){}const b=document.querySelector('[data-rate="brachot"]'),a=$('#mm-ans');if(b&&a&&a.nextElementSibling!==b)a.after(b)}
 function pick(c,list){cur=null;$('#mm-hw').textContent=c.term;
   $('#mm-ans').innerHTML=`<div class="mm-head" style="grid-template-columns:minmax(0,1fr)"><h2>${esc(c.q||'איך אוכלים את זה?')}<b>${esc(c.term)}</b></h2></div><div class="mm-pick">${list.map(f=>`<button type="button" data-f="${f.id}">${IC[f.icon]}<span>${esc(f.name)}<small class="k-${shelf(f)}">${KN[shelf(f)]}</small></span></button>`).join('')}</div>`;
   try{history.replaceState(null,'',location.pathname)}catch(e){}}

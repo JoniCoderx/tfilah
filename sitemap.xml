@@ -296,7 +296,7 @@
   <url><loc>https://tfilah.com/amida-regalim/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--15bc831fd3f1-->
   <url><loc>https://tfilah.com/musaf-regalim/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--86be69056502-->
   <url><loc>https://tfilah.com/seder-hahadlaka/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--e305a6d32151-->
-  <url><loc>https://tfilah.com/shacharit-lachanukah/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--4f12242418cc-->
+  <url><loc>https://tfilah.com/shacharit-lachanukah/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url><!--92b5ebe09e76-->
   <url><loc>https://tfilah.com/shabbat-zachor/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--6ce869795ad1-->
   <url><loc>https://tfilah.com/kriat-hamegila/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--e4408e14e0fd-->
   <url><loc>https://tfilah.com/seder-yom-purim/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--4bb6eb5b5c71-->
@@ -455,7 +455,7 @@
   <url><loc>https://tfilah.com/zemer-lemotzaei-shabbat/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--54594afd9839-->
   <url><loc>https://tfilah.com/zemirot-liseudat-melave-malka/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--06203d324db9-->
   <url><loc>https://tfilah.com/seder-netilat-lulav/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--67ddac23dd89-->
-  <url><loc>https://tfilah.com/seder-hallel/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--768cf7caa63f-->
+  <url><loc>https://tfilah.com/seder-hallel/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url><!--2ac967a7b953-->
   <url><loc>https://tfilah.com/shir-shel-yom-rosh-chodesh/sefard/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--2bf038647fae-->
   <url><loc>https://tfilah.com/barchi-nafshi-rosh-chodesh/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--65ebdfb2116a-->
   <url><loc>https://tfilah.com/kriat-hatora-lerosh-chodesh/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--ab1379d14d0c-->
@@ -507,7 +507,7 @@
   <url><loc>https://tfilah.com/yotzer-leshabbat-hagadol/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--3e5863d88cbb-->
   <url><loc>https://tfilah.com/hagada-shabbat-parashat-leshabbat-hagadol/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--53cd3a5faeab-->
   <url><loc>https://tfilah.com/seder-hadlakat-nerot-chanukah/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--3a024497a70c-->
-  <url><loc>https://tfilah.com/kriat-hatora-chanukah/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--c177b8c7626f-->
+  <url><loc>https://tfilah.com/kriat-hatora-chanukah/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url><!--ca10aae0fb4b-->
   <url><loc>https://tfilah.com/zemer-leshabbat-chanukah/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--1ba4a8b6fa03-->
   <url><loc>https://tfilah.com/parashat-zachor/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--8cbd7611aca0-->
   <url><loc>https://tfilah.com/kriat-hamegila/sefard/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--d6d352dbb1b2-->
@@ -837,7 +837,7 @@
   <url><loc>https://tfilah.com/kedushat-hayom-shabbat-mincha/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--05d538e35c2a-->
   <url><loc>https://tfilah.com/avoda-shabbat-mincha/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--e806968cb779-->
   <url><loc>https://tfilah.com/modim-umodim-derabanan/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--4c7d21f3db07-->
-  <url><loc>https://tfilah.com/al-hanisim-lachanukah/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--76b22458381f-->
+  <url><loc>https://tfilah.com/al-hanisim-lachanukah/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority><image:image><image:loc>https://tfilah.com/img/tefilot/al-hanisim-lachanukah.jpg?v=1</image:loc></image:image></url><!--a0dc5a492014-->
   <url><loc>https://tfilah.com/al-hanisim-lepurim/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--d811e361388f-->
   <url><loc>https://tfilah.com/sim-shalom-shabbat-mincha/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--066c16ae713d-->
   <url><loc>https://tfilah.com/elohai-netzor-shabbat-mincha/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--68df26ba9699-->
@@ -894,8 +894,8 @@
   <url><loc>https://tfilah.com/yom-shishi-shel-sukkot/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--e0a1d9a1bd92-->
   <url><loc>https://tfilah.com/hoshana-raba/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--38a3d20ceee7-->
   <url><loc>https://tfilah.com/brachot-hadlakat-nerot-chanukah/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--345234fa30be-->
-  <url><loc>https://tfilah.com/hanerot-halalu/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--30cfaa28e425-->
-  <url><loc>https://tfilah.com/maoz-tzur/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--12e9010f892f-->
+  <url><loc>https://tfilah.com/hanerot-halalu/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority><image:image><image:loc>https://tfilah.com/img/tefilot/hanerot-halalu.jpg?v=1</image:loc></image:image></url><!--4a425a084f72-->
+  <url><loc>https://tfilah.com/maoz-tzur/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority><image:image><image:loc>https://tfilah.com/img/tefilot/maoz-tzur.jpg?v=1</image:loc></image:image></url><!--4fed426995e7-->
   <url><loc>https://tfilah.com/tzom-gedalya/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--1d0e6cdc2fc9-->
   <url><loc>https://tfilah.com/asara-betevet/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--fdd40c266a12-->
   <url><loc>https://tfilah.com/taanit-ester/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url><!--27990e5e625e-->
@@ -1112,7 +1112,7 @@
   <url><loc>https://tfilah.com/chanukah/</loc><lastmod>2026-12-01</lastmod><priority>0.9</priority><image:image><image:loc>https://tfilah.com/img/tefilot/chanukah.jpg?v=1</image:loc></image:image></url><!--5d6fb3e47203-->
   <url><loc>https://tfilah.com/tisha-beav/</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url><!--138b41aa3410-->
   <url><loc>https://tfilah.com/birkat-kala/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority><image:image><image:loc>https://tfilah.com/img/tefilot/birkat-kala.jpg?v=1</image:loc></image:image></url><!--864ed627deab-->
-  <url><loc>https://tfilah.com/tefilot-lehadpasa/</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url><!--b5382b290115-->
+  <url><loc>https://tfilah.com/tefilot-lehadpasa/</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url><!--617ebd9bd297-->
   <url><loc>https://tfilah.com/stickers/</loc><lastmod>2026-11-28</lastmod><priority>0.5</priority><image:image><image:loc>https://tfilah.com/stickers/shabbat-shalom.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/shavua-tov.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/amen.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/mazal-tov.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/besha-tova.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/refua-shlema.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/chodesh-tov.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/chanukah-sameach.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/chag-sameach.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/toda-raba.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/lechaim.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/behatzlacha.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/tizku-lemitzvot.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/karati-perek.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/chaser-asiri.png?v=2</image:loc></image:image><image:image><image:loc>https://tfilah.com/stickers/matai-shabbat.png?v=2</image:loc></image:image></url><!--a5a8f12823e7-->
   <url><loc>https://tfilah.com/odot/</loc><lastmod>2026-11-26</lastmod><priority>0.4</priority></url><!--06a0ac51d98c-->
   <url><loc>https://tfilah.com/pratiyut/</loc><lastmod>2026-12-01</lastmod><priority>0.2</priority></url><!--dc47ba72c8c2-->

@@ -243,6 +243,39 @@
   "cat": "חגים ומועדים"
  },
  {
+  "name": "הנרות הללו",
+  "versions": [
+   {
+    "path": "/hanerot-halalu/",
+    "nusach": "אשכנז",
+    "file": "hanerot-halalu"
+   }
+  ],
+  "cat": "חגים ומועדים"
+ },
+ {
+  "name": "מעוז צור",
+  "versions": [
+   {
+    "path": "/maoz-tzur/",
+    "nusach": "אשכנז",
+    "file": "maoz-tzur"
+   }
+  ],
+  "cat": "חגים ומועדים"
+ },
+ {
+  "name": "על הניסים לחנוכה",
+  "versions": [
+   {
+    "path": "/al-hanisim-lachanukah/",
+    "nusach": "אשכנז",
+    "file": "al-hanisim-lachanukah"
+   }
+  ],
+  "cat": "חגים ומועדים"
+ },
+ {
   "name": "ברכת כלה",
   "versions": [
    {

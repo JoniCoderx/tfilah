@@ -7,7 +7,7 @@ function P(){var p=location.pathname;if(/^\/y\//.test(p))return"/y/";if(p==="/"&
 function id(){return Math.random().toString(36).slice(2,10)}var c=ch(),v=id(),p=P();
 function S(k,q){q=q||p;if(!q)return;var b=JSON.stringify({k:k,p:q,c:c,d:d,v:v});try{if(n.sendBeacon&&n.sendBeacon("/api/ev",new Blob([b],{type:"application/json"})))return}catch(e){}try{fetch("/api/ev",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}})}catch(e){}}
 /* A page view is counted once a person is really there: the first scroll, touch, click or key, or 8 seconds with the page in view. Programs that open a page and leave are not counted. */
-var G=false,T=0,E=["scroll","touchstart","pointerdown","keydown","mousemove"];function go(){if(G)return;G=true;clearInterval(I);E.forEach(function(x){removeEventListener(x,go,true)});S("pv")}
+var G=false,T=0,E=["scroll","wheel","touchstart","pointerdown","keydown"];function go(){if(G)return;G=true;clearInterval(I);E.forEach(function(x){removeEventListener(x,go,true)});S("pv")}
 E.forEach(function(x){addEventListener(x,go,{capture:true,passive:true})});var I=setInterval(function(){if(D.visibilityState==="visible"&&++T>=8)go()},1000);
 setInterval(function(){if(G&&D.visibilityState==="visible")S("hb")},60000);
 addEventListener("hashchange",function(){var q=P();if(q!==p){p=q;if(!G)return;v=id();c="internal";S("pv")}});

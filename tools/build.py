@@ -1,4 +1,4 @@
-import os, re, sys
+import json, os, re, sys
 src, out = sys.argv[1], sys.argv[2]
 s = open(src, encoding="utf-8").read()
 
@@ -13,6 +13,12 @@ REPL = [
 for a, b in REPL:
     assert a in s, a[:60]
     s = s.replace(a, b)
+# the printable files (tools/pdf-list.json), by page address, for the download button of a prayer inside the app
+_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+_pdfs = {v["path"]: v["file"] for it in json.load(open(os.path.join(_root, "tools", "pdf-list.json"), encoding="utf-8")) for v in it["versions"]
+         if os.path.exists(os.path.join(_root, "pdf", v["file"] + ".pdf"))}
+assert "/*PDFS*/{}" in s and len(_pdfs) > 50
+s = s.replace("/*PDFS*/{}", json.dumps(_pdfs, ensure_ascii=False, separators=(",", ":")))
 
 # pull <title>/<meta>/<link> lines out of the body top; they go into <head>
 title = re.search(r"<title>.*?</title>", s).group(0)

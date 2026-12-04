@@ -132,14 +132,17 @@
   function load() { try { var o = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; keep.forEach(function (n) { var e = el(n); if (e && typeof o[n] === 'string' && o[n]) e.value = o[n]; }); } catch (e) {} }
   function save() { try { var o = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; keep.forEach(function (n) { var e = el(n); if (e) o[n] = String(e.value || '').slice(0, 120); }); sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   load();
+  function shem() { var a = document.getElementById('evshem'); if (a) a.href = '/leiluy-nishmat/' + (val('name') ? '#name=' + encodeURIComponent(val('name')) : ''); }
+  shem();
   if (el('sign') && !el('sign').value) el('sign').value = SIGN[T];
+  var more = F.querySelector('.evm'); if (more && (val('rel') || val('extra'))) more.open = true;
   var lastAuto = el('date') && el('date').value ? heb(day(el('date').value)) : '';
   if (el('yrs')) el('yrs').parentNode.hidden = el('occ').value !== 'n';
   F.addEventListener('input', function (e) {
     var n = e.target && e.target.name;
     if (n === 'date' && el('heb') && T !== 'ilui') { var d = day(el('date').value), a = d ? heb(d) : ''; if (!el('heb').value || el('heb').value === lastAuto) el('heb').value = a; lastAuto = a; }
     if (n === 'occ' && el('yrs')) el('yrs').parentNode.hidden = el('occ').value !== 'n';
-    save(); paint();
+    save(); paint(); shem();
   });
   F.addEventListener('change', function () { save(); paint(); });
   F.addEventListener('submit', function (e) { e.preventDefault(); });

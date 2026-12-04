@@ -2217,7 +2217,7 @@ page("/sefer/", f"ספרייה: פרקי אבות, מגילות, פרק שירה
 # Explainers that lead into the app
 # =====================================================================
 SB_ON = bool(re.search(r'supabaseUrl:\s*"[^"]+"|^\s*yachad:\s*true', open(os.path.join(ROOT, "config.js"), encoding="utf-8").read(), re.M))
-Y_QA = [('איך מצטרפים לקריאה קיימת?', 'נכנסים לקישור שקיבלתם, או בוחרים קריאה מהרשימה. לוקחים פרק, קוראים ולוחצים ”סיימתי”.'), ('על מה אפשר לפתוח קריאה?', 'לרפואה שלמה, לעילוי נשמה, לזיווג הגון, להצלחה ולישועה, או לבקשה כללית.'), ('מי רואה את הקריאה שפתחתי?', 'מי שקיבל מכם את הקישור. ברשימה כאן היא מופיעה רק אם בחרתם בכך.'), ('לקחתי פרק ולא הספקתי לקרוא', 'אחרי 24 שעות הפרק חוזר להיות פנוי, ומישהו אחר יכול לקחת אותו.'), ('מה קורה כשכל הספר נקרא?', 'הספר נשלם, ומתחיל סבב חדש.')]
+Y_QA = [('איך מצטרפים לקריאה קיימת?', 'נכנסים לקישור שקיבלתם, או בוחרים קריאה מהרשימה. לוקחים פרק, קוראים ולוחצים ”סיימתי”.'), ('על מה אפשר לפתוח קריאה?', 'לרפואה שלמה, לעילוי נשמה, לזיווג הגון, להצלחה ולישועה, או לבקשה כללית.'), ('מי רואה את הקריאה שפתחתי?', 'מי שקיבל מכם את הקישור. ברשימה כאן היא מופיעה רק אם בחרתם בכך.'), ('לקחתי פרק ולא הספקתי לקרוא', 'אחרי 24 שעות הפרק חוזר להיות פנוי, ומישהו אחר יכול לקחת אותו.'), ('מה קורה כשכל הספר נקרא?', 'הספר נשלם, והספירה מתחילה מחדש לספר הבא. בעמוד הקריאה נכתב כמה ספרים כבר הושלמו.')]
 Y_PIN = "93fe6ej9xd"  # the standing reading for the soldiers; shown first only while it is on the public list
 Y_JS = ("(function(){var PIN='" + Y_PIN + "',K={neshama:['לעילוי נשמה','לעילוי נשמת ',' ז״ל'],refuah:['לרפואה שלמה','',''],zivug:['לזיווג הגון','',''],hatzlacha:['להצלחה ולישועה','','']};"
         "function get(u,f){fetch(u).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.data)f(j.data)}).catch(function(){})}"
@@ -2226,7 +2226,7 @@ Y_JS = ("(function(){var PIN='" + Y_PIN + "',K={neshama:['לעילוי נשמה'
         "function card(m,tag){var k=K[m.kind],done=+m.done||0,inr=done%150,rnd=Math.floor(done/150),n=nm(m);"
         "var li=el('li'),a2=el('a');a2.href='/y/'+m.id;a2.appendChild(el('small',tag||(k?k[0]:'קריאה משותפת')));a2.appendChild(el('b',k?k[1]+n+k[2]:n));"
         "var bar=el('i'),u=el('u');u.style.inlineSize=Math.max(2,Math.round(inr/150*100))+'%';bar.appendChild(u);a2.appendChild(bar);"
-        "var em=el('em');em.appendChild(document.createTextNode((rnd?'סבב '+(rnd+1)+' · ':'')+inr+' מתוך 150 פרקים'));em.appendChild(el('span','להצטרפות ‹'));a2.appendChild(em);"
+        "var em=el('em');em.appendChild(document.createTextNode((rnd?'ספר '+(rnd+1)+' · ':'')+inr+' מתוך 150 פרקים'));em.appendChild(el('span','להצטרפות ‹'));a2.appendChild(em);"
         "li.appendChild(a2);return li}"
         "function norm(x){return String(x||'').replace(/[\\u0591-\\u05C7\"'׳״.,\\-–]/g,'').replace(/\\s+/g,' ').trim()}"
         "get('/api/yachad?stats=1',function(d){var b=document.getElementById('ynum');if(!b||!(d.chapters>0))return;"

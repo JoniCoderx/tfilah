@@ -31,7 +31,14 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script defer src="/config.js"></script>
 <script defer src="/shim.js"></script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let reg=null,due=false,last=Date.now();
+/* a new version took over while this tab was open: load it, but never while someone is typing */
+const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)},go=()=>{if(due&&!typing()){due=false;location.reload()}};
+sw.addEventListener("controllerchange",()=>{if(had){due=true;go()}});
+addEventListener("load",()=>sw.register("/sw.js").then(r=>{reg=r}).catch(()=>{}));
+/* a tab left open for hours never asks for the new version by itself */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;go();if(reg&&Date.now()-last>5*60e3){last=Date.now();reg.update().catch(()=>{})}});
+addEventListener("focusout",()=>setTimeout(go,300))}</script>
 <script>(function(){try{var n=navigator,w=window,D=document;if(n.webdriver||n.doNotTrack==="1"||w.doNotTrack==="1"||n.globalPrivacyControl)return;try{if(localStorage.getItem("tf-admin"))return}catch(e){}
 var r="";try{r=D.referrer?new URL(D.referrer).hostname:""}catch(e){}var u="";try{u=(new URLSearchParams(location.search).get("utm_source")||"").toLowerCase()}catch(e){}
 var M=[[/(^|\.)(chatgpt\.com|openai\.com)$/,"ai:chatgpt"],[/(^|\.)perplexity\.ai$/,"ai:perplexity"],[/^gemini\.google\.com$/,"ai:gemini"],[/(^|\.)copilot\.microsoft\.com$/,"ai:copilot"],[/(^|\.)claude\.ai$/,"ai:claude"],[/(^|\.)(grok\.com|x\.ai)$/,"ai:grok"],[/(^|\.)google\.[a-z.]+$/,"search:google"],[/(^|\.)bing\.com$/,"search:bing"],[/(^|\.)duckduckgo\.com$/,"search:duckduckgo"],[/(^|\.)yahoo\.com$/,"search:yahoo"],[/(^|\.)yandex\.[a-z]+$/,"search:yandex"],[/(^|\.)(facebook\.com|fb\.com)$/,"social:facebook"],[/(^|\.)instagram\.com$/,"social:instagram"],[/(^|\.)(whatsapp\.com|wa\.me)$/,"social:whatsapp"],[/^(t\.co|x\.com|twitter\.com)$/,"social:x"],[/(^|\.)youtube\.com$/,"social:youtube"],[/^(t\.me|web\.telegram\.org)$/,"social:telegram"]];

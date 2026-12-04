@@ -67,7 +67,14 @@ head = f"""<!doctype html>
 <script defer src="/config.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script defer src="/shim.js"></script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{{}}));</script>
+<script>if("serviceWorker" in navigator){{const sw=navigator.serviceWorker,had=!!sw.controller;let reg=null,due=false,last=Date.now();
+/* a new version took over while this tab was open: load it, but never while someone is typing */
+const typing=()=>{{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)}},go=()=>{{if(due&&!typing()){{due=false;location.reload()}}}};
+sw.addEventListener("controllerchange",()=>{{if(had){{due=true;go()}}}});
+addEventListener("load",()=>sw.register("/sw.js").then(r=>{{reg=r}}).catch(()=>{{}}));
+/* a tab left open for hours never asks for the new version by itself */
+document.addEventListener("visibilitychange",()=>{{if(document.visibilityState!=="visible")return;go();if(reg&&Date.now()-last>5*60e3){{last=Date.now();reg.update().catch(()=>{{}})}}}});
+addEventListener("focusout",()=>setTimeout(go,300))}}</script>
 <script>{BEACON}</script><script>{PROMO}</script><style>{RATE_CSS}</style><script>{RATE_JS}</script>
 <noscript><style>.boot{{visibility:visible!important;animation:none!important}}</style></noscript>
 </head>

@@ -151,6 +151,7 @@
   // ---- sending, saving, printing ----
   function ready() { if (val('name')) return true; say('כתבו קודם את השם, והמודעה תהיה מוכנה.'); try { el('name').focus(); } catch (e) {} return false; }
   function blob(cb) { draw(); if (cv.toBlob) cv.toBlob(cb, 'image/png'); else cb(null); }
+  function made() { try { document.dispatchEvent(new CustomEvent('tf-ev', { detail: 'share' })); } catch (x) {} }  /* counts that a notice was made; nothing typed is sent */
   function dl(b) { var a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = 'modaa.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }
   box.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-ev]'); if (!b || !ready()) return;
@@ -163,6 +164,7 @@
     }
     blob(function (bl) {
       if (!bl) { say('הדפדפן הזה לא מאפשר לשמור את התמונה. אפשר לצלם את המסך.'); return; }
+      made();
       if (k === 'share') {
         var f = null; try { f = new File([bl], 'modaa.png', { type: 'image/png' }); } catch (x) {}
         if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function () {}); return; }

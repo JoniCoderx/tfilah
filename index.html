@@ -1885,6 +1885,7 @@ function viewZikaron(){setNav('zikaron');
 
 /* ---------- MEMORIAL page ---------- */
 function roundOf(){let r=1;while(r<100){let all=true;for(let n=1;n<=150;n++){const c=chapters[(r-1)*150+n];if(!c||c.s!=='done'){all=false;break}}if(!all)break;r++}return r}
+const chT=v=>typeof v==='number'?v:(v&&v.toMillis?v.toMillis():Date.parse(v)||0),chLeft=c=>!!c&&c.s!=='done'&&chT(c.at)<Date.now()-3600e3;
 let memId=null, chapters={}, selected=new Set(), chUnsub=null, memOne=null, mUnsub=null, giving=false;
 /* A reading is called "not found" only when the server says so twice in a row at the start, or three times in a row once it is on screen.
    One failed or empty answer (a dropped connection, a busy server) never replaces a reading with "removed". */
@@ -1917,10 +1918,10 @@ function keepMine(id,keys){const mine=store.get('mine',{});mine[id]=[...new Set(
 async function giveChapter(id){if(giving||!DB)return null;giving=true;try{
   const ref=DB.doc('memorials/'+id);let key=null;
   if(typeof ref.takeChapter==='function'){key=await ref.takeChapter(myName||'');if(key==null){toast('כל הפרקים בספר הזה כבר נלקחו. אפשר לקרוא פרק שנלקח, או לחזור מאוחר יותר');return null}}
-  else{const base=(roundOf()-1)*150,free=[];for(let n=1;n<=150;n++)if(!chapters[base+n])free.push(n);
+  else{const base=(roundOf()-1)*150,free=[];for(let n=1;n<=150;n++)if(!chapters[base+n]||chLeft(chapters[base+n]))free.push(n);
     if(!free.length){toast('כל הפרקים בספר הזה כבר נלקחו. אפשר לקרוא פרק שנלקח, או לחזור מאוחר יותר');return null}
     for(let i=0;i<4&&key==null&&free.length;i++){const n=free.splice(Math.floor(Math.random()*free.length),1)[0],r=DB.doc(`memorials/${id}/chapters/${base+n}`);
-      const s=await r.get();if(s.exists)continue;const out=await r.set({s:'claimed',by:myName||'',at:Date.now()});if(out&&out.ok===false)continue;key=base+n}
+      const s=await r.get();if(s.exists&&!chLeft(s.data()))continue;const out=await r.set({s:'claimed',by:myName||'',at:Date.now()});if(out&&out.ok===false)continue;key=base+n}
     if(key==null){toast('הפרקים נלקחו בינתיים. נסו שוב');return null}}
   const n=(key-1)%150+1;keepMine(id,[key]);sessionStorage.setItem('mctx',JSON.stringify({id,n,k:key}));nav('t-'+n);return n}
   catch(e){toast('לא הצלחנו לתת פרק כרגע. בדקו את החיבור ונסו שוב');return null}finally{giving=false}}
@@ -1931,7 +1932,7 @@ function drawMemorial(){const id=ROUTE.slice(2);if(!id||id!==memId)return;
     const rb=$('#mretry');if(rb)rb.onclick=()=>{const keep=memId;memId=null;viewMemorial(keep)};return}
   if(!m){app.innerHTML=`<div class="empty" style="margin-top:30px"><b>הקריאה לא נמצאה</b>ייתכן שהקישור שגוי או שהקריאה הוסרה. <a href="#zikaron">לתהילים יחד</a></div>${footer()}`;return}
   document.title=`תהילים יחד ${mLine(m)} | תפילה`;
-  const RD=roundOf(),base=(RD-1)*150,CH=n=>chapters[base+n];
+  const RD=roundOf(),base=(RD-1)*150,CH=n=>{const c=chapters[base+n];return chLeft(c)?undefined:c};
   let done=0,claimed=0,nowRd=0;const tOf=v=>typeof v==='number'?v:(v&&v.toMillis?v.toMillis():Date.parse(v)||0),fresh=Date.now()-30*60e3;for(let n=1;n<=150;n++){const c=CH(n);if(c){if(c.s==='done')done++;else{claimed++;if(tOf(c.at)>=fresh)nowRd++}}}
   const ro=canWrite===false,free=150-done-claimed,isN=kindOf(m)==='neshama';
   const letters=[...m.name.replace(/[^א-ת]/g,'')].map(c=>KFIN[c]||c).filter(c=>LET.includes(c));
@@ -2006,7 +2007,7 @@ function drawMemorial(){const id=ROUTE.slice(2);if(!id||id!==memId)return;
   $('#take').onclick=async e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;try{await take([...selected])}finally{const t=$('#take');if(t)t.disabled=false}};
   $('#rnd').onclick=async e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;const n=await giveChapter(id);if(n==null){const r=$('#rnd');if(r)r.disabled=false}};
   async function take(list){if(!list.length){toast('בחרו פרק אחד או יותר מהרשימה');return}
-    const ok=[];let failed=false;for(const n of list){if(CH(n))continue;try{const ref=DB.doc(`memorials/${id}/chapters/${base+n}`);const s=await ref.get();if(s.exists)continue;const out=await ref.set({s:'claimed',by:myName,at:Date.now()});if(out&&out.ok===false)continue;ok.push(n)}catch(e){failed=true}}
+    const ok=[];let failed=false;for(const n of list){if(CH(n))continue;try{const ref=DB.doc(`memorials/${id}/chapters/${base+n}`);const s=await ref.get();if(s.exists&&!chLeft(s.data()))continue;const out=await ref.set({s:'claimed',by:myName,at:Date.now()});if(out&&out.ok===false)continue;ok.push(n)}catch(e){failed=true}}
     selected.clear();keepMine(id,ok.map(n=>base+n));
     if(ok.length){toast(`לקחתם ${ok.length===1?'את פרק '+gem(ok[0]):ok.length+' פרקים'}. הם מחכים לכם למעלה`);drawMemorial()}else toast(failed?'לא הצלחנו לשמור. בדקו את החיבור ונסו שוב':'הפרקים האלה כבר נלקחו')}
 }

@@ -19,6 +19,9 @@
 const SITE_ORIGINS = ["https://tfilah.com", "https://www.tfilah.com"];
 const MAX_BODY_BYTES = 4096;
 const DAY_MS = 24 * 3600e3, HOUR_MS = 3600e3;
+// A chapter that was taken and not marked as read goes back to the others after this long. It was a day, and a book
+// stood at 133 of 150 with every remaining chapter held by someone who had left (4.12.2026). Reading a chapter takes minutes.
+const CLAIM_MS = HOUR_MS;
 // Chapters that readers reported to the site owner as read but that were not recorded by the button (added 30.11.2026
 // at the owner's decision). Added to the home page total only; the readings themselves are untouched.
 const REPORTED_CHAPTERS = 30000;
@@ -161,7 +164,7 @@ const FN = {
     for (let attempt = 0; attempt < 40; attempt++) {
       const r = await round(db, id);
       if (r > 100) return null;
-      const base = (r - 1) * 150, t = now(), stale = new Date(t - DAY_MS).toISOString();
+      const base = (r - 1) * 150, t = now(), stale = new Date(t - CLAIM_MS).toISOString();
       const rows = (await db.prepare(`select n, s, at from chapters where memorial_id = ? and n between ? and ?`).bind(id, base + 1, base + 150).all()).results || [];
       const taken = new Set(rows.filter(x => x.s === "done" || x.at >= stale).map(x => x.n));
       const open = [];
@@ -199,9 +202,9 @@ const FN = {
   }
 };
 
-// Insert the claim, or take over one that was left unfinished for a day. Returns n when it is ours.
+// Insert the claim, or take over one that was left unfinished for an hour. Returns n when it is ours.
 async function claim(db, id, n, by, t, reader = "") {
-  const stale = new Date(t - DAY_MS).toISOString();
+  const stale = new Date(t - CLAIM_MS).toISOString();
   const r = await db.prepare(
     `insert into chapters (memorial_id, n, s, by_name, at, reader) values (?1, ?2, 'claimed', ?3, ?4, ?6)
      on conflict (memorial_id, n) do update set by_name = excluded.by_name, at = excluded.at, reader = excluded.reader

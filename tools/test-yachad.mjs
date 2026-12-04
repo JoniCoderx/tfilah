@@ -70,11 +70,11 @@ for (const bad of [0, 15001, 1.5, "7", null]) ok("bad chapter number " + JSON.st
   ok("the share page gets nothing for a bad or unknown id", (await readPublic(env(), "x' or 1=1")) === null && (await readPublic(env(), "zzzzzzzzzz")) === null);
 }
 
-// ---- a claim left for a day can be taken over ----
-clock += 23 * 3600e3;
-ok("after 23 hours the claim still holds", (await post("claim_chapter", { p_mid: id, p_n: 2, p_by: "חדש" })).d === false);
-clock += 2 * 3600e3;
-ok("after 25 hours it can be taken over", (await post("claim_chapter", { p_mid: id, p_n: 2, p_by: "חדש" })).d === true);
+// ---- a claim left for an hour can be taken over ----
+clock += 50 * 60e3;
+ok("after 50 minutes the claim still holds", (await post("claim_chapter", { p_mid: id, p_n: 2, p_by: "חדש" })).d === false);
+clock += 20 * 60e3;
+ok("after 70 minutes it can be taken over", (await post("claim_chapter", { p_mid: id, p_n: 2, p_by: "חדש" })).d === true);
 ok("a finished chapter is never taken over", (await post("claim_chapter", { p_mid: id, p_n: 1, p_by: "חדש" })).d === false);
 ok("take prefers the lowest free or stale chapter", (await post("take_chapter", { p_mid: id, p_by: "z" })).d === 3);
 

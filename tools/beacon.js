@@ -9,5 +9,6 @@ function S(k,q){q=q||p;if(!q)return;var b=JSON.stringify({k:k,p:q,c:c,d:d,v:v});
 S("pv");setInterval(function(){if(D.visibilityState==="visible")S("hb")},60000);
 addEventListener("hashchange",function(){var q=P();if(q!==p){p=q;v=id();c="internal";S("pv")}});
 addEventListener("beforeprint",function(){S("print")});
+D.addEventListener("tf-ev",function(e){if(e.detail==="share")S("share")});
 D.addEventListener("click",function(e){var l=e.target&&e.target.closest&&e.target.closest("a[href]");if(l&&/wa\.me|whatsapp:|api\.whatsapp|t\.me\/share/.test(l.getAttribute("href")||""))S("share");if(p==="/stickers/"){var s=e.target.closest&&e.target.closest("[data-stk]");if(s)S("stk","/stickers/"+s.getAttribute("data-stk")+"/");var m=l&&!l.hasAttribute("data-nostat")&&(l.getAttribute("href")||"").match(/^\/stickers\/([a-z-]+)\.(?:png|zip)/);if(m)S("dl","/stickers/"+(m[1]==="tfilah-stickers"?"all":m[1])+"/")}},true)}catch(e){}})();
 (function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-share-site]');if(!a||!navigator.share)return;e.preventDefault();navigator.share({title:'תפילה',text:'סידור תפילה, ספר תהילים, קריאה משותפת וזמני שבת. כל התפילות במקום אחד 🙏',url:'https://tfilah.com/?utm_source=share'}).catch(function(){})});}catch(e){}})();

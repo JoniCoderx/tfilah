@@ -1891,9 +1891,17 @@ _plist = ""
 for en, he in CHUMASH.items():
     _plist += f'<h2 class="sec">חומש {he}</h2><ul class="list">' + "".join(
         f'<li><a href="{PAR_PATH[p["num"]]}">פרשת {esc(p["he"])}<small>{he} {_ref(*p["aliyot"][0][:2])}</small></a></li>' for p in PARASHOT if p["book"] == en) + "</ul>"
-PWEEK_JS = ("(function(){var M=" + json.dumps({p["key"]: [p["he"], PAR_PATH[p["num"]]] for p in PARASHOT}, ensure_ascii=False, separators=(",", ":")) + ";"
+# sunrise and sunset by the standard almanac formula; shared by the weekly portion box and the Shabbat times pages
+_SUN_JS = ("function R(d){return d*Math.PI/180}function G(r){return r*180/Math.PI}"
+           "function sun(P,y,m,d,zen){var N=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),lh=P.lon/15,t=N+(18-lh)/24,M=.9856*t-3.289;"
+           "var L=(M+1.916*Math.sin(R(M))+.02*Math.sin(R(2*M))+282.634)%360;if(L<0)L+=360;var RA=G(Math.atan(.91764*Math.tan(R(L))))%360;if(RA<0)RA+=360;"
+           "RA=(RA+Math.floor(L/90)*90-Math.floor(RA/90)*90)/15;var sD=.39782*Math.sin(R(L)),cD=Math.cos(Math.asin(sD)),cH=(Math.cos(R(zen))-sD*Math.sin(R(P.lat)))/(cD*Math.cos(R(P.lat)));"
+           "if(cH>1||cH<-1)return null;var H=G(Math.acos(cH))/15,ut=(H+RA-.06571*t-6.622-lh)%24;if(ut<0)ut+=24;var ms=Date.UTC(y,m-1,d)+ut*36e5,noon=Date.UTC(y,m-1,d)+(12-lh)*36e5;"
+           "while(ms-noon>432e5)ms-=864e5;while(noon-ms>432e5)ms+=864e5;return new Date(ms)}")
+PWEEK_JS = ("(function(){var M=" + json.dumps({p["key"]: [p["he"], PAR_PATH[p["num"]]] for p in PARASHOT}, ensure_ascii=False, separators=(",", ":")) + ";" + _SUN_JS +
             "var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@hebcal/core@6.14.5/dist/bundle.min.js';"
-            "s.onload=function(){try{var H=window.hebcal,box=document.getElementById('pweek'),d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+((6-d.getDay()+7)%7));"
+            "s.onload=function(){try{var H=window.hebcal,box=document.getElementById('pweek'),now=new Date(),d=new Date();d.setHours(12,0,0,0);var add=(6-d.getDay()+7)%7;"
+            "if(add===0){var set=sun({lat:31.778,lon:35.235},d.getFullYear(),d.getMonth()+1,d.getDate(),90.833);if(set&&now>new Date(+set+45*6e4))add=7}d.setDate(d.getDate()+add);"
             "var p=H.HebrewCalendar.calendar({start:d,end:d,sedrot:true,il:true}).filter(function(e){return e.getFlags()&H.flags.PARSHA_HASHAVUA})[0],"
             "date=d.toLocaleDateString('he-IL',{day:'numeric',month:'long'});"
             "if(!p){box.textContent='בשבת הקרובה, '+date+', אין פרשת שבוע רגילה לפי הלוח.';return}"
@@ -2437,15 +2445,11 @@ def shabbat_rows(c, weeks=30):
     return out
 # The page recomputes itself in the reader's browser with the same sun formula, so it never goes stale:
 # the coming Shabbat is always on top and the table always runs 30 weeks ahead. The HTML written at build time is the fallback.
-SH_CALC = ("function R(d){return d*Math.PI/180}function G(r){return r*180/Math.PI}"
-           "function sun(P,y,m,d,zen){var N=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),lh=P.lon/15,t=N+(18-lh)/24,M=.9856*t-3.289;"
-           "var L=(M+1.916*Math.sin(R(M))+.02*Math.sin(R(2*M))+282.634)%360;if(L<0)L+=360;var RA=G(Math.atan(.91764*Math.tan(R(L))))%360;if(RA<0)RA+=360;"
-           "RA=(RA+Math.floor(L/90)*90-Math.floor(RA/90)*90)/15;var sD=.39782*Math.sin(R(L)),cD=Math.cos(Math.asin(sD)),cH=(Math.cos(R(zen))-sD*Math.sin(R(P.lat)))/(cD*Math.cos(R(P.lat)));"
-           "if(cH>1||cH<-1)return null;var H=G(Math.acos(cH))/15,ut=(H+RA-.06571*t-6.622-lh)%24;if(ut<0)ut+=24;var ms=Date.UTC(y,m-1,d)+ut*36e5,noon=Date.UTC(y,m-1,d)+(12-lh)*36e5;"
-           "while(ms-noon>432e5)ms-=864e5;while(noon-ms>432e5)ms+=864e5;return new Date(ms)}"
+SH_CALC = (_SUN_JS +
            "function hm(P,d){return new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:P.tz}).format(d)}"
            "function friday(P){var f=new Intl.DateTimeFormat('en-CA',{timeZone:P.tz,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).formatToParts(new Date()),o={};"
-           "f.forEach(function(x){o[x.type]=x.value});var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),add=wd===6?-1:(5-wd+7)%7;return Date.UTC(+o.year,+o.month-1,+o.day)+add*864e5}"
+           "f.forEach(function(x){o[x.type]=x.value});var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),add=wd===6?-1:(5-wd+7)%7,ms=Date.UTC(+o.year,+o.month-1,+o.day)+add*864e5;"
+           "if(wd===6){var s=new Date(ms+864e5),out=sun(P,s.getUTCFullYear(),s.getUTCMonth()+1,s.getUTCDate(),98.5);if(out&&Date.now()>+out)ms+=7*864e5}return ms}"
            "function week(P,ms){var f=new Date(ms),s=new Date(ms+864e5),a=sun(P,f.getUTCFullYear(),f.getUTCMonth()+1,f.getUTCDate(),90.833),"
            "b=sun(P,s.getUTCFullYear(),s.getUTCMonth()+1,s.getUTCDate(),98.5),c=sun(P,s.getUTCFullYear(),s.getUTCMonth()+1,s.getUTCDate(),90.833);if(!a||!b||!c)return null;"
            "return{f:f,c:hm(P,new Date(+a-P.m*6e4)),h:hm(P,b),r:hm(P,new Date(Math.max(+c+72*6e4,+b)))}}")

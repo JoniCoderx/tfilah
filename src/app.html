@@ -316,7 +316,7 @@ article.text mark{background:var(--mark);color:inherit;border-radius:4px;padding
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px auto 0;max-width:40rem}
 .pager a{padding:16px 18px;text-decoration:none;color:var(--ink)}
 .pager a small{display:block;color:var(--muted);font-weight:600;font-size:.8rem}
-.pager a b{font-weight:700}
+.pager a b{font-weight:700;overflow-wrap:anywhere}
 .pager a.next{text-align:left;grid-column:2}
 .finish{margin:16px auto 0;max-width:40rem;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;text-align:start}.finish .finfor{flex:1 1 100%;margin:0;padding-block-end:12px;border-block-end:1px solid var(--line);text-align:center;font-weight:700;font-size:1.1rem;line-height:1.35;text-wrap:balance}.finish .fint{display:grid;gap:2px;flex:1 1 14rem;min-inline-size:0}.finish .fint b{font-size:1.12rem;line-height:1.25}.finish .fint small{color:var(--muted);font-size:.92rem;line-height:1.35}.finish .btn{flex:0 0 auto;min-height:52px;white-space:nowrap}@media (max-width:460px){.finish .btn{flex:1 1 100%}}
 .progress{position:fixed;top:env(safe-area-inset-top,0px);inset-inline:0;height:3px;z-index:45;transform-origin:right;transform:scaleX(0);background:var(--accent);pointer-events:none}
@@ -2052,7 +2052,7 @@ async function viewLetters(id){setNav('zikaron');app.innerHTML='<p class="loadin
   const draw=()=>{const body=letters.map((l,i)=>{const k=LET.indexOf(l),vs=ps.slice(k*8,k*8+8);
       return `<section><h3 aria-level="2">${l}${i===letters.length-4?' <small style="font-family:var(--f-ui);font-size:.45em;color:var(--muted)">נשמה</small>':''}</h3>${vs.map((v,j)=>`<p class="verse"><sup>${gem(k*8+j+1)}</sup>${nikud?v:v.replace(NIK,'')}</p>`).join('')}</section>`}).join('');
     app.innerHTML=`${tools(m?`אותיות הנשמה · ${fullName(m)} ז״ל`:'אותיות הנשמה')}<h1 class="rh1">אותיות הנשמה</h1><article class="text">${body}</article>
-      <div class="pager"><a class="glass spot" href="#m-${esc(id)}"><small>→ חזרה</small><b>לקריאה המשותפת</b></a></div>${footer()}`;bindTools(()=>{const y=scrollY;draw();scrollTo(0,y)})};
+      <div class="pager"><a class="glass spot" href="#m-${esc(id)}">${m?`<small>→ חזרה לקריאה המשותפת</small><b>${esc(mLine(m))}</b>`:`<small>→ חזרה</small><b>לקריאה המשותפת</b>`}</a></div>${footer()}`;bindTools(()=>{const y=scrollY;draw();scrollTo(0,y)})};
   draw();reading=true;scrollTo(0,0)}
 
 /* ---------- SIDDUR ---------- */
@@ -2450,7 +2450,7 @@ async function viewTehillim(a,b){setNav('tehillim');
         <section class="endcard" aria-label="הזמנת קורא נוסף"><b>הזמינו עוד קורא</b><p>${m?'שלחו את הקריאה '+esc(mLine(m))+' למי שיכול לקרוא פרק.':'שלחו את הקריאה המשותפת למי שיכול לקרוא פרק.'}</p>
         <div class="row"><button class="btn primary" type="button" data-endwa data-url="${esc(memUrl(ctx.id))}" data-txt="${esc(shareText(0,m).replace(/ לקבלת פרק: $/,''))}">${WA_IC}שליחה בוואטסאפ</button><button class="btn ghost" type="button" data-endcp data-url="${esc(memUrl(ctx.id))}">${CP_IC}העתקת קישור</button></div></section>`:endCard()}
       ${ctx?`<div class="finbar" id="finbar"><span>${m?esc(mLine(m)):'תהילים יחד'}</span><button class="btn gold" type="button" id="fin2">${OK_IC}קראתי את הפרק</button></div>`:''}
-      <nav class="pager">${ctx?`<a class="glass spot" href="#m-${esc(ctx.id)}"><small>→ חזרה</small><b>לקריאה המשותפת</b></a>`:(a>1?`<a class="glass spot" href="#t-${a-1}"><small>→ הקודם</small><b>פרק ${gem(a-1)}</b></a>`:'')}${!ctx&&b<150?`<a class="glass spot next" href="#t-${b+1}"><small>הבא ←</small><b>פרק ${gem(b+1)}</b></a>`:''}</nav>${footer()}`;
+      <nav class="pager">${ctx?`<a class="glass spot" href="#m-${esc(ctx.id)}">${m?`<small>→ חזרה לקריאה המשותפת</small><b>${esc(mLine(m))}</b>`:`<small>→ חזרה</small><b>לקריאה המשותפת</b>`}</a>`:(a>1?`<a class="glass spot" href="#t-${a-1}"><small>→ הקודם</small><b>פרק ${gem(a-1)}</b></a>`:'')}${!ctx&&b<150?`<a class="glass spot next" href="#t-${b+1}"><small>הבא ←</small><b>פרק ${gem(b+1)}</b></a>`:''}</nav>${footer()}`;
     bindTools(()=>{const y=scrollY;draw();scrollTo(0,y)});
     $('#fin2')&&($('#fin2').onclick=()=>{const f=$('#fin');if(!f)return;$('#finbox').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});f.click()});
     if($('#finbar')&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{const bar=$('#finbar');if(bar)bar.classList.toggle('away',es[0].isIntersecting)});io.observe($('#finbox'))}

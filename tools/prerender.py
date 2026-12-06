@@ -1496,8 +1496,8 @@ TJUMP_JS = ("(function(){var f=document.getElementById('tjump');if(!f)return;var
             "var n=0;for(var i=0;i<t.length;i++){if(!(t[i] in V))return 0;n+=V[t[i]]}return n}"
             "f.addEventListener('submit',function(e){e.preventDefault();var n=num(q.value);"
             "if(n>=1&&n<=150){location.href='/tehillim/'+n+'/'}else{m.textContent='לא מצאנו פרק כזה. בספר תהילים יש 150 פרקים: כתבו מספר מ-1 עד 150, או אותיות כמו כג.';q.focus()}})})();")
-page("/tehillim/", f"ספר תהילים אונליין לפי פרקים: כל 150 הפרקים בניקוד מלא | {BRAND}",
-     "ספר תהילים המלא אונליין בניקוד: כל 150 הפרקים, פרק בכל עמוד, תהילים לפי בקשה (לרפואה, לפרנסה, לעילוי נשמה), תיקון הכללי וחלוקה יומית.",
+page("/tehillim/", f"תהילים לפי פרקים: ספר תהילים המלא אונליין, 150 פרקים בניקוד | {BRAND}",
+     "תהילים לפי פרקים: בוחרים פרק מתוך 150 ועוברים ישר אליו, בניקוד מלא ובלי פרסומות. וגם תהילים לפי בקשה (לרפואה, לפרנסה, לעילוי נשמה), תיקון הכללי וחלוקה יומית.",
      "ספר תהילים", [("תהילים", "/tehillim/")], after=hub, app_hash="tehillim", hub=True, prio="0.9", script=TJUMP_JS,
      lead="ספר תהילים המלא (תהלים): כל 150 הפרקים בניקוד מלא. בחרו פרק והתחילו לקרוא.",
      ld=[collection("ספר תהילים", "/tehillim/", [f"/tehillim/{c}/" for c in range(1, 151)])])

@@ -26,6 +26,7 @@ const only = process.argv.slice(2);   // node tools/build-pdfs.js birkat-hamazon
     if (only.length && !only.includes(v.file)) continue;
     await p.goto('https://tfilah.com' + v.path, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
+    await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')));   // the page ties its closing line to the last paragraph
     await p.emulateMedia({ media: 'print' });
     await p.pdf({
       path: path.join(OUT, v.file + '.pdf'), format: 'A4', printBackground: true,

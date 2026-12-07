@@ -6,7 +6,9 @@ var a=n.userAgent||"",d=/iPad|Tablet/i.test(a)?"t":/Mobi|Android|iPhone/i.test(a
 function P(){var p=location.pathname;if(/^\/y\//.test(p))return"/y/";if(p==="/"&&location.hash){var h=(location.hash.match(/^#([a-z]{1,12})/)||[])[1];if(h)return"/#"+h}return/^\/(?:[a-z0-9][a-z0-9\-\/]{0,90}\/)?$/.test(p)?p:""}
 function id(){return Math.random().toString(36).slice(2,10)}var c=ch(),v=id(),p=P();
 function S(k,q){q=q||p;if(!q)return;var b=JSON.stringify({k:k,p:q,c:c,d:d,v:v});try{if(n.sendBeacon&&n.sendBeacon("/api/ev",new Blob([b],{type:"application/json"})))return}catch(e){}try{fetch("/api/ev",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}})}catch(e){}}
-S("pv");setInterval(function(){if(D.visibilityState==="visible")S("hb")},60000);
+function V(){try{var t=Date.now(),o=(sessionStorage.getItem("tf-pv")||"").split("|");if(o[0]===p&&t-o[1]<10000)return;sessionStorage.setItem("tf-pv",p+"|"+t)}catch(e){}S("pv")}
+if(D.visibilityState==="hidden"){var W=function(){if(D.visibilityState==="visible"){D.removeEventListener("visibilitychange",W);V()}};D.addEventListener("visibilitychange",W)}else V();
+setInterval(function(){if(D.visibilityState==="visible")S("hb")},60000);
 addEventListener("hashchange",function(){var q=P();if(q!==p){p=q;v=id();c="internal";S("pv")}});
 addEventListener("beforeprint",function(){S("print")});
 D.addEventListener("tf-ev",function(e){if(e.detail==="share")S("share")});

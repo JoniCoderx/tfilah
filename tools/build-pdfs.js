@@ -7,6 +7,14 @@ const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'pdf');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 fs.mkdirSync(OUT, { recursive: true });
 const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdf-list.json'), 'utf8'));
+const { execFileSync } = require('child_process');
+// pages in the file, and the number of text lines on its last page (the footer line is not counted)
+function shape(f) {
+  const pages = +/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [f], { encoding: 'utf8' }))[1];
+  const t = execFileSync('pdftotext', ['-f', String(pages), '-l', String(pages), '-layout', f, '-'], { encoding: 'utf8' });
+  return { pages, last: t.split('\n').filter(l => l.trim()).length - 1 };
+}
+const shrunk = [];
 const only = process.argv.slice(2);   // node tools/build-pdfs.js birkat-hamazon  -> only these files
 (async () => {
   const b = await chromium.launch();
@@ -28,13 +36,23 @@ const only = process.argv.slice(2);   // node tools/build-pdfs.js birkat-hamazon
     await p.evaluate(() => document.fonts.ready);
     await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')));   // the page ties its closing line to the last paragraph
     await p.emulateMedia({ media: 'print' });
-    await p.pdf({
-      path: path.join(OUT, v.file + '.pdf'), format: 'A4', printBackground: true,
+    const out = path.join(OUT, v.file + '.pdf');
+    // smaller means a zoom on the page's own content (the pdf scale option shifts a right-to-left page off the sheet)
+    const print = async scale => { await p.evaluate(z => { document.body.style.zoom = z === 1 ? '' : z; }, scale); return p.pdf({
+      path: out, format: 'A4', printBackground: true,
       margin: { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' }, displayHeaderFooter: true,
       headerTemplate: '<span></span>',
       footerTemplate: '<div style="width:100%;font:9px sans-serif;color:#7a8a99;text-align:center">tfilah.com &middot; <span class="pageNumber"></span> / <span class="totalPages"></span></div>'
-    });
+    }); };
+    await print(1);
+    // a last page that holds only a few lines: print a little smaller, and keep that only if the page is saved
+    const first = shape(out);
+    if (first.pages > 1 && first.last <= 8) {
+      let done = false;
+      for (const sc of [0.97, 0.94, 0.91]) { await print(sc); if (shape(out).pages < first.pages) { done = true; shrunk.push(v.file + ' ' + sc); break; } }
+      if (!done) await print(1);
+    }
     n++;
   }
-  console.log(n, 'PDF files'); await b.close();
+  console.log(n, 'PDF files'); if (shrunk.length) console.log('printed smaller to save a page:', shrunk.join(', ')); await b.close();
 })();

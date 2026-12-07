@@ -12,7 +12,7 @@
 "pages": 1
 },
 "aleinu": {
-"kb": 69,
+"kb": 52,
 "pages": 1
 },
 "aleinu-sefard": {
@@ -24,15 +24,15 @@
 "pages": 8
 },
 "amida-sefard": {
-"kb": 203,
-"pages": 10
+"kb": 198,
+"pages": 9
 },
 "asher-yatzar": {
 "kb": 72,
 "pages": 1
 },
 "avinu-malkeinu": {
-"kb": 82,
+"kb": 89,
 "pages": 3
 },
 "birkat-habanim": {
@@ -44,7 +44,7 @@
 "pages": 1
 },
 "birkat-habanim-sefard": {
-"kb": 73,
+"kb": 55,
 "pages": 1
 },
 "birkat-halevana": {
@@ -56,7 +56,7 @@
 "pages": 2
 },
 "birkat-hamazon": {
-"kb": 135,
+"kb": 131,
 "pages": 5
 },
 "birkat-hamazon-ashkenaz": {
@@ -64,8 +64,8 @@
 "pages": 7
 },
 "birkat-hamazon-sefard": {
-"kb": 156,
-"pages": 8
+"kb": 154,
+"pages": 7
 },
 "birkat-kala": {
 "kb": 103,
@@ -80,8 +80,8 @@
 "pages": 2
 },
 "chanukah": {
-"kb": 185,
-"pages": 8
+"kb": 183,
+"pages": 7
 },
 "eshet-chayil": {
 "kb": 75,
@@ -120,8 +120,8 @@
 "pages": 2
 },
 "kiddush-leil-shabbat-sefard": {
-"kb": 85,
-"pages": 2
+"kb": 84,
+"pages": 1
 },
 "kiddush-levana": {
 "kb": 115,
@@ -176,12 +176,12 @@
 "pages": 1
 },
 "parashat-haketoret": {
-"kb": 99,
+"kb": 83,
 "pages": 2
 },
 "parashat-haman": {
-"kb": 115,
-"pages": 3
+"kb": 116,
+"pages": 2
 },
 "perek-shira": {
 "kb": 190,
@@ -192,8 +192,8 @@
 "pages": 1
 },
 "seder-birkat-hailanot": {
-"kb": 122,
-"pages": 3
+"kb": 120,
+"pages": 2
 },
 "seder-eruv-tavshilin": {
 "kb": 83,
@@ -204,7 +204,7 @@
 "pages": 1
 },
 "seder-hafrashat-chala-sefard": {
-"kb": 74,
+"kb": 56,
 "pages": 1
 },
 "seder-havdala": {
@@ -220,8 +220,8 @@
 "pages": 12
 },
 "sefirat-haomer": {
-"kb": 124,
-"pages": 9
+"kb": 115,
+"pages": 8
 },
 "sefirat-haomer-ashkenaz": {
 "kb": 125,
@@ -236,11 +236,11 @@
 "pages": 1
 },
 "segulat-rachel-imenu": {
-"kb": 73,
+"kb": 54,
 "pages": 1
 },
 "shalom-aleichem": {
-"kb": 72,
+"kb": 70,
 "pages": 1
 },
 "shalom-aleichem-ashkenaz": {
@@ -256,7 +256,7 @@
 "pages": 5
 },
 "shlosha-asar-ikarim": {
-"kb": 71,
+"kb": 57,
 "pages": 1
 },
 "shlosha-asar-ikarim-sefard": {
@@ -272,7 +272,7 @@
 "pages": 5
 },
 "tefila-lehatzlacha": {
-"kb": 77,
+"kb": 96,
 "pages": 2
 },
 "tefila-leshalom-medinat-yisrael": {
@@ -293,11 +293,11 @@
 },
 "tefilat-haderech-sefard": {
 "kb": 117,
-"pages": 4
+"pages": 3
 },
 "tefilat-hashelah-hakadosh": {
-"kb": 107,
-"pages": 3
+"kb": 105,
+"pages": 2
 },
 "tehillim-banim": {
 "kb": 65,
@@ -308,8 +308,8 @@
 "pages": 2
 },
 "tehillim-refuah": {
-"kb": 119,
-"pages": 7
+"kb": 100,
+"pages": 6
 },
 "tehillim-shidduch": {
 "kb": 85,
@@ -320,16 +320,16 @@
 "pages": 3
 },
 "tehillim-tzara": {
-"kb": 82,
-"pages": 5
+"kb": 97,
+"pages": 4
 },
 "tikun-rachel": {
 "kb": 98,
 "pages": 2
 },
 "vidui": {
-"kb": 162,
-"pages": 6
+"kb": 161,
+"pages": 5
 },
 "yigdal": {
 "kb": 73,

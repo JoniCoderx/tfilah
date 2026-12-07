@@ -46,6 +46,7 @@ def ungem(s):
 
 def clean(s):
     """keep only harmless formatting tags from the source text"""
+    s = s.replace("&lt;&lt;", "").replace("&gt;&gt;", "")  # source markers around a line, not text
     s = html.escape(TAG.sub(lambda m: m.group(0) if OK_TAGS.fullmatch(m.group(0)) else "", s), quote=False)
     return re.sub(r"&lt;(/?(?:b|i|small|big|br)\s*/?)&gt;", r"<\1>", s, flags=re.I)
 

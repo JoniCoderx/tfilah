@@ -85,7 +85,7 @@
 - לא לשאול שוב ושוב. יש אישור קבוע לבצע, ושואלים רק במה שהכרחי באמת.
 - כלי יצירה בתשלום: מודיעים מראש ומציינים עלות.
 - פוסטים לפייסבוק: בעברית, עם קישור `?utm_source=fb`, בלי אימוג'ים, ולא חוזרים על תפילה שכבר פורסמה.
-  פורסמו כבר: דף הבית, ma-mevarchim (כולל בננה), tehillim-yachad, kriat-shema-al-hamita, tefilat-haderech-latasim-baaviron, seder-hafrashat-chala, chanukah, tefilot-lehadpasa, tefilat-haderech, stickers, modeh-ani, veyiten-lecha (5 בדצמבר).
+  פורסמו כבר: דף הבית, ma-mevarchim (כולל בננה), tehillim-yachad, kriat-shema-al-hamita, tefilat-haderech-latasim-baaviron, seder-hafrashat-chala, chanukah, tefilot-lehadpasa, tefilat-haderech, stickers, modeh-ani, veyiten-lecha (5 בדצמבר), al-hanisim-lachanukah (8 בדצמבר, נמסר לבעלים).
 
 git:
 - הודעות commit ותיאורי PR מסתיימים בשורות הייחוס של הסשן. בלי מזהי מודל.

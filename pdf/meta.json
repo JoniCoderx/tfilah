@@ -8,11 +8,11 @@
 "pages": 2
 },
 "al-hanisim-lachanukah": {
-"kb": 70,
+"kb": 66,
 "pages": 1
 },
 "aleinu": {
-"kb": 52,
+"kb": 65,
 "pages": 1
 },
 "aleinu-sefard": {
@@ -24,7 +24,7 @@
 "pages": 8
 },
 "amida-sefard": {
-"kb": 198,
+"kb": 199,
 "pages": 9
 },
 "asher-yatzar": {
@@ -32,7 +32,7 @@
 "pages": 1
 },
 "avinu-malkeinu": {
-"kb": 89,
+"kb": 102,
 "pages": 3
 },
 "birkat-habanim": {
@@ -44,7 +44,7 @@
 "pages": 1
 },
 "birkat-habanim-sefard": {
-"kb": 55,
+"kb": 73,
 "pages": 1
 },
 "birkat-halevana": {
@@ -56,7 +56,7 @@
 "pages": 2
 },
 "birkat-hamazon": {
-"kb": 131,
+"kb": 135,
 "pages": 5
 },
 "birkat-hamazon-ashkenaz": {
@@ -152,11 +152,11 @@
 "pages": 1
 },
 "modeh-ani": {
-"kb": 67,
+"kb": 65,
 "pages": 1
 },
 "modeh-ani-ashkenaz": {
-"kb": 71,
+"kb": 54,
 "pages": 1
 },
 "modeh-ani-sefard": {
@@ -176,7 +176,7 @@
 "pages": 1
 },
 "parashat-haketoret": {
-"kb": 83,
+"kb": 99,
 "pages": 2
 },
 "parashat-haman": {
@@ -200,11 +200,11 @@
 "pages": 2
 },
 "seder-hafrashat-chala": {
-"kb": 83,
+"kb": 82,
 "pages": 1
 },
 "seder-hafrashat-chala-sefard": {
-"kb": 56,
+"kb": 74,
 "pages": 1
 },
 "seder-havdala": {
@@ -228,11 +228,11 @@
 "pages": 6
 },
 "sefirat-haomer-sefard": {
-"kb": 137,
+"kb": 132,
 "pages": 8
 },
 "segula-lemetziat-aveida": {
-"kb": 74,
+"kb": 51,
 "pages": 1
 },
 "segulat-rachel-imenu": {
@@ -240,7 +240,7 @@
 "pages": 1
 },
 "shalom-aleichem": {
-"kb": 70,
+"kb": 75,
 "pages": 1
 },
 "shalom-aleichem-ashkenaz": {
@@ -252,11 +252,11 @@
 "pages": 2
 },
 "shir-hashirim": {
-"kb": 157,
+"kb": 153,
 "pages": 5
 },
 "shlosha-asar-ikarim": {
-"kb": 57,
+"kb": 71,
 "pages": 1
 },
 "shlosha-asar-ikarim-sefard": {
@@ -308,11 +308,11 @@
 "pages": 2
 },
 "tehillim-refuah": {
-"kb": 100,
+"kb": 117,
 "pages": 6
 },
 "tehillim-shidduch": {
-"kb": 85,
+"kb": 103,
 "pages": 5
 },
 "tehillim-shmira": {
@@ -324,11 +324,11 @@
 "pages": 4
 },
 "tikun-rachel": {
-"kb": 98,
+"kb": 96,
 "pages": 2
 },
 "vidui": {
-"kb": 161,
+"kb": 156,
 "pages": 5
 },
 "yigdal": {

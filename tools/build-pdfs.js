@@ -14,6 +14,15 @@ function shape(f) {
   const t = execFileSync('pdftotext', ['-f', String(pages), '-l', String(pages), '-layout', f, '-'], { encoding: 'utf8' });
   return { pages, last: t.split('\n').filter(l => l.trim()).length - 1 };
 }
+// true when a page other than the last ends on a short line that closes with a colon (a heading cut off from its text)
+function cutHead(f, pages) {
+  for (let i = 1; i < pages; i++) {
+    const l = execFileSync('pdftotext', ['-f', String(i), '-l', String(i), '-layout', f, '-'], { encoding: 'utf8' }).split('\n').map(x => x.trim()).filter(Boolean);
+    const last = l[l.length - 2] || '';
+    if (last.length < 40 && /:$|^:/.test(last)) return true;
+  }
+  return false;
+}
 const shrunk = [];
 const only = process.argv.slice(2);   // node tools/build-pdfs.js birkat-hamazon  -> only these files
 (async () => {
@@ -49,7 +58,7 @@ const only = process.argv.slice(2);   // node tools/build-pdfs.js birkat-hamazon
     const first = shape(out);
     if (first.pages > 1 && first.last <= 8) {
       let done = false;
-      for (const sc of [0.97, 0.94, 0.91]) { await print(sc); if (shape(out).pages < first.pages) { done = true; shrunk.push(v.file + ' ' + sc); break; } }
+      for (const sc of [0.97, 0.94, 0.91]) { await print(sc); const sh = shape(out); if (sh.pages < first.pages && !cutHead(out, sh.pages)) { done = true; shrunk.push(v.file + ' ' + sc); break; } }
       if (!done) await print(1);
     }
     n++;

@@ -2,10 +2,14 @@
 (function () {
   'use strict';
   var KEY = 'tf-clarity-consent-v1', PRIVACY = '/pratiyut/';
-  if (location.hostname !== 'tfilah.com' || location.search || location.hash || window.top !== window.self) return;
+  if (location.hostname !== 'tfilah.com' || window.top !== window.self || window.__tfClarityUI) return;
+  window.__tfClarityUI = true;
   var privacy = location.pathname === PRIVACY;
+  var home = location.pathname === '/' || location.pathname === '/index.html';
+  var excluded = /^\/(?:admin|api|y|n|shem|leiluy-nishmat|tehillim-yachad|kelim|embed|modaat-evel|ma-mevarchim|zmanei-hayom|zmanei-shabbat|odot)(?:\/|$)/.test(location.pathname);
+  if (excluded) return;
   var hubs = ['/siddur/','/tehillim/','/sefer/','/parasha/'];
-  if (!privacy && (!document.body || (!document.body.classList.contains('rd') && hubs.indexOf(location.pathname) === -1))) return;
+  if (!privacy && !home && (!document.body || (!document.body.classList.contains('rd') && hubs.indexOf(location.pathname) === -1))) return;
   var blocked = navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1';
   try { blocked = blocked || !!localStorage.getItem('tf-admin'); } catch (_) { blocked = true; }
   function stored() { try { return localStorage.getItem(KEY); } catch (_) { return null; } }
@@ -17,7 +21,7 @@
   }
   var loaded = false;
   function load() {
-    if (loaded || blocked || privacy || stored() !== 'granted' || location.search || location.hash) return;
+    if (loaded || blocked || privacy || home || stored() !== 'granted' || location.search || location.hash) return;
     // Do not send a sensitive same-site referrer or a URL containing query data.
     try {
       if (document.referrer) {
@@ -31,6 +35,7 @@
     loaded = true;
     // Mask all page content; Clarity still measures interaction positions/scrolling.
     document.documentElement.setAttribute('data-clarity-mask','true');
+    document.body.setAttribute('data-clarity-mask','true');
     window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
     window.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:'granted'});
     var tag = document.createElement('script');

@@ -77,6 +77,7 @@ document.addEventListener("visibilitychange",()=>{{if(document.visibilityState!=
 addEventListener("focusout",()=>setTimeout(go,300))}}</script>
 <script>{BEACON}</script><script>{PROMO}</script><style>{RATE_CSS}</style><script>{RATE_JS}</script>
 <noscript><style>.boot{{visibility:visible!important;animation:none!important}}</style></noscript>
+<script defer src="/analytics/clarity.js?v=2"></script>
 </head>
 <body>
 """

@@ -800,7 +800,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
 {FONT_HEAD}
 {''.join(f'<script type="application/ld+json"{chr(32) + 'id="ldapp"' if x.get("@type") == "WebApplication" else ""}>{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)}
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}});</script>{'' if notfound else '<script>' + BEACON_JS + '</script><script>' + PROMO_JS + '</script>'}
-</head><body{' class="hub"' if hub else ' class="rd"' if text else ''}><i class="tint" aria-hidden="true"></i>
+{'<script defer src="/analytics/clarity.js?v=2"></script>' if not notfound and (path in ("/pratiyut/", "/siddur/", "/tehillim/", "/sefer/", "/parasha/") or (text and not re.match(r"^/(?:admin|api|y|n|shem|leiluy-nishmat|tehillim-yachad|kelim|embed|modaat-evel|ma-mevarchim|zmanei-hayom|zmanei-shabbat|odot)(?:/|$)", path))) else ''}</head><body{' class="hub"' if hub else ' class="rd"' if text else ''}><i class="tint" aria-hidden="true"></i>
 {body}
 </body></html>
 """

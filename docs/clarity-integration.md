@@ -11,3 +11,10 @@ The home app now displays consent preferences directly but never loads the Clari
 
 ## Inline consent loader
 The loader now waits for DOMContentLoaded and is embedded in HTML so it cannot be lost to an asset request or cache failure. Visitors with browser privacy signals or admin state see a disabled approval option rather than an unexplained missing consent prompt. No recording is enabled for the homepage. Middleware uses the same inline loader for older generated pages.
+
+## 9 December: slim consent bar, no server function
+- The consent prompt on reading pages is one slim bar at the bottom (76px on a phone, was 224px). The full wording and both choices stay on /pratiyut/.
+- The home app no longer carries the loader and never asks: nothing is recorded there.
+- Visitors whose browser sends DNT/GPC are not asked at all (the control on /pratiyut/ still shows the blocked state).
+- All eligible pages were rebuilt with the loader inline (1,097 pages), so `functions/_middleware.js` and `_routes.json` were removed: no Function runs on ordinary page views. The Clarity hosts are allowed by the site-wide CSP in `_headers`.
+- After changing `analytics/clarity.js`, run the usual build (prerender, build, brachot) so every page gets the new loader.

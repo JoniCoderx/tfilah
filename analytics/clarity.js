@@ -1,8 +1,9 @@
 /* Microsoft Clarity: opt-in analytics only, never advertising. */
-(function () {
+(function ready() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', ready, {once:true}); return; }
   'use strict';
   var KEY = 'tf-clarity-consent-v1', PRIVACY = '/pratiyut/';
-  if (location.hostname !== 'tfilah.com' || window.top !== window.self || window.__tfClarityUI) return;
+  if (!/^(?:www\.)?tfilah\.com$/.test(location.hostname) || window.top !== window.self || window.__tfClarityUI) return;
   window.__tfClarityUI = true;
   var privacy = location.pathname === PRIVACY;
   var home = location.pathname === '/' || location.pathname === '/index.html';
@@ -60,7 +61,7 @@
   function draw() {
     if (panel) panel.remove();
     panel = document.createElement('aside');
-    panel.setAttribute('dir','rtl'); panel.setAttribute('aria-label','העדפות פרטיות');
+    panel.id = 'tf-clarity-consent'; panel.setAttribute('dir','rtl'); panel.setAttribute('aria-label','העדפות פרטיות');
     panel.style.cssText = privacy ? 'margin:1rem 0;padding:1rem;border:1px solid #b6cddd;border-radius:12px;background:#fff;color:#0b2e4f' :
       'position:fixed;z-index:2147482999;bottom:12px;right:12px;left:12px;max-width:500px;margin:auto;padding:14px;background:#fff;color:#0b2e4f;border:1px solid #b6cddd;border-radius:12px;box-shadow:0 4px 20px #0002;font:inherit';
     var p = document.createElement('p');
@@ -82,7 +83,7 @@
     }
     (privacy ? document.querySelector('main') || document.body : document.body).appendChild(panel);
   }
-  if (blocked) { clearCookies(); if (privacy) draw(); return; }
+  if (blocked) { clearCookies(); if (privacy || !stored()) draw(); return; }
   if (privacy || !stored()) draw();
   else if (stored() === 'granted') load();
   else clearCookies();

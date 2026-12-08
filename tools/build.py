@@ -30,6 +30,7 @@ for l in links:
     s = s.replace(l, "", 1)
 
 DESC = "סידור תפילה אונליין בניקוד מלא, בנוסח עדות המזרח, ספרד ואשכנז, עם ספר תהילים, פרשת השבוע, זמני היום ותהילים יחד. בלי פרסומות, נוח לקריאה בנייד."
+CLARITY = open(os.path.join(_root, "analytics", "clarity.js"), encoding="utf-8").read().strip()
 BEACON = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beacon.js"), encoding="utf-8").read().strip()
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -77,7 +78,7 @@ document.addEventListener("visibilitychange",()=>{{if(document.visibilityState!=
 addEventListener("focusout",()=>setTimeout(go,300))}}</script>
 <script>{BEACON}</script><script>{PROMO}</script><style>{RATE_CSS}</style><script>{RATE_JS}</script>
 <noscript><style>.boot{{visibility:visible!important;animation:none!important}}</style></noscript>
-<script defer src="/analytics/clarity.js?v=2"></script>
+<script id="tf-clarity-loader">{CLARITY}</script>
 </head>
 <body>
 """

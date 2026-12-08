@@ -657,6 +657,7 @@ DESCS = {}
 OG_OWN = (("/modaat-", "og-evel"), ("/modaa-leilui-nishmat/", "og-evel"), ("/perek-shira/", "og-perek"), ("/sefer/perek/", "og-perek"), ("/parasha/", "og-parasha"), ("/kotel/", "og-kotel"), ("/kaddish", "og-kaddish"), ("/chatzi-kaddish", "og-kaddish"),
           ("/nishmat-kol-chai/", "og-nishmat"), ("/mizmor-letoda/", "og-toda"), ("/tefilat-haderech/", "og-derech"), ("/birkat-hamazon/", "og-mazon"),
           ("/kriat-shema-al-hamita/", "og-shema"), ("/modeh-ani/", "og-modeh"), ("/asher-yatzar/", "og-asher"))
+CLARITY_JS = open(os.path.join(ROOT, "analytics", "clarity.js"), encoding="utf-8").read().strip()
 BEACON_JS = open(os.path.join(ROOT, "tools", "beacon.js"), encoding="utf-8").read().strip()  # anonymous page views for /admin/
 PROMO_JS = open(os.path.join(ROOT, "tools", "promo.js"), encoding="utf-8").read().strip()  # a seasonal card (Chanukah 5787); see the file
 OG_V = "5"  # raise when the pictures are redrawn, so chat apps fetch them again
@@ -800,7 +801,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
 {FONT_HEAD}
 {''.join(f'<script type="application/ld+json"{chr(32) + 'id="ldapp"' if x.get("@type") == "WebApplication" else ""}>{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)}
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}});</script>{'' if notfound else '<script>' + BEACON_JS + '</script><script>' + PROMO_JS + '</script>'}
-{'<script defer src="/analytics/clarity.js?v=2"></script>' if not notfound and (path in ("/pratiyut/", "/siddur/", "/tehillim/", "/sefer/", "/parasha/") or (text and not re.match(r"^/(?:admin|api|y|n|shem|leiluy-nishmat|tehillim-yachad|kelim|embed|modaat-evel|ma-mevarchim|zmanei-hayom|zmanei-shabbat|odot)(?:/|$)", path))) else ''}</head><body{' class="hub"' if hub else ' class="rd"' if text else ''}><i class="tint" aria-hidden="true"></i>
+{('<script id="tf-clarity-loader">' + CLARITY_JS + '</script>') if not notfound and (path in ("/pratiyut/", "/siddur/", "/tehillim/", "/sefer/", "/parasha/") or (text and not re.match(r"^/(?:admin|api|y|n|shem|leiluy-nishmat|tehillim-yachad|kelim|embed|modaat-evel|ma-mevarchim|zmanei-hayom|zmanei-shabbat|odot)(?:/|$)", path))) else ''}</head><body{' class="hub"' if hub else ' class="rd"' if text else ''}><i class="tint" aria-hidden="true"></i>
 {body}
 </body></html>
 """

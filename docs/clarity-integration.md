@@ -8,3 +8,6 @@ Before approving production: confirm in Clarity Settings > Setup that Consent Mo
 
 ## Consent loader reliability
 The home app now displays consent preferences directly but never loads the Clarity tag. The privacy page and selected public pages include the local loader directly; the generator includes it for eligible future static reader pages. Middleware remains a fallback for already-generated pages and supplies the existing static CSP when absent. All recording restrictions still apply. The loader version is 2.
+
+## Inline consent loader
+The loader now waits for DOMContentLoaded and is embedded in HTML so it cannot be lost to an asset request or cache failure. Visitors with browser privacy signals or admin state see a disabled approval option rather than an unexplained missing consent prompt. No recording is enabled for the homepage. Middleware uses the same inline loader for older generated pages.

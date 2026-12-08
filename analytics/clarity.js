@@ -1,14 +1,14 @@
 /* Microsoft Clarity: opt-in analytics only, never advertising. */
 (function ready() {
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', ready, {once:true}); return; }
   'use strict';
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', ready, {once:true}); return; }
   var KEY = 'tf-clarity-consent-v1', PRIVACY = '/pratiyut/';
   if (!/^(?:www\.)?tfilah\.com$/.test(location.hostname) || window.top !== window.self || window.__tfClarityUI) return;
   window.__tfClarityUI = true;
   var privacy = location.pathname === PRIVACY;
   var home = location.pathname === '/' || location.pathname === '/index.html';
   var excluded = /^\/(?:admin|api|y|n|shem|leiluy-nishmat|tehillim-yachad|kelim|embed|modaat-evel|ma-mevarchim|zmanei-hayom|zmanei-shabbat|odot)(?:\/|$)/.test(location.pathname);
-  if (excluded) return;
+  if (excluded || home) return;
   var hubs = ['/siddur/','/tehillim/','/sefer/','/parasha/'];
   if (!privacy && !home && (!document.body || (!document.body.classList.contains('rd') && hubs.indexOf(location.pathname) === -1))) return;
   var blocked = navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1';
@@ -62,28 +62,30 @@
     if (panel) panel.remove();
     panel = document.createElement('aside');
     panel.id = 'tf-clarity-consent'; panel.setAttribute('dir','rtl'); panel.setAttribute('aria-label','העדפות פרטיות');
+    // On reading pages: one slim bar at the bottom, so the prayer text stays in view.
     panel.style.cssText = privacy ? 'margin:1rem 0;padding:1rem;border:1px solid #b6cddd;border-radius:12px;background:#fff;color:#0b2e4f' :
-      'position:fixed;z-index:2147482999;bottom:12px;right:12px;left:12px;max-width:500px;margin:auto;padding:14px;background:#fff;color:#0b2e4f;border:1px solid #b6cddd;border-radius:12px;box-shadow:0 4px 20px #0002;font:inherit';
+      'position:fixed;z-index:2147482999;bottom:8px;right:8px;left:8px;max-width:560px;margin:auto;padding:8px 12px;background:#fff;color:#0b2e4f;border:1px solid #b6cddd;border-radius:12px;box-shadow:0 4px 20px #0002;font:inherit;font-size:.86rem;line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px';
     var p = document.createElement('p');
-    p.style.margin='0 0 8px';
-    p.textContent = 'אפשר לבחור לאפשר ניתוח שימוש והקלטות שימוש ממוסכות באמצעות Microsoft Clarity בדפי קריאה ציבוריים בלבד. אין חובה להסכים, והאתר פועל גם ללא הסכמה.';
-    if (blocked) p.textContent += ' מעקב חסום בהגדרות הפרטיות של הדפדפן.';
+    p.style.cssText = privacy ? 'margin:0 0 8px' : 'margin:0;flex:1 1 9.5rem';
+    p.textContent = privacy ? 'אפשר לאשר מדידת שימוש והקלטות שימוש ממוסכות באמצעות Microsoft Clarity, בדפי הקריאה הציבוריים בלבד. אין חובה לאשר, והאתר פועל באותה צורה גם בלי אישור.' :
+      'מאשרים מדידת שימוש ממוסכת (Microsoft Clarity) כדי לשפר את האתר? ';
+    if (blocked) p.textContent += ' המדידה חסומה בהגדרות הפרטיות של הדפדפן.';
     if (privacy) p.textContent += ' מצב נוכחי: ' + (blocked?'חסום':stored()==='granted'?'מאושר':stored()==='denied'?'לא מאושר':'טרם נבחר');
     panel.appendChild(p);
     function button(label,value) {
       var b = document.createElement('button'); b.type='button'; b.textContent=label;
-      b.style.cssText='font:inherit;color:#0b2e4f;background:#fff;border:1px solid #0b2e4f;border-radius:8px;padding:8px 12px;margin:4px;cursor:pointer;min-height:44px';
+      b.style.cssText='font:inherit;font-weight:700;color:'+(value==='granted'&&!privacy?'#fff':'#0b2e4f')+';background:'+(value==='granted'&&!privacy?'#0b2e4f':'#fff')+';border:1px solid #0b2e4f;border-radius:999px;padding:0 14px;white-space:nowrap;margin:'+(privacy?'4px':'0')+';cursor:pointer;min-height:44px';
       b.disabled=blocked && value==='granted';
       b.addEventListener('click',function(){save(value);}); panel.appendChild(b);
     }
-    button('אישור ניתוח שימוש','granted'); button('ללא מעקב נוסף','denied');
     if (!privacy) {
-      var a=document.createElement('a'); a.href=PRIVACY; a.textContent='מדיניות פרטיות ושינוי בחירה';
-      a.style.cssText='display:block;margin-top:6px;color:#0b2e4f;text-decoration:underline'; panel.appendChild(a);
+      var a=document.createElement('a'); a.href=PRIVACY; a.textContent='פרטים';
+      a.style.cssText='color:#0b2e4f;text-decoration:underline;white-space:nowrap'; p.appendChild(a);
     }
+    button(privacy?'אישור מדידת שימוש':'אישור','granted'); button(privacy?'בלי מדידה':'לא תודה','denied');
     (privacy ? document.querySelector('main') || document.body : document.body).appendChild(panel);
   }
-  if (blocked) { clearCookies(); if (privacy || !stored()) draw(); return; }
+  if (blocked) { clearCookies(); if (privacy) draw(); return; }
   if (privacy || !stored()) draw();
   else if (stored() === 'granted') load();
   else clearCookies();

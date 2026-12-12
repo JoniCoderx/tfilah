@@ -659,7 +659,6 @@ OG_OWN = (("/modaat-", "og-evel"), ("/modaa-leilui-nishmat/", "og-evel"), ("/per
           ("/kriat-shema-al-hamita/", "og-shema"), ("/modeh-ani/", "og-modeh"), ("/asher-yatzar/", "og-asher"))
 CLARITY_JS = open(os.path.join(ROOT, "analytics", "clarity.js"), encoding="utf-8").read().strip()
 BEACON_JS = open(os.path.join(ROOT, "tools", "beacon.js"), encoding="utf-8").read().strip()  # anonymous page views for /admin/
-PROMO_JS = open(os.path.join(ROOT, "tools", "promo.js"), encoding="utf-8").read().strip()  # a seasonal card (Chanukah 5787); see the file
 OG_V = "5"  # raise when the pictures are redrawn, so chat apps fetch them again
 
 def og_for(path):
@@ -800,7 +799,7 @@ def page(path, title, desc, h1, crumbs, text="", meta="", bar_extra="", after=""
 <style>{css_for(body)}</style><script>{JS_HEAD}</script>
 {FONT_HEAD}
 {''.join(f'<script type="application/ld+json"{chr(32) + 'id="ldapp"' if x.get("@type") == "WebApplication" else ""}>{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)}
-<script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}});</script>{'' if notfound else '<script>' + BEACON_JS + '</script><script>' + PROMO_JS + '</script>'}
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}});</script>{'' if notfound else '<script>' + BEACON_JS  + '</script>'}
 {('<script id="tf-clarity-loader">' + CLARITY_JS + '</script>') if not notfound and (path in ("/pratiyut/", "/siddur/", "/tehillim/", "/sefer/", "/parasha/") or (text and not re.match(r"^/(?:admin|api|y|n|shem|leiluy-nishmat|tehillim-yachad|kelim|embed|modaat-evel|ma-mevarchim|zmanei-hayom|zmanei-shabbat|odot)(?:/|$)", path))) else ''}</head><body{' class="hub"' if hub else ' class="rd"' if text else ''}><i class="tint" aria-hidden="true"></i>
 {body}
 </body></html>
@@ -1059,6 +1058,20 @@ CH_SEO = {
     "sefard-132": ("הלל שלם וחצי הלל: סדר הלל בניקוד | נוסח ספרד",
                    "סדר הלל בניקוד מלא, נוסח ספרד: הברכה, כל מזמורי ההלל והברכה שאחריו. בסידור מסומנים הימים שבהם אומרים הלל שלם, ובהם שמונת ימי החנוכה, והקטעים שמדלגים בראש חודש."),
 }
+# Asara B'Tevet (12.12.2026): the three selichot pages say what they hold and when the fast falls this year (Hebcal: Sunday 20.12.2026).
+# Update the date line each year.
+FAST_DATE = "עשרה בטבת תשפ״ז: יום ראשון, 20 בדצמבר 2026."
+FAST_SEO = {
+    "ashkenaz-426": ("עשרה בטבת: סליחות ליום הצום בניקוד | נוסח אשכנז",
+                     "סליחות לעשרה בטבת בנוסח אשכנז, בניקוד מלא, מ”סלח לנו אבינו” ועד סוף הסליחות של יום הצום. עשרה בטבת תשפ״ז חל ביום ראשון, 20 בדצמבר 2026. לקריאה נוחה בנייד."),
+    "mizrach-121": ("סליחות לעשרה בטבת: ”וארץ שפל רומי”, בניקוד | עדות המזרח",
+                    "סליחות לעשרה בטבת בנוסח עדות המזרח, בניקוד מלא: הפיוט ”וארץ שפל רומי” שאומרים אחרי חזרת הש״ץ. עשרה בטבת תשפ״ז חל ביום ראשון, 20 בדצמבר 2026."),
+    "sefard-196": ("סליחות לעשרה בטבת: הנוסח המלא בניקוד | נוסח ספרד",
+                   "סליחות לעשרה בטבת בנוסח ספרד, בניקוד מלא, מ”סלח לנו אבינו” ועד סוף הסליחות של יום הצום. עשרה בטבת תשפ״ז חל ביום ראשון, 20 בדצמבר 2026. לקריאה נוחה בנייד."),
+}
+FAST_MORE = [("/asara-betevet/", "נוסח אשכנז"), ("/selichot-laasara-betevet/", "עדות המזרח"), ("/selichot-laasara-betevet/sefard/", "נוסח ספרד")]
+for _t, _d in FAST_SEO.values():
+    assert 120 <= len(_d) <= 160, (len(_d), _d)
 CH_MORE = [("/chanukah/", "ברכות הדלקת נרות חנוכה"), ("/hanerot-halalu/", "הנרות הללו"), ("/maoz-tzur/", "מעוז צור"), ("/al-hanisim-lachanukah/", "על הניסים לחנוכה"),
            ("/seder-hallel/", "הלל שלם"), ("/kriat-hatora-chanukah/", "קריאת התורה לחנוכה"), ("/zemer-leshabbat-chanukah/", "זמר לשבת חנוכה")]
 
@@ -1617,6 +1630,11 @@ for n, plist in by_nus.items():
             _tt, _desc_ch = CH_SEO[p["id"]]
             _tt = f"{_tt} | {BRAND}"
             after = chips("עוד לחנוכה", [(h, t) for h, t in CH_MORE if h != me]) + after
+        if p["id"] in FAST_SEO:
+            _tt, _desc_f = FAST_SEO[p["id"]]
+            _tt = f"{_tt} | {BRAND}"
+            before += f'<p class="note">{esc(FAST_DATE)}</p>'
+            after = chips("סליחות לעשרה בטבת בנוסחים נוספים", [(h, t) for h, t in FAST_MORE if h != me]) + after
         _open = []
         for x in shown[:8]:
             if re.fullmatch(r"\s*<big>.*?</big>\s*", x, re.S):
@@ -1630,6 +1648,8 @@ for n, plist in by_nus.items():
         _desc = fit_desc(head, " ".join(_open[:3]) if _open else " ".join(paras[:3]))
         if p["id"] in CH_SEO:
             _desc = _desc_ch
+        if p["id"] in FAST_SEO:
+            _desc = _desc_f
         if p["id"] == "sefard-85":
             _desc = "תפילת הדרך לטיסה: התוספת שמוסיפים במטוס אחרי תפילת הדרך, ”שתשמרנו מרוח סועה וסער”, בניקוד מלא מתוך סידור ספרד, עם קישור לתפילת הדרך המלאה בכל הנוסחים."
         if p["id"] == "ashkenaz-302":

@@ -34,7 +34,6 @@ BEACON = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beacon.j
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rate_widget import RATE_CSS, RATE_JS  # star rating of the tools
-PROMO = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "promo.js"), encoding="utf-8").read().strip()  # seasonal card, Chanukah 5787
 TITLE = "סידור תפילה אונליין ותהילים בניקוד מלא | תפילה Tfilah"
 
 head = f"""<!doctype html>
@@ -75,7 +74,7 @@ addEventListener("load",()=>sw.register("/sw.js").then(r=>{{reg=r}}).catch(()=>{
 /* a tab left open for hours never asks for the new version by itself */
 document.addEventListener("visibilitychange",()=>{{if(document.visibilityState!=="visible")return;go();if(reg&&Date.now()-last>5*60e3){{last=Date.now();reg.update().catch(()=>{{}})}}}});
 addEventListener("focusout",()=>setTimeout(go,300))}}</script>
-<script>{BEACON}</script><script>{PROMO}</script><style>{RATE_CSS}</style><script>{RATE_JS}</script>
+<script>{BEACON}</script><style>{RATE_CSS}</style><script>{RATE_JS}</script>
 <noscript><style>.boot{{visibility:visible!important;animation:none!important}}</style></noscript>
 </head>
 <body>

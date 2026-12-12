@@ -2078,7 +2078,7 @@ function viewSiddur(){setNav('siddur');const gs=groups[nus];
     <div class="daily">${daily}${shab.length?`<button class="d4 lift" type="button" id="shabt" aria-expanded="false" aria-controls="shabp"><small>קבלת שבת ותפילות היום</small><b>סידור שבת</b></button>`:''}</div>
     ${shab.length?`<nav class="chiprow" id="shabp" aria-label="סידור שבת" hidden>${shab.map(([t,p])=>`<a href="#p-${p.id}">${t}</a>`).join('')}</nav>`:''}
     ${common?`<h2 class="ksub">תפילות וברכות נפוצות</h2><nav class="chiprow" aria-label="תפילות וברכות נפוצות">${common}</nav>`:''}
-    <h2 class="ksub">מועדים וצומות</h2><nav class="chiprow" aria-label="מועדים וצומות"><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a></nav>
+    <h2 class="ksub">מועדים וצומות</h2><nav class="chiprow" aria-label="מועדים וצומות"><a href="${{mizrach:'/selichot-laasara-betevet/',sefard:'/selichot-laasara-betevet/sefard/',ashkenaz:'/asara-betevet/'}[nus]||'/selichot-laasara-betevet/'}">עשרה בטבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a></nav>
     <h2 class="ksub">כל הסידור</h2>${body}${footer()}`;
   $('#snus').onchange=e=>setNus(e.target.value);
   const sb=$('#shabt');if(sb)sb.onclick=()=>{const p=$('#shabp'),o=p.hidden;p.hidden=!o;sb.setAttribute('aria-expanded',o)};

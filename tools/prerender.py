@@ -1089,9 +1089,16 @@ PAGE_SEO = {
     "mizrach-116": ("ברכת הקשת (Birkat HaKeshet): הנוסח המלא בניקוד",
                     "ברכת הקשת, הברכה שמברכים כשרואים קשת בענן, בניקוד מלא ובנוסח עדות המזרח, עם ההוראה שנדפסה בסידור. Birkat HaKeshet, the blessing said on seeing a rainbow."),
 }
-KET_IDS = ("mizrach-12", "mizrach-91", "ashkenaz-100", "ashkenaz-323", "ashkenaz-19")
+KET_IDS = ("mizrach-12", "mizrach-91", "mizrach-70", "ashkenaz-100", "ashkenaz-323", "ashkenaz-19", "ashkenaz-236")
 KET_MORE = [("/pitum-haketoret/", "הנוסח המלא, עדות המזרח"), ("/pitum-ketoret/", "אשכנז, ימי חול"), ("/pitum-haketoret/ashkenaz/", "אשכנז, שבת"),
-            ("/pitum-haketoret-rosh-chodesh/", "עדות המזרח, ראש חודש"), ("/parashat-haketoret/", "פרשת הקטורת")]
+            ("/pitum-haketoret-rosh-chodesh/", "עדות המזרח, ראש חודש"), ("/pitum-haketoret-shabbat-musaf/", "עדות המזרח, מוסף של שבת"),
+            ("/parashat-haketoret/", "פרשת הקטורת"), ("/parashat-haketoret-shabbat-shacharit/", "פרשת הקטורת, שבת")]
+# "פיטום הקטורת מתי קוראים" (33 impressions): where the siddurim on this site print it. A statement about the printed order, not a ruling.
+KET_WHEN = ('<h2 class="sec" id="matai">מתי אומרים פיטום הקטורת?</h2><p class="note">בסידורים שבאתר הוא נדפס במקומות האלה. '
+            'בנוסח עדות המזרח: בתפילת שחרית של ימי החול, במוסף של שבת ובסדר ראש חודש. '
+            'בנוסח אשכנז: בסיום תפילת שחרית של ימי החול ואחרי מוסף של שבת, ופרשת הקטורת נדפסת בסדר הקרבנות שלפני שחרית. '
+            'המנהג משתנה מקהילה לקהילה, ובכל שאלה כדאי לשאול רב.</p>')
+assert all(PURL[i] == h for i, h in zip(("mizrach-12", "ashkenaz-100", "ashkenaz-323", "mizrach-91", "mizrach-70", "ashkenaz-19", "ashkenaz-236"), [h for h, _ in KET_MORE]))
 for _t, _d in PAGE_SEO.values():
     assert 120 <= len(_d) <= 160 and len(_t) <= 62, (len(_t), len(_d), _t)
 FAST_MORE = [("/asara-betevet/", "נוסח אשכנז"), ("/selichot-laasara-betevet/", "עדות המזרח"), ("/selichot-laasara-betevet/sefard/", "נוסח ספרד")]
@@ -1660,7 +1667,7 @@ for n, plist in by_nus.items():
         if p["id"] in KET_IDS:
             if p["id"] == "mizrach-91":
                 before += '<p class="note">זה הנוסח שנדפס בסדר ראש חודש. לנוסח המלא של ימי החול, עם קובץ להדפסה: <a href="/pitum-haketoret/">פיטום הקטורת, עדות המזרח</a>.</p>'
-            after = chips("פיטום הקטורת בנוסחים ובזמנים אחרים", [(h, t) for h, t in KET_MORE if h != me]) + after
+            after = KET_WHEN + chips("פיטום הקטורת בנוסחים ובזמנים אחרים", [(h, t) for h, t in KET_MORE if h != me]) + after
         if p["id"] in FAST_SEO:
             _tt, _desc_f = FAST_SEO[p["id"]]
             _tt = f"{_tt} | {BRAND}"

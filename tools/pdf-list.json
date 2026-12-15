@@ -634,6 +634,17 @@
   "cat": "חגים ומועדים"
  },
  {
+  "name": "פיטום הקטורת",
+  "versions": [
+   {
+    "path": "/pitum-haketoret/",
+    "nusach": "עדות המזרח",
+    "file": "pitum-haketoret"
+   }
+  ],
+  "cat": "סגולות ובקשות"
+ },
+ {
   "name": "פרשת הקטורת",
   "versions": [
    {

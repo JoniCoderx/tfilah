@@ -1069,6 +1069,31 @@ FAST_SEO = {
     "sefard-196": ("סליחות לעשרה בטבת: הנוסח המלא בניקוד | נוסח ספרד",
                    "סליחות לעשרה בטבת בנוסח ספרד, בניקוד מלא, מ”סלח לנו אבינו” ועד סוף הסליחות של יום הצום. עשרה בטבת תשפ״ז חל ביום ראשון, 20 בדצמבר 2026. לקריאה נוחה בנייד."),
 }
+# Search Console, week of 7-13.12.2026: titles and descriptions that answer the words people typed. Each states only what the page holds.
+PAGE_SEO = {
+    # "פיטום הקטורת" (418 impressions, no clicks): five pages shared one name and Google showed the Rosh Chodesh copy for the plain query.
+    "mizrach-12": ("פיטום הקטורת המלא מנוקד: לקריאה ולהדפסה | עדות המזרח",
+                   "פיטום הקטורת המלא בניקוד, נוסח עדות המזרח: ”אתה הוא”, פרשת הקטורת, ”תנו רבנן פיטום הקטורת כיצד”, ”אנא בכח” וסיום הסדר. לקריאה בנייד, עם קובץ להדפסה."),
+    "mizrach-91": ("פיטום הקטורת לראש חודש: הנוסח שבסדר ראש חודש | עדות המזרח",
+                   "פיטום הקטורת כפי שנדפס בסדר ראש חודש, נוסח עדות המזרח, בניקוד מלא. בעמוד קישורים לנוסח המלא של ימי החול עם קובץ להדפסה, לנוסח אשכנז ולפרשת הקטורת."),
+    "ashkenaz-100": ("פיטום הקטורת נוסח אשכנז: הנוסח המלא בניקוד, לימי חול",
+                     "פיטום הקטורת בנוסח אשכנז, כפי שנדפס בסיום תפילת שחרית של ימי החול, בניקוד מלא ולקריאה בנייד. בעמוד קישורים לנוסח עדות המזרח המלא, לנוסח של שבת ולפרשת הקטורת."),
+    "ashkenaz-323": ("פיטום הקטורת לשבת, אחרי מוסף: נוסח אשכנז בניקוד",
+                     "פיטום הקטורת בנוסח אשכנז, כפי שנדפס אחרי תפילת מוסף של שבת, בניקוד מלא ולקריאה נוחה בנייד. בעמוד קישורים לנוסח של ימי החול, לנוסח עדות המזרח המלא ולפרשת הקטורת."),
+    "ashkenaz-19": ("פרשת הקטורת: הנוסח המלא בניקוד, עם קובץ להדפסה | נוסח אשכנז",
+                    "פרשת הקטורת בנוסח אשכנז, בניקוד מלא: ”אתה הוא” ופסוקי הקטורת מן התורה, כפי שנדפסו בסדר הקרבנות שבתפילת שחרית. לקריאה נוחה בנייד, ועם קובץ להדפסה."),
+    # /amida/: "שמונה עשרה עדות המזרח" at places 5-7 with no clicks
+    "mizrach-16": ("תפילת שמונה עשרה (עמידה) עדות המזרח: הנוסח המלא בניקוד",
+                   "תפילת שמונה עשרה, תפילת העמידה של שחרית לימי חול בנוסח עדות המזרח, בניקוד מלא: כל הברכות לפי הסדר, עם הקדושה ומודים דרבנן. לקריאה נוחה בנייד, ועם קובץ להדפסה."),
+    # searched in Latin letters too ("birkat hakeshet", place 5.7)
+    "mizrach-116": ("ברכת הקשת (Birkat HaKeshet): הנוסח המלא בניקוד",
+                    "ברכת הקשת, הברכה שמברכים כשרואים קשת בענן, בניקוד מלא ובנוסח עדות המזרח, עם ההוראה שנדפסה בסידור. Birkat HaKeshet, the blessing said on seeing a rainbow."),
+}
+KET_IDS = ("mizrach-12", "mizrach-91", "ashkenaz-100", "ashkenaz-323", "ashkenaz-19")
+KET_MORE = [("/pitum-haketoret/", "הנוסח המלא, עדות המזרח"), ("/pitum-ketoret/", "אשכנז, ימי חול"), ("/pitum-haketoret/ashkenaz/", "אשכנז, שבת"),
+            ("/pitum-haketoret-rosh-chodesh/", "עדות המזרח, ראש חודש"), ("/parashat-haketoret/", "פרשת הקטורת")]
+for _t, _d in PAGE_SEO.values():
+    assert 120 <= len(_d) <= 160 and len(_t) <= 62, (len(_t), len(_d), _t)
 FAST_MORE = [("/asara-betevet/", "נוסח אשכנז"), ("/selichot-laasara-betevet/", "עדות המזרח"), ("/selichot-laasara-betevet/sefard/", "נוסח ספרד")]
 for _t, _d in FAST_SEO.values():
     assert 120 <= len(_d) <= 160, (len(_d), _d)
@@ -1630,6 +1655,12 @@ for n, plist in by_nus.items():
             _tt, _desc_ch = CH_SEO[p["id"]]
             _tt = f"{_tt} | {BRAND}"
             after = chips("עוד לחנוכה", [(h, t) for h, t in CH_MORE if h != me]) + after
+        if p["id"] in PAGE_SEO:
+            _tt = f"{PAGE_SEO[p['id']][0]} | {BRAND}"
+        if p["id"] in KET_IDS:
+            if p["id"] == "mizrach-91":
+                before += '<p class="note">זה הנוסח שנדפס בסדר ראש חודש. לנוסח המלא של ימי החול, עם קובץ להדפסה: <a href="/pitum-haketoret/">פיטום הקטורת, עדות המזרח</a>.</p>'
+            after = chips("פיטום הקטורת בנוסחים ובזמנים אחרים", [(h, t) for h, t in KET_MORE if h != me]) + after
         if p["id"] in FAST_SEO:
             _tt, _desc_f = FAST_SEO[p["id"]]
             _tt = f"{_tt} | {BRAND}"
@@ -1650,6 +1681,8 @@ for n, plist in by_nus.items():
             _desc = _desc_ch
         if p["id"] in FAST_SEO:
             _desc = _desc_f
+        if p["id"] in PAGE_SEO:
+            _desc = PAGE_SEO[p["id"]][1]
         if p["id"] == "sefard-85":
             _desc = "תפילת הדרך לטיסה: התוספת שמוסיפים במטוס אחרי תפילת הדרך, ”שתשמרנו מרוח סועה וסער”, בניקוד מלא מתוך סידור ספרד, עם קישור לתפילת הדרך המלאה בכל הנוסחים."
         if p["id"] == "ashkenaz-302":

@@ -85,7 +85,7 @@
 - לא לשאול שוב ושוב. יש אישור קבוע לבצע, ושואלים רק במה שהכרחי באמת.
 - כלי יצירה בתשלום: מודיעים מראש ומציינים עלות.
 - פוסטים לפייסבוק: בעברית, עם קישור `?utm_source=fb`, בלי אימוג'ים, ולא חוזרים על תפילה שכבר פורסמה.
-  פורסמו כבר: דף הבית, ma-mevarchim (כולל בננה), tehillim-yachad, kriat-shema-al-hamita, tefilat-haderech-latasim-baaviron, seder-hafrashat-chala, chanukah, tefilot-lehadpasa, tefilat-haderech, stickers, modeh-ani, veyiten-lecha (5 בדצמבר), al-hanisim-lachanukah (8 בדצמבר, נמסר לבעלים).
+  פורסמו כבר: דף הבית, ma-mevarchim (כולל בננה), tehillim-yachad, kriat-shema-al-hamita, tefilat-haderech-latasim-baaviron, seder-hafrashat-chala, chanukah, tefilot-lehadpasa, tefilat-haderech, stickers, modeh-ani, veyiten-lecha (5 בדצמבר), al-hanisim-lachanukah (8 בדצמבר, נמסר לבעלים), mi-sheberach-lechayalei-tzahal (13 בדצמבר, נמסר לבעלים).
 
 git:
 - הודעות commit ותיאורי PR מסתיימים בשורות הייחוס של הסשן. בלי מזהי מודל.
@@ -170,3 +170,11 @@ git:
 - נבדק בדפדפן: שום בקשה ל-Clarity לפני אישור; לא נטען בדף הבית, בתהילים יחד, בכלים האישיים ובדף הפרטיות; התוכן ממוסך.
 - תוקן: פס הסכמה דק במקום חלונית של שליש מסך; דף הבית לא שואל; הפונקציה בשרת (`functions/_middleware.js`) הוסרה אחרי בנייה מחדש של כל הדפים.
 - נשאר לבעלים: בלוח של Clarity להפעיל Consent Mode ומיסוך Strict, ולוודא שתנאי השימוש של Microsoft מתאימים לאתר.
+
+## עדכון 15 בדצמבר 2026
+
+- דפי עשרה בטבת: `FAST_SEO` ו-`FAST_DATE` ב-`tools/prerender.py`. את שורת התאריך מעדכנים בכל שנה.
+- `PAGE_SEO` ב-`tools/prerender.py`: כותרת ותיאור לפי מזהה תפילה, לדפים ש-Search Console מראה שהכותרת שלהם לא עונה למה שחיפשו. כל תיאור אומר רק מה שיש בדף.
+- אשכול "פיטום הקטורת": חמישה דפים עם אותו שם. הדף הראשי הוא `/pitum-haketoret/` (עדות המזרח, עם PDF). השאר מקשרים אליו (`KET_MORE`).
+- כרטיס חנוכה (`tools/promo.js`) הוסר.
+- Search Console, שבוע 7 עד 13 בדצמבר: בנייד מקום 9.4, במחשב 67. ההופעות במחשב הן במקומות 50 עד 90 כמעט בלי קליקים. בדיקה של האתר במחשב לא מצאה בעיה טכנית. ההשערה: אלה שאילתות זנב שבהן האתר עוד רחוק, ולא בעיה של תצוגת המחשב.

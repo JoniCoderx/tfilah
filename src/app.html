@@ -3013,7 +3013,8 @@ const HOLMAP=[[/חנוכה/,'p:נרות חנוכה|^סדר ההדלקה','סדר
   [/תשעה באב/,'b:eicha','מגילת איכה'],[/סוכות|שמיני עצרת/,'b:kohelet','קהלת'],[/ל״ג בעומר|ל"ג בעומר/,'p:^בר יוחאי$','שירי בר יוחאי'],[/ראש חודש/,'p:^(סדר |ברכת )?הלל','הלל'],
   /* a fast day leads to the selichot of that fast in the reader's own nusach (f: = this nusach only, or no link); the book of selichot said before Rosh Hashana is for those days alone */
   [/עשרה בטבת/,'f:^(סליחות ל)?עשרה בטבת$','סליחות לעשרה בטבת'],[/תמוז/,'f:^(סליחות לי.?ז בתמוז|סליחות לשבעה עשר בתמוז|שבעה עשר בתמוז)$','סליחות לי״ז בתמוז'],[/גדליה/,'f:^(סליחות ל)?צום גדליה$','סליחות לצום גדליה'],
-  [/ראש השנה|כיפור/,'b:selichot','סליחות'],[/ט״ו בשבט|ט"ו בשבט/,'p:האילנות','ברכת האילנות']];
+  [/ראש השנה|כיפור/,'b:selichot','סליחות']];
+/* ט״ו בשבט has no link: the siddur prints ברכת האילנות under "חודש ניסן", so it is not the prayer of that day */
 function holLink(name){if(/חנוכה/.test(name))return '<a class="hlink" href="/chanukah/">סדר ההדלקה ←</a>';if(/תשעה באב/.test(name))return '<a class="hlink" href="/tisha-beav/">תשעה באב ←</a>';for(const[re,ref,label]of HOLMAP)if(re.test(name)){if(ref.startsWith('f:')){const rx=new RegExp(ref.slice(2)),q=INDEX.prayers.find(p=>p.n===nus&&rx.test(norm(p.t)));return q?`<a class="hlink" href="#p-${q.id}">${label} ←</a>`:''}const r=libRes(ref);if(r)return `<a class="hlink" href="${r.href}">${label} ←</a>`}return''}
 
 /* ---------- quick search (command palette) ---------- */

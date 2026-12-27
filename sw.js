@@ -1,11 +1,11 @@
 // Tfilah.com offline support: the siddur and Tehillim keep working without internet.
 // Raise VERSION on every deploy (README, "אפליקציה בטלפון"); that is what tells phones to update.
-const VERSION = "tfilah-v245";
+const VERSION = "tfilah-v246";
 const SHELL = VERSION;              // the app and its prayer texts; replaced as a whole on every VERSION
 const PAGES = "tfilah-pages";       // static reading pages (/tehillim/23/ ...) the reader has opened
 const EXT = "tfilah-ext-v1";        // fonts and libraries from other hosts (their URLs carry a version)
 const KEEP = [SHELL, PAGES, EXT];
-const MAX_PAGES = 100;              // 960 pages exist; only the last 100 opened are kept
+const MAX_PAGES = 100;              // only the last 100 pages opened are kept
 const MAX_EXT = 80;
 const NET_TIMEOUT = 4000;           // weak signal: after 4 s use the saved copy, if there is one
 
@@ -15,7 +15,10 @@ const CORE = ["/", "/config.js", "/shim.js", "/manifest.webmanifest",
   "/data/index.json", "/data/tehillim.json", "/data/books.json", "/icons/icon-192.png", "/brand/favicon.svg"];
 
 const EXT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
-const STATIC_PAGE = /^\/(tehillim|tefila|sefer|kelim|tehillim-yachad)(\/|$)/;
+// Every reading page the reader opens is kept (the prayers live at /amida/, /birkat-hamazon/ ... since the short addresses).
+// Not kept: the admin, live shared readings and notices (/y/, /n/), and files (anything with an extension).
+const NOT_SAVED = /^\/(admin|api|y|n|embed)(\/|$)/;
+const STATIC_PAGE = { test: p => !NOT_SAVED.test(p) && !/\.[a-z0-9]+$/i.test(p) };
 
 // A response is stored only if it is a complete, successful one. Redirected responses are
 // rebuilt, because a browser refuses a "redirected" response as the answer to a page navigation.

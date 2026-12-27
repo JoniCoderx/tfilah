@@ -1,6 +1,6 @@
 // Tfilah.com offline support: the siddur and Tehillim keep working without internet.
 // Raise VERSION on every deploy (README, "אפליקציה בטלפון"); that is what tells phones to update.
-const VERSION = "tfilah-v246";
+const VERSION = "tfilah-v247";
 const SHELL = VERSION;              // the app and its prayer texts; replaced as a whole on every VERSION
 const PAGES = "tfilah-pages";       // static reading pages (/tehillim/23/ ...) the reader has opened
 const EXT = "tfilah-ext-v1";        // fonts and libraries from other hosts (their URLs carry a version)
@@ -74,6 +74,18 @@ self.addEventListener("activate", e => {
     const names = await caches.keys();
     await Promise.all(names.filter(n => n.startsWith("tfilah-") && !KEEP.includes(n)).map(n => caches.delete(n)));
     await self.clients.claim();
+    // The page that was open while this worker installed loaded before it took control, so it was never saved.
+    // A reader who arrives from a search lands exactly so: save that page now (one request, usually from the browser's own cache).
+    const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    await Promise.all(wins.map(async c => {
+      try {
+        const u = new URL(c.url);
+        if (u.origin !== location.origin || u.pathname === "/" || !STATIC_PAGE.test(u.pathname)) return;
+        const key = u.pathname.endsWith("/") ? u.pathname : u.pathname + "/";
+        const res = await fetch(u.pathname);
+        if (storable(res)) await put(PAGES, key, res, MAX_PAGES);
+      } catch (err) { /* offline or blocked: the page is saved the next time it is opened */ }
+    }));
   })());
 });
 

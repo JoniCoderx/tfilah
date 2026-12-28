@@ -47,7 +47,7 @@
    - `python3 tools/seo-audit.py | tail -1`
    - `python3 tools/check-texts.py`
    - `node tools/test-brachot.mjs` (2706)
-   - `node --no-warnings tools/test-yachad.mjs` (72), `test-rate.mjs` (33), `test-contact.mjs` (29), `test-analytics.mjs` (48), `test-views.mjs` (8)
+   - `node --no-warnings tools/test-yachad.mjs` (72), `test-rate.mjs` (33), `test-contact.mjs` (29), `test-analytics.mjs` (48), `test-views.mjs` (11), `test-ics.mjs` (24)
 6. מעלים את `VERSION` ב-`sw.js`.
 7. commit (לא מוסיפים `__pycache__`), push, PR, squash merge.
 8. מוודאים באתר החי: מחכים ש-`https://tfilah.com/sw.js` יציג את הגרסה החדשה, ואז בודקים את הדף או הקובץ שהשתנה.
@@ -85,7 +85,7 @@
 - לא לשאול שוב ושוב. יש אישור קבוע לבצע, ושואלים רק במה שהכרחי באמת.
 - כלי יצירה בתשלום: מודיעים מראש ומציינים עלות.
 - פוסטים לפייסבוק: בעברית, עם קישור `?utm_source=fb`, בלי אימוג'ים, ולא חוזרים על תפילה שכבר פורסמה.
-  פורסמו כבר: דף הבית, ma-mevarchim (כולל בננה), tehillim-yachad, kriat-shema-al-hamita, tefilat-haderech-latasim-baaviron, seder-hafrashat-chala, chanukah, tefilot-lehadpasa, tefilat-haderech, stickers, modeh-ani, veyiten-lecha (5 בדצמבר), al-hanisim-lachanukah (8 בדצמבר, נמסר לבעלים), mi-sheberach-lechayalei-tzahal (13 בדצמבר, נמסר לבעלים).
+  פורסמו כבר: דף הבית, ma-mevarchim (כולל בננה), tehillim-yachad, kriat-shema-al-hamita, tefilat-haderech-latasim-baaviron, seder-hafrashat-chala, chanukah, tefilot-lehadpasa, tefilat-haderech, stickers, modeh-ani, veyiten-lecha (5 בדצמבר), al-hanisim-lachanukah (8 בדצמבר, נמסר לבעלים), mi-sheberach-lechayalei-tzahal, סליחות לעשרה בטבת (שלושת הנוסחים) (13 בדצמבר, נמסר לבעלים).
 
 git:
 - הודעות commit ותיאורי PR מסתיימים בשורות הייחוס של הסשן. בלי מזהי מודל.
@@ -178,3 +178,15 @@ git:
 - אשכול "פיטום הקטורת": חמישה דפים עם אותו שם. הדף הראשי הוא `/pitum-haketoret/` (עדות המזרח, עם PDF). השאר מקשרים אליו (`KET_MORE`).
 - כרטיס חנוכה (`tools/promo.js`) הוסר.
 - Search Console, שבוע 7 עד 13 בדצמבר: בנייד מקום 9.4, במחשב 67. ההופעות במחשב הן במקומות 50 עד 90 כמעט בלי קליקים. בדיקה של האתר במחשב לא מצאה בעיה טכנית. ההשערה: אלה שאילתות זנב שבהן האתר עוד רחוק, ולא בעיה של תצוגת המחשב.
+
+## עדכון 28 בדצמבר 2026
+
+- **קריאה בלי אינטרנט** (sw.js): כל דף קריאה שנפתח נשמר (עד 100 דפים), וגם הדף הראשון שמבקר חדש נוחת עליו נשמר כשה-worker לוקח שליטה.
+- **לוח דף הבית**: ט״ו בשבט בלי קישור. ברכת האילנות נדפסת בסידור תחת ”חודש ניסן”, ולכן אינה התפילה של היום הזה. כשיהיה דף לט״ו בשבט מוסיפים אותו ל-`HOLMAP` שב-`src/app.html`.
+- **סגולת רחל אמנו** (הדף הנפתח ביותר): שורת קפיצה בראש הדף (לתפילה, למעקב, לתזכורת) ותזכורת יומית ליומן.
+  - `functions/api/ics.js` מחזיר קובץ יומן עם אירוע חוזר אחד. בלי מסד נתונים ובלי שמירה של שום דבר. בדיקות: `tools/test-ics.mjs`.
+  - כפתור שני פותח את יומן Google עם אותו אירוע (קישור רגיל, שום דבר לא נטען מ-Google).
+  - אין תזכורת בשבת, ובבחירת ”ערב” גם לא בערב שישי. התזכורת מכסה רק את הימים שעוד לא סומנו במעקב.
+  - לחיצה על אחד הכפתורים נספרת בשורה `/cal/segulat-rachel-imenu/` בטבלת `views` (כמו הורדות PDF). כך רואים אם משתמשים בזה.
+  - להוסיף תזכורת לדף אחר עם מעקב 40 יום (למשל פרק שירה): מוסיפים רשומה ל-`KINDS` ב-`ics.js` ול-`CAL` ב-`views.js`.
+- **זמני היום בתיאור לגוגל**: התיאור של דפי זמני היום נכתב בזמן הבנייה, ולכן מתיישן עד הבנייה הבאה. הזמנים שבדף עצמו תמיד נכונים. פתרון אפשרי שלא אושר: בנייה יומית אוטומטית.

@@ -5,11 +5,13 @@
 // The PDF files on /pdf/ are counted the same way, one row per file: {p:"/pdf/birkat-hamazon/"} is a download of
 // /pdf/birkat-hamazon.pdf, and only a file that exists is counted.
 //   GET  /api/views?list=pdf             -> answers {rows:[{p,n}]} for all the PDF files, without counting
+// A reader who adds the daily reminder of a forty-day custom to a calendar is counted the same way: {p:"/cal/segulat-rachel-imenu/"}.
 // Needs the D1 binding `DB` (the same database as /api/yachad). Without it the answer is {n:0} and the page shows nothing.
 
 const PATH = /^\/[a-z0-9][a-z0-9\-\/]{0,90}\/$/;
 const SHARE = /^\/s\/pasuk-20\d\d-[01]\d-[0-3]\d\/$/;      // shares of the verse of the day, one counter per date; not a page
 const PDF = /^\/pdf\/([a-z0-9][a-z0-9-]{0,90})\/$/;              // downloads of /pdf/<file>.pdf
+const CAL = /^\/cal\/(segulat-rachel-imenu)\/$/;                 // "add the daily reminder to my calendar" on that page; not a page
 const BOT = /bot|crawl|spider|slurp|lighthouse|headlesschrome|preview|facebookexternalhit|whatsapp/i;
 const MAX_ROWS = 3000;            // the site has about 1,100 pages; a flood of made-up addresses stops here
 const H = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -44,7 +46,7 @@ export async function onRequest({ request, env }) {
           const c = await db.prepare("select count(*) as c from views").first();
           ok = (c ? c.c : 0) < MAX_ROWS;
           const pdf = p.match(PDF), real = pdf ? "/pdf/" + pdf[1] + ".pdf" : p;
-          if (ok && !SHARE.test(p) && env.ASSETS) { try { const r = await env.ASSETS.fetch(new URL(real, url.origin)); ok = r.status === 200; } catch (e) { ok = false; } }
+          if (ok && !SHARE.test(p) && !CAL.test(p) && env.ASSETS) { try { const r = await env.ASSETS.fetch(new URL(real, url.origin)); ok = r.status === 200; } catch (e) { ok = false; } }
         }
         if (ok) await db.prepare("insert into views (path, n) values (?1, 1) on conflict(path) do update set n = n + 1").bind(p).run();
       }

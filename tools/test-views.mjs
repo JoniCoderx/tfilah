@@ -28,6 +28,9 @@ await post("/perek-shira/");
 ok((await get("list=pdf")).rows.length === 2, "page counts are not in the PDF list");
 ok((await get("p=/perek-shira/")).n === 1, "page counts still work");
 ok(readFileSync(join(ROOT, "tefilot-lehadpasa", "index.html"), "utf8").includes('data-pdf'), "the downloads page counts its downloads");
+ok((await (await post("/cal/segulat-rachel-imenu/")).json()).n === 1, "adding the daily reminder to a calendar is counted");
+ok((await (await post("/cal/no-such-page/")).json()).n === 0, "a reminder of a page that has none is not counted");
+ok((await get("list=pdf")).rows.length === 2, "reminder counts are not in the PDF list");
 
 console.log(`${pass + fail} checks, ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

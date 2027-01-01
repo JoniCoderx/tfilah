@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://tfilah.com/</loc><lastmod>2026-12-28</lastmod><priority>1.0</priority></url>
+  <url><loc>https://tfilah.com/</loc><lastmod>2027-01-01</lastmod><priority>1.0</priority></url>
   <url><loc>https://tfilah.com/tehillim/1/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url><!--e8cb79b3909b-->
   <url><loc>https://tfilah.com/tehillim/2/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url><!--5c5409740408-->
   <url><loc>https://tfilah.com/tehillim/3/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url><!--334a1c0e0685-->
@@ -356,7 +356,7 @@
   <url><loc>https://tfilah.com/parashat-hateshuva/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url><!--166151fe6ed3-->
   <url><loc>https://tfilah.com/parashat-haman/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority><image:image><image:loc>https://tfilah.com/img/tefilot/parashat-haman.jpg?v=1</image:loc></image:image></url><!--2b2547eb1404-->
   <url><loc>https://tfilah.com/bakashot-leachar-hatefila/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url><!--dc32080a3bca-->
-  <url><loc>https://tfilah.com/perek-shira/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority><image:image><image:loc>https://tfilah.com/img/tefilot/perek-shira.jpg?v=1</image:loc></image:image></url><!--a38a5e0ded2d-->
+  <url><loc>https://tfilah.com/perek-shira/</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority><image:image><image:loc>https://tfilah.com/img/tefilot/perek-shira.jpg?v=1</image:loc></image:image></url><!--6f9e09df29b0-->
   <url><loc>https://tfilah.com/korbanot-mincha/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url><!--060c29269268-->
   <url><loc>https://tfilah.com/kria-letaanit-tzibur/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url><!--d9ab54f87de6-->
   <url><loc>https://tfilah.com/amida-mincha/sefard/</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url><!--6598e8b7c24f-->
@@ -1019,7 +1019,7 @@
   <url><loc>https://tfilah.com/tefila-ketzara/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url><!--d8a459159c18-->
   <url><loc>https://tfilah.com/tefila-lifnei-mivchan/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url><!--be7353a43428-->
   <url><loc>https://tfilah.com/segula-lemetziat-aveida/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority><image:image><image:loc>https://tfilah.com/img/tefilot/segula-lemetziat-aveida.jpg?v=1</image:loc></image:image></url><!--97b4fab3d758-->
-  <url><loc>https://tfilah.com/segulat-rachel-imenu/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority><image:image><image:loc>https://tfilah.com/img/tefilot/segulat-rachel-imenu.jpg?v=1</image:loc></image:image></url><!--f44057b77500-->
+  <url><loc>https://tfilah.com/segulat-rachel-imenu/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority><image:image><image:loc>https://tfilah.com/img/tefilot/segulat-rachel-imenu.jpg?v=1</image:loc></image:image></url><!--da8175a732ca-->
   <url><loc>https://tfilah.com/sefer/</loc><lastmod>2026-11-23</lastmod><priority>0.9</priority></url><!--ddae62386cac-->
   <url><loc>https://tfilah.com/tehillim-yachad/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://tfilah.com/icons/tehillim-yachad.png?v=2</image:loc></image:image></url><!--99a09db58a16-->
   <url><loc>https://tfilah.com/modaat-evel/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://tfilah.com/img/modaot/evel.png?v=1</image:loc></image:image></url><!--ce4ba7552108-->
@@ -1071,45 +1071,45 @@
   <url><loc>https://tfilah.com/zmanei-shabbat/miami/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url><!--c0bb53761b57-->
   <url><loc>https://tfilah.com/zmanei-shabbat/london/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url><!--d0ad2ba666f7-->
   <url><loc>https://tfilah.com/zmanei-shabbat/paris/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url><!--b48fa718b653-->
-  <url><loc>https://tfilah.com/zmanei-hayom/jerusalem/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--bc85c554b87f-->
-  <url><loc>https://tfilah.com/zmanei-hayom/tel-aviv/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--ba8f6b2d10a5-->
-  <url><loc>https://tfilah.com/zmanei-hayom/haifa/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--79d2e14f6a36-->
-  <url><loc>https://tfilah.com/zmanei-hayom/bnei-brak/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--77731d69ddfc-->
-  <url><loc>https://tfilah.com/zmanei-hayom/beer-sheva/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--5c9fc44adeac-->
-  <url><loc>https://tfilah.com/zmanei-hayom/ashdod/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--d9ac73e40efb-->
-  <url><loc>https://tfilah.com/zmanei-hayom/petah-tikva/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--9497339ffe2f-->
-  <url><loc>https://tfilah.com/zmanei-hayom/netanya/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--df3ac4f09315-->
-  <url><loc>https://tfilah.com/zmanei-hayom/rishon-lezion/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--b97fa7d7d906-->
-  <url><loc>https://tfilah.com/zmanei-hayom/holon/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--192968e23ca5-->
-  <url><loc>https://tfilah.com/zmanei-hayom/bat-yam/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--3537c0c1eba7-->
-  <url><loc>https://tfilah.com/zmanei-hayom/ramat-gan/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--2cab7d800269-->
-  <url><loc>https://tfilah.com/zmanei-hayom/ashkelon/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--352e32844cc6-->
-  <url><loc>https://tfilah.com/zmanei-hayom/rehovot/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--701d985f89cb-->
-  <url><loc>https://tfilah.com/zmanei-hayom/beit-shemesh/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--d455938065f5-->
-  <url><loc>https://tfilah.com/zmanei-hayom/modiin/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--cb690702eeab-->
-  <url><loc>https://tfilah.com/zmanei-hayom/modiin-illit/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--0d68a9bddb68-->
-  <url><loc>https://tfilah.com/zmanei-hayom/elad/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--2db1315f8cf9-->
-  <url><loc>https://tfilah.com/zmanei-hayom/herzliya/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--bbe921e6f4f2-->
-  <url><loc>https://tfilah.com/zmanei-hayom/kfar-saba/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--52f4f3e700db-->
-  <url><loc>https://tfilah.com/zmanei-hayom/raanana/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--eaa06448ccc6-->
-  <url><loc>https://tfilah.com/zmanei-hayom/hadera/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--f8bde3319763-->
-  <url><loc>https://tfilah.com/zmanei-hayom/lod/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--e6919efaac3c-->
-  <url><loc>https://tfilah.com/zmanei-hayom/ramla/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--dc69574fa083-->
-  <url><loc>https://tfilah.com/zmanei-hayom/tzfat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--e496da04ffd5-->
-  <url><loc>https://tfilah.com/zmanei-hayom/tiberias/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--d6d04facf540-->
-  <url><loc>https://tfilah.com/zmanei-hayom/afula/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--6fd0aaa1c3bf-->
-  <url><loc>https://tfilah.com/zmanei-hayom/nahariya/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--4a06f47398cf-->
-  <url><loc>https://tfilah.com/zmanei-hayom/kiryat-shmona/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--5f47c17d2548-->
-  <url><loc>https://tfilah.com/zmanei-hayom/eilat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--1b4bc71ca847-->
-  <url><loc>https://tfilah.com/zmanei-hayom/netivot/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--245e10650d0f-->
-  <url><loc>https://tfilah.com/zmanei-hayom/kiryat-gat/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--829db09bd5ce-->
-  <url><loc>https://tfilah.com/zmanei-hayom/beitar-illit/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--96fcf0c12929-->
-  <url><loc>https://tfilah.com/zmanei-hayom/new-york/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--42648942d48e-->
-  <url><loc>https://tfilah.com/zmanei-hayom/los-angeles/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--5f6a066b6227-->
-  <url><loc>https://tfilah.com/zmanei-hayom/miami/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--75b424d02a26-->
-  <url><loc>https://tfilah.com/zmanei-hayom/london/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--aab40fb9cdc3-->
-  <url><loc>https://tfilah.com/zmanei-hayom/paris/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url><!--cbe12a27e318-->
-  <url><loc>https://tfilah.com/zmanei-hayom/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url><!--43cf1c789da3-->
+  <url><loc>https://tfilah.com/zmanei-hayom/jerusalem/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--38b62e6d6fb6-->
+  <url><loc>https://tfilah.com/zmanei-hayom/tel-aviv/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--d3fe9d26726e-->
+  <url><loc>https://tfilah.com/zmanei-hayom/haifa/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--83beb63241eb-->
+  <url><loc>https://tfilah.com/zmanei-hayom/bnei-brak/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--12e647019110-->
+  <url><loc>https://tfilah.com/zmanei-hayom/beer-sheva/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--1f59f81e0068-->
+  <url><loc>https://tfilah.com/zmanei-hayom/ashdod/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--8e9faa6c9763-->
+  <url><loc>https://tfilah.com/zmanei-hayom/petah-tikva/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--6574c86ff71c-->
+  <url><loc>https://tfilah.com/zmanei-hayom/netanya/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--ddd242986636-->
+  <url><loc>https://tfilah.com/zmanei-hayom/rishon-lezion/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--39f69052c758-->
+  <url><loc>https://tfilah.com/zmanei-hayom/holon/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--0094a13fad2b-->
+  <url><loc>https://tfilah.com/zmanei-hayom/bat-yam/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--9212a3f5a0e0-->
+  <url><loc>https://tfilah.com/zmanei-hayom/ramat-gan/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--76c90a504b5a-->
+  <url><loc>https://tfilah.com/zmanei-hayom/ashkelon/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--1f6d8bde0cb1-->
+  <url><loc>https://tfilah.com/zmanei-hayom/rehovot/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--faba2934da49-->
+  <url><loc>https://tfilah.com/zmanei-hayom/beit-shemesh/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--3d9a8c79865c-->
+  <url><loc>https://tfilah.com/zmanei-hayom/modiin/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--235ca65be46f-->
+  <url><loc>https://tfilah.com/zmanei-hayom/modiin-illit/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--26af28f5ca3a-->
+  <url><loc>https://tfilah.com/zmanei-hayom/elad/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--7908e834e0e2-->
+  <url><loc>https://tfilah.com/zmanei-hayom/herzliya/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--4fbdfbc16699-->
+  <url><loc>https://tfilah.com/zmanei-hayom/kfar-saba/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--a516fcc00bfb-->
+  <url><loc>https://tfilah.com/zmanei-hayom/raanana/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--b0e4459cfa2c-->
+  <url><loc>https://tfilah.com/zmanei-hayom/hadera/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--3a9ad34f600f-->
+  <url><loc>https://tfilah.com/zmanei-hayom/lod/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--e33f9a815606-->
+  <url><loc>https://tfilah.com/zmanei-hayom/ramla/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--ef15a715920d-->
+  <url><loc>https://tfilah.com/zmanei-hayom/tzfat/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--ba951f766594-->
+  <url><loc>https://tfilah.com/zmanei-hayom/tiberias/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--63cfb36cf8f8-->
+  <url><loc>https://tfilah.com/zmanei-hayom/afula/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--e1ea182dff46-->
+  <url><loc>https://tfilah.com/zmanei-hayom/nahariya/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--bf3141dd98bf-->
+  <url><loc>https://tfilah.com/zmanei-hayom/kiryat-shmona/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--a9c23f2c77af-->
+  <url><loc>https://tfilah.com/zmanei-hayom/eilat/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--72b916aa0154-->
+  <url><loc>https://tfilah.com/zmanei-hayom/netivot/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--b59968f4d4fc-->
+  <url><loc>https://tfilah.com/zmanei-hayom/kiryat-gat/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--8c3627562d9c-->
+  <url><loc>https://tfilah.com/zmanei-hayom/beitar-illit/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--c228f2258cac-->
+  <url><loc>https://tfilah.com/zmanei-hayom/new-york/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--bf3d78a1a546-->
+  <url><loc>https://tfilah.com/zmanei-hayom/los-angeles/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--946a4cb8f21f-->
+  <url><loc>https://tfilah.com/zmanei-hayom/miami/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--db651e92ca4b-->
+  <url><loc>https://tfilah.com/zmanei-hayom/london/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--a3e83c58ade8-->
+  <url><loc>https://tfilah.com/zmanei-hayom/paris/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url><!--38880645d9ec-->
+  <url><loc>https://tfilah.com/zmanei-hayom/</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url><!--db36099a0853-->
   <url><loc>https://tfilah.com/zmanei-shabbat-leatar/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url><!--1d02b6f0e599-->
   <url><loc>https://tfilah.com/zmanei-shabbat/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url><!--679a80b08d36-->
   <url><loc>https://tfilah.com/chanukah/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority><image:image><image:loc>https://tfilah.com/img/tefilot/chanukah.jpg?v=1</image:loc></image:image></url><!--a4318fb49f56-->

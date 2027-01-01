@@ -5,13 +5,14 @@
 // The PDF files on /pdf/ are counted the same way, one row per file: {p:"/pdf/birkat-hamazon/"} is a download of
 // /pdf/birkat-hamazon.pdf, and only a file that exists is counted.
 //   GET  /api/views?list=pdf             -> answers {rows:[{p,n}]} for all the PDF files, without counting
-// A reader who adds the daily reminder of a forty-day custom to a calendar is counted the same way: {p:"/cal/segulat-rachel-imenu/"}.
+// A reader who adds the daily reminder of a forty-day custom to a calendar is counted the same way: {p:"/cal/segulat-rachel-imenu/"}
+// or {p:"/cal/perek-shira/"}.
 // Needs the D1 binding `DB` (the same database as /api/yachad). Without it the answer is {n:0} and the page shows nothing.
 
 const PATH = /^\/[a-z0-9][a-z0-9\-\/]{0,90}\/$/;
 const SHARE = /^\/s\/pasuk-20\d\d-[01]\d-[0-3]\d\/$/;      // shares of the verse of the day, one counter per date; not a page
 const PDF = /^\/pdf\/([a-z0-9][a-z0-9-]{0,90})\/$/;              // downloads of /pdf/<file>.pdf
-const CAL = /^\/cal\/(segulat-rachel-imenu)\/$/;                 // "add the daily reminder to my calendar" on that page; not a page
+const CAL = /^\/cal\/(segulat-rachel-imenu|perek-shira)\/$/;                 // "add the daily reminder to my calendar" on that page; not a page
 const BOT = /bot|crawl|spider|slurp|lighthouse|headlesschrome|preview|facebookexternalhit|whatsapp/i;
 const MAX_ROWS = 3000;            // the site has about 1,100 pages; a flood of made-up addresses stops here
 const H = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };

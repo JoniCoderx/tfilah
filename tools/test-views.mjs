@@ -29,6 +29,7 @@ ok((await get("list=pdf")).rows.length === 2, "page counts are not in the PDF li
 ok((await get("p=/perek-shira/")).n === 1, "page counts still work");
 ok(readFileSync(join(ROOT, "tefilot-lehadpasa", "index.html"), "utf8").includes('data-pdf'), "the downloads page counts its downloads");
 ok((await (await post("/cal/segulat-rachel-imenu/")).json()).n === 1, "adding the daily reminder to a calendar is counted");
+ok((await (await post("/cal/perek-shira/")).json()).n === 1, "the reminder of Perek Shira is counted on its own row");
 ok((await (await post("/cal/no-such-page/")).json()).n === 0, "a reminder of a page that has none is not counted");
 ok((await get("list=pdf")).rows.length === 2, "reminder counts are not in the PDF list");
 

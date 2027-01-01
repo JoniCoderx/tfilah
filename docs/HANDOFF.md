@@ -47,7 +47,7 @@
    - `python3 tools/seo-audit.py | tail -1`
    - `python3 tools/check-texts.py`
    - `node tools/test-brachot.mjs` (2706)
-   - `node --no-warnings tools/test-yachad.mjs` (72), `test-rate.mjs` (33), `test-contact.mjs` (29), `test-analytics.mjs` (48), `test-views.mjs` (11), `test-ics.mjs` (24)
+   - `node --no-warnings tools/test-yachad.mjs` (72), `test-rate.mjs` (33), `test-contact.mjs` (29), `test-analytics.mjs` (48), `test-views.mjs` (12), `test-ics.mjs` (27)
 6. מעלים את `VERSION` ב-`sw.js`.
 7. commit (לא מוסיפים `__pycache__`), push, PR, squash merge.
 8. מוודאים באתר החי: מחכים ש-`https://tfilah.com/sw.js` יציג את הגרסה החדשה, ואז בודקים את הדף או הקובץ שהשתנה.
@@ -188,5 +188,6 @@ git:
   - כפתור שני פותח את יומן Google עם אותו אירוע (קישור רגיל, שום דבר לא נטען מ-Google).
   - אין תזכורת בשבת, ובבחירת ”ערב” גם לא בערב שישי. התזכורת מכסה רק את הימים שעוד לא סומנו במעקב.
   - לחיצה על אחד הכפתורים נספרת בשורה `/cal/segulat-rachel-imenu/` בטבלת `views` (כמו הורדות PDF). כך רואים אם משתמשים בזה.
-  - להוסיף תזכורת לדף אחר עם מעקב 40 יום (למשל פרק שירה): מוסיפים רשומה ל-`KINDS` ב-`ics.js` ול-`CAL` ב-`views.js`.
+  - מ-1 בינואר 2027 אותה תזכורת גם בדף פרק שירה (`/perek-shira/`, נספרת ב-`/cal/perek-shira/`). שם ההסבר הוא ”גם השבת נכללת בארבעים הימים”, כמו שכתוב בדף עצמו.
+  - הרכיב משותף: `remind40()` ב-`tools/prerender.py`. להוסיף לדף נוסף עם מעקב 40 יום: `track40(..., remind=(...))`, רשומה ב-`KINDS` שב-`ics.js` ושם הדף ב-`CAL` שב-`views.js`.
 - **זמני היום בתיאור לגוגל**: התיאור של דפי זמני היום נכתב בזמן הבנייה, ולכן מתיישן עד הבנייה הבאה. הזמנים שבדף עצמו תמיד נכונים. פתרון אפשרי שלא אושר: בנייה יומית אוטומטית.

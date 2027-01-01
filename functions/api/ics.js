@@ -14,6 +14,12 @@ const KINDS = {
     text: "התפילה ומעקב הימים באתר תפילה:",
     url: "https://tfilah.com/segulat-rachel-imenu/?utm_source=cal",
   },
+  perek: {
+    file: "perek-shira-40.ics",
+    title: "פרק שירה: הקריאה היומית",
+    text: "פרק שירה ומעקב הימים באתר תפילה:",
+    url: "https://tfilah.com/perek-shira/?utm_source=cal",
+  },
 };
 const HOURS = new Set(["0800", "1300", "2000"]);
 const DAY = /^(20\d\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/;

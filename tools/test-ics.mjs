@@ -36,6 +36,11 @@ ok((await get("k=rachel&s=20270230&u=20270301&t=2000")).status === 400, "a day t
 ok((await get("k=rachel&s=20261228%0D%0AX:1&u=20270205&t=2000")).status === 400, "nothing can be injected into the file");
 ok((await get("k=rachel&s=20261228&u=20270205&t=2000", "POST")).status === 405, "only reading is allowed");
 ok(calendar("rachel", "20261228", "20261228", "0800") !== null, "a single last day is a valid span");
+const pk = (await (await get("k=perek&s=20261228&u=20270205&t=0800")).text()).replace(/\r\n /g, "");
+ok(pk.includes("SUMMARY:פרק שירה: הקריאה היומית") && pk.includes("https://tfilah.com/perek-shira/?utm_source=cal"), "Perek Shira has its own reminder, linking to its own page");
+ok(!pk.includes("רחל"), "the reminder of one custom does not mention the other");
+const perek = readFileSync(join(ROOT, "perek-shira", "index.html"), "utf8");
+ok(perek.includes('id="perek40ic"') && perek.includes("/api/ics?k=perek") && perek.includes("/cal/perek-shira/"), "the Perek Shira page offers the reminder and counts its use");
 const page = readFileSync(join(ROOT, "segulat-rachel-imenu", "index.html"), "utf8");
 ok(page.includes('id="r40ic"') && page.includes("/api/ics?k=rachel"), "the page of the custom offers the reminder");
 ok(page.includes('href="#tefila"') && page.includes('id="tefila"'), "the page has a link straight to the prayer");

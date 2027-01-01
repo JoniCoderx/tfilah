@@ -830,22 +830,73 @@ PEREK40_NOTE = ('<p class="note">יש נוהגים לומר פרק שירה אר
                 'המעקב כאן הוא עזר לזיכרון בלבד, ואין בו הבטחה לתוצאה.</p>')
 
 
-def track40(key, idle):
-    """(html, script) of a forty-day tracker; key names its saved state and its element ids"""
+REMIND_CSS = ('<style>.btn2{display:inline-flex;align-items:center;min-height:3rem;padding:.4rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}'
+              '.btn2[hidden]{display:none}.r40b{margin-block-start:1.4rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--surface,#fff);max-width:32rem}'
+              '.r40b h3{margin:0 0 .3rem;font-size:1.1rem}.r40b .note{margin:.3rem 0}.r40t{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0;border:0;padding:0}.r40t legend{padding:0;font-weight:700;margin-block-end:.4rem}'
+              '.r40t label{position:relative;display:inline-flex}.r40t input{position:absolute;inset:0;inline-size:100%;block-size:100%;margin:0;opacity:0;cursor:pointer}'
+              '.r40t span{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border:1px solid var(--line);border-radius:999px;font-weight:700}'
+              '.r40t input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.r40t input:focus-visible+span{outline:2px solid #0A5CA8;outline-offset:2px}'
+              '.r40a{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}@media print{.r40b{display:none!important}}</style>')
+
+
+def remind40(pfx, key, kind, path, title, text, sabbath):
+    """(html, script) of the daily calendar reminder that goes with a forty-day tracker.
+    pfx names the element ids, key the tracker's saved state, kind the entry in functions/api/ics.js (KINDS) and path the page.
+    sabbath ends the sentence that begins "בשבת" / "בערב שישי ובשבת": there is never a reminder on Shabbat, and none on Friday evening.
+    The script is a fragment: it runs inside the tracker's own closure, reads d (the marked days) and wraps paint(),
+    so the reminder always covers only the days that are left."""
+    q = lambda v: json.dumps(v, ensure_ascii=False)
+    html_ = (REMIND_CSS
+             + f'<section class="r40b" id="{pfx}b" aria-labelledby="tizkoret" hidden><h3 id="tizkoret">תזכורת יומית ביומן</h3>'
+             '<p class="note">בוחרים שעה ויומן, והטלפון מזכיר בכל יום עד סוף ארבעים הימים.</p>'
+             '<fieldset class="r40t"><legend>שעת התזכורת</legend>'
+             f'<label><input type="radio" name="{pfx}t" value="0800"><span>בוקר, 08:00</span></label>'
+             f'<label><input type="radio" name="{pfx}t" value="1300"><span>צהריים, 13:00</span></label>'
+             f'<label><input type="radio" name="{pfx}t" value="2000" checked><span>ערב, 20:00</span></label></fieldset>'
+             f'<div class="r40a"><a class="btn2" id="{pfx}ic" href="{path}#tizkoret" aria-label="הוספת התזכורת ליומן האייפון או המחשב">יומן האייפון או המחשב</a>'
+             f'<a class="btn2" id="{pfx}gc" href="{path}#tizkoret" target="_blank" rel="noopener" aria-label="הוספת התזכורת ליומן Google">יומן Google</a></div>'
+             f'<p class="note" id="{pfx}n" aria-live="polite"></p><p class="note">התזכורת נשמרת רק ביומן שלכם.</p></section>')
+    js = ("var bx=document.getElementById('" + pfx + "b'),ic=document.getElementById('" + pfx + "ic'),gc=document.getElementById('" + pfx + "gc'),nt=document.getElementById('" + pfx + "n'),TK='" + key + "t';"
+          "function p2(x){return(x<10?'0':'')+x}function ymd(x){return''+x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())}"
+          "function rem(){if(!bx||!ic||!gc)return;var left=40-d.length,c=bx.querySelector('input:checked'),t=c?c.value:'2000',h=+t.slice(0,2),eve=h>=17,now=new Date(),"
+          "s=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,0,0);if(s<=now)s.setDate(s.getDate()+1);"
+          "var u=new Date(s.getFullYear(),s.getMonth(),s.getDate()+left-1,23,59,59);"
+          "while(s.getDay()===6||(eve&&s.getDay()===5))s.setDate(s.getDate()+1);"
+          "var jl=document.getElementById('" + pfx + "j'),off=left<1||s>u;bx.hidden=off;if(jl)jl.hidden=off;if(off)return;"
+          "var e=new Date(s.getTime()+9e5),lc=function(x){return ymd(x)+'T'+p2(x.getHours())+p2(x.getMinutes())+'00'},"
+          "uz=u.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';"
+          "ic.href='/api/ics?k=" + kind + "&s='+ymd(s)+'&u='+ymd(u)+'&t='+t;"
+          "gc.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(" + q(title) + ")"
+          "+'&details='+encodeURIComponent(" + q(text + "\n" + SITE + path + "?utm_source=cal") + ")"
+          "+'&dates='+lc(s)+'/'+lc(e)+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+(eve?'SU,MO,TU,WE,TH':'SU,MO,TU,WE,TH,FR')+';UNTIL='+uz);"
+          "nt.textContent='התזכורת תגיע בכל יום עד '+u.getDate()+'.'+(u.getMonth()+1)+'.'+u.getFullYear()+'. '+(eve?'בערב שישי ובשבת':'בשבת')+" + q(sabbath) + "}"
+          "if(bx){try{var sv=localStorage.getItem(TK),si=sv&&bx.querySelector('input[value=\"'+sv+'\"]');if(si)si.checked=true}catch(e){}"
+          "bx.addEventListener('change',function(e){if(e.target&&e.target.name==='" + pfx + "t'){try{localStorage.setItem(TK,e.target.value)}catch(x){}rem()}});"
+          "bx.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;rem();"
+          "try{fetch('/api/views',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:'/cal" + path + "'}),keepalive:true})}catch(x){}},true)}"
+          "var _p=paint;paint=function(){_p();rem()};")
+    return html_, js
+
+
+def track40(key, idle, remind=None):
+    """(html, script) of a forty-day tracker; key names its saved state and its element ids.
+    remind = (kind, path, title, text, sabbath) adds the daily calendar reminder, see remind40()"""
+    rem_html, rem_js = remind40(key, key, *remind) if remind else ("", "")
     g, s, r = key + "g", key + "s", key + "r"
     html_ = ('<style>.r40g{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;max-width:26rem;margin:.8rem 0}@media(min-width:40rem){.r40g{grid-template-columns:repeat(8,1fr);max-width:32rem}}'
              '.r40g button{min-height:2.75rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface,#fff);color:inherit;font:inherit;font-weight:700;cursor:pointer}'
              '.r40g button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.r40x{margin-block-start:.3rem}</style>'
              f'<h2 class="sec" id="maakav">מעקב 40 יום</h2><p class="note" id="{s}" aria-live="polite">{esc(idle)}</p>'
              f'<div class="r40g" id="{g}" role="group" aria-label="ארבעים הימים">' + "".join(f'<button type="button" data-d="{i}" aria-pressed="false" aria-label="יום {i}">{i}</button>' for i in range(1, 41)) + '</div>'
-             f'<p><button type="button" class="btn2 r40x" id="{r}" hidden>התחלה מחדש</button></p><p class="note">הסימון נשמר רק במכשיר הזה.</p>')
+             f'<p><button type="button" class="btn2 r40x" id="{r}" hidden>התחלה מחדש</button></p><p class="note">הסימון נשמר רק במכשיר הזה.</p>'
+             + rem_html)
     js = ("(function(){var g=document.getElementById('" + g + "'),s=document.getElementById('" + s + "'),r=document.getElementById('" + r + "');if(!g)return;var K='" + key + "',d=[];"
           "try{d=JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(e){}if(!(d instanceof Array))d=[];"
           "function save(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}"
           "function paint(){var b=g.querySelectorAll('button'),n=0;for(var i=0;i<b.length;i++){var on=d.indexOf(i+1)>=0;if(on)n++;b[i].setAttribute('aria-pressed',on?'true':'false')}"
           "s.textContent=n===0?" + json.dumps(idle, ensure_ascii=False) + ":n>=40?'סומנו כל 40 הימים.':'סומנו '+n+' מתוך 40 ימים. נשארו '+(40-n)+'.';r.hidden=n===0}"
           "g.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var k=+b.getAttribute('data-d'),i=d.indexOf(k);if(i>=0)d.splice(i,1);else d.push(k);save();paint()});"
-          "r.addEventListener('click',function(){if(confirm('למחוק את כל הסימונים ולהתחיל מחדש?')){d=[];save();paint()}});paint()})();")
+          "r.addEventListener('click',function(){if(confirm('למחוק את כל הסימונים ולהתחיל מחדש?')){d=[];save();paint()}});" + rem_js + "paint()})();")
     return html_, js
 
 
@@ -1706,7 +1757,9 @@ for n, plist in by_nus.items():
             assert len(_pk) == 6, _pk
             before += ('<div class="related jr" style="margin-block-end:1rem">' + "".join(f'<a href="#perek-{i + 1}">{esc(h)}</a>' for i, h in enumerate(_pk))
                        + '<a href="#bakasha">בקשה לאחר פרק שירה</a><a href="#maakav">מעקב 40 יום</a></div>')
-            _t40, _t40js = track40("perek40", "מסמנים כל יום שבו קראתם את פרק שירה.")
+            _t40, _t40js = track40("perek40", "מסמנים כל יום שבו קראתם את פרק שירה.",
+                                       remind=("perek", "/perek-shira/", "פרק שירה: הקריאה היומית", "פרק שירה ומעקב הימים באתר תפילה:",
+                                               " אין תזכורת. גם השבת נכללת בארבעים הימים."))
             after = _t40 + PEREK40_NOTE + after
             after = chips("מהדורה נוספת", [("/sefer/perek/", "פרק שירה לפי פרקים, עם מקורות הפסוקים והבקשה שאחריו")]) + after
             # the request said after Perek Shira, from the book edition (data/books.json), with the place for a personal request marked
@@ -2250,6 +2303,8 @@ page("/segula-lemetziat-aveida/", f"אמר רבי בנימין הכל בחזקת
 # that it is a custom and not a ruling, and prints no composed prayer: the request is made in one's own words.
 # The only sacred text is the three verses about Rachel (Jeremiah 31:15-17, data/kotel.json), shown as verses, not as part of the custom.
 _R_SRC = [("https://www.tehillim-center.co.il/article/4954", "מוקד תהילים ארצי"), ("https://breslev.co.il/4873956/", "ברסלב ישראל")]
+_r40rem = remind40("r40", "rachel40", "rachel", "/segulat-rachel-imenu/", "סגולת רחל אמנו: נר, צדקה ותפילה", "התפילה ומעקב הימים באתר תפילה:",
+                   " אין תזכורת: את הנר של שבת מדליקים ביום שישי, לפני כניסת השבת.")
 R40_JS = ("(function(){var g=document.getElementById('r40g'),s=document.getElementById('r40s'),r=document.getElementById('r40r');if(!g)return;var K='rachel40',d=[];"
           "try{d=JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(e){}if(!(d instanceof Array))d=[];"
           "function save(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}"
@@ -2257,48 +2312,15 @@ R40_JS = ("(function(){var g=document.getElementById('r40g'),s=document.getEleme
           "s.textContent=n===0?'עוד לא סומן יום. מסמנים כל יום אחרי שהדליקו.':n>=40?'סומנו כל 40 הימים.':'סומנו '+n+' מתוך 40 ימים. נשארו '+(40-n)+'.';r.hidden=n===0}"
           "g.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var k=+b.getAttribute('data-d'),i=d.indexOf(k);if(i>=0)d.splice(i,1);else d.push(k);save();paint()});"
           "r.addEventListener('click',function(){if(confirm('למחוק את כל הסימונים ולהתחיל מחדש?')){d=[];save();paint()}});"
-          # the daily reminder: one repeating calendar event for the days that are left. Never on Shabbat, and not on Friday evening.
-          "var bx=document.getElementById('r40b'),ic=document.getElementById('r40ic'),gc=document.getElementById('r40gc'),nt=document.getElementById('r40n'),TK='rachel40t';"
-          "function p2(x){return(x<10?'0':'')+x}function ymd(x){return''+x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())}"
-          "function rem(){if(!bx||!ic||!gc)return;var left=40-d.length,c=bx.querySelector('input:checked'),t=c?c.value:'2000',h=+t.slice(0,2),eve=h>=17,now=new Date(),"
-          "s=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,0,0);if(s<=now)s.setDate(s.getDate()+1);"
-          "var u=new Date(s.getFullYear(),s.getMonth(),s.getDate()+left-1,23,59,59);"
-          "while(s.getDay()===6||(eve&&s.getDay()===5))s.setDate(s.getDate()+1);"
-          "var jl=document.getElementById('r40j'),off=left<1||s>u;bx.hidden=off;if(jl)jl.hidden=off;if(off)return;"
-          "var e=new Date(s.getTime()+9e5),lc=function(x){return ymd(x)+'T'+p2(x.getHours())+p2(x.getMinutes())+'00'},"
-          "uz=u.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';"
-          "ic.href='/api/ics?k=rachel&s='+ymd(s)+'&u='+ymd(u)+'&t='+t;"
-          "gc.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('סגולת רחל אמנו: נר, צדקה ותפילה')"
-          "+'&details='+encodeURIComponent('התפילה ומעקב הימים באתר תפילה:\\nhttps://tfilah.com/segulat-rachel-imenu/?utm_source=cal')"
-          "+'&dates='+lc(s)+'/'+lc(e)+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+(eve?'SU,MO,TU,WE,TH':'SU,MO,TU,WE,TH,FR')+';UNTIL='+uz);"
-          "nt.textContent='התזכורת תגיע בכל יום עד '+u.getDate()+'.'+(u.getMonth()+1)+'.'+u.getFullYear()+'. '+(eve?'בערב שישי ובשבת':'בשבת')+' אין תזכורת: את הנר של שבת מדליקים ביום שישי, לפני כניסת השבת.'}"
-          "if(bx){try{var sv=localStorage.getItem(TK),si=sv&&bx.querySelector('input[value=\"'+sv+'\"]');if(si)si.checked=true}catch(e){}"
-          "bx.addEventListener('change',function(e){if(e.target&&e.target.name==='r40t'){try{localStorage.setItem(TK,e.target.value)}catch(x){}rem()}});"
-          "bx.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;rem();"
-          "try{fetch('/api/views',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:'/cal/segulat-rachel-imenu/'}),keepalive:true})}catch(x){}},true)}"
-          "var _p=paint;paint=function(){_p();rem()};paint()})();")
+          + _r40rem[1] + "paint()})();")
 _r40 = ('<style>.r40g{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;max-width:26rem;margin:.8rem 0}@media(min-width:40rem){.r40g{grid-template-columns:repeat(8,1fr);max-width:32rem}}'
         '.r40g button{min-height:2.75rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface,#fff);color:inherit;font:inherit;font-weight:700;cursor:pointer}'
         '.r40g button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}#r40r{margin-block-start:.3rem}'
-        '.btn2{display:inline-flex;align-items:center;min-height:3rem;padding:.4rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}'
-        '.btn2[hidden],.jmp a[hidden]{display:none}.jmp{margin-block-end:1rem}.r40b{margin-block-start:1.4rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--surface,#fff);max-width:32rem}'
-        '.r40b h3{margin:0 0 .3rem;font-size:1.1rem}.r40b .note{margin:.3rem 0}.r40t{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0;border:0;padding:0}.r40t legend{padding:0;font-weight:700;margin-block-end:.4rem}'
-        '.r40t label{position:relative;display:inline-flex}.r40t input{position:absolute;inset:0;inline-size:100%;block-size:100%;margin:0;opacity:0;cursor:pointer}'
-        '.r40t span{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border:1px solid var(--line);border-radius:999px;font-weight:700}'
-        '.r40t input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.r40t input:focus-visible+span{outline:2px solid #0A5CA8;outline-offset:2px}'
-        '.r40a{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}@media print{.r40g,.r40b,.jmp,#r40r{display:none!important}}</style>'
+        '.jmp a[hidden]{display:none}.jmp{margin-block-end:1rem}@media print{.r40g,.jmp,#r40r{display:none!important}}</style>'
         '<h2 class="sec" id="maakav">מעקב 40 יום</h2><p class="note" id="r40s" aria-live="polite">מסמנים כל יום אחרי שהדליקו.</p>'
         '<div class="r40g" id="r40g" role="group" aria-label="ארבעים הימים">' + "".join(f'<button type="button" data-d="{i}" aria-pressed="false" aria-label="יום {i}">{i}</button>' for i in range(1, 41)) + '</div>'
         '<p><button type="button" class="btn2" id="r40r" hidden>התחלה מחדש</button></p><p class="note">הסימון נשמר רק במכשיר הזה.</p>'
-        '<section class="r40b" id="r40b" aria-labelledby="tizkoret" hidden><h3 id="tizkoret">תזכורת יומית ביומן</h3>'
-        '<p class="note">בוחרים שעה ויומן, והטלפון מזכיר בכל יום עד סוף ארבעים הימים.</p>'
-        '<fieldset class="r40t"><legend>שעת התזכורת</legend>'
-        '<label><input type="radio" name="r40t" value="0800"><span>בוקר, 08:00</span></label>'
-        '<label><input type="radio" name="r40t" value="1300"><span>צהריים, 13:00</span></label>'
-        '<label><input type="radio" name="r40t" value="2000" checked><span>ערב, 20:00</span></label></fieldset>'
-        '<div class="r40a"><a class="btn2" id="r40ic" href="/segulat-rachel-imenu/#tizkoret" aria-label="הוספת התזכורת ליומן האייפון או המחשב">יומן האייפון או המחשב</a>'
-        '<a class="btn2" id="r40gc" href="/segulat-rachel-imenu/#tizkoret" target="_blank" rel="noopener" aria-label="הוספת התזכורת ליומן Google">יומן Google</a></div>'
-        '<p class="note" id="r40n" aria-live="polite"></p><p class="note">התזכורת נשמרת רק ביומן שלכם.</p></section>')
+        + _r40rem[0])
 r_before = ('<nav class="related jmp" aria-label="בדף הזה"><a href="#tefila">לתפילה</a><a href="#maakav">למעקב 40 יום</a><a href="#tizkoret" id="r40j" hidden>לתזכורת יומית</a></nav>'
             '<div class="prose"><p>סגולת רחל אמנו היא מנהג שעובר מפה לאוזן: מדליקים נר לעילוי נשמתה של רחל אמנו 40 יום ברצף, נותנים צדקה ומתפללים על ישועה. '
             'זה מנהג ולא הלכה. יש תפילה קצרה שנוהגות לומר, והיא מופיעה כאן למטה, ואפשר גם לבקש במילים שלכם.</p>'

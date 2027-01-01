@@ -628,7 +628,7 @@ FOOT_JS = "document.addEventListener('click',function(e){var a=e.target.closest&
 FOOT_NAV = ('<details class="fmap"><summary>עוד דפים באתר</summary><nav aria-label="קישורי תחתית"><a href="/siddur/">סידור תפילה</a><a href="/tehillim/">ספר תהילים</a>'
             '<a href="/tehillim/#bakasha">תהילים לפי בקשה</a><a href="/tehillim/yomi/">תהילים יומי</a>'
             '<a href="/tehillim-yachad/">תהילים יחד</a><a href="/sefer/">ספרייה</a><a href="/kelim/">כלים אישיים</a>'
-            '<a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a><a href="/kotel/">תפילה בכותל</a><a href="/leiluy-nishmat/">תהילים לעילוי נשמה</a><a href="/modaat-evel/">מודעת אבל</a><a href="/modaat-azkara/">מודעת אזכרה</a><a href="/modaa-leilui-nishmat/">מודעה לעילוי נשמת</a><a href="/mi-sheberach-lechayalei-tzahal/">מי שברך לחיילי צה״ל</a><a href="/segulat-rachel-imenu/">סגולת רחל אמנו</a><a href="/segula-lemetziat-aveida/">תפילה למציאת אבידה</a><a href="/tefila-lehatzlacha/">תפילה להצלחה</a><a href="/tefila-ketzara/">תפילה קצרה בעת סכנה</a><a href="/tefila-lifnei-mivchan/">תפילה לפני מבחן</a><a href="/birkat-kala/">ברכת כלה</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/odot/">אודות ומקורות</a></nav><p class="dclose"><button type="button" data-dclose><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>סגירה</button></p></details>')
+            '<a href="/zmanei-hayom/">זמני היום</a><a href="/zmanei-shabbat/">זמני שבת</a><a href="/tu-bishvat/">ט״ו בשבט</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a><a href="/kotel/">תפילה בכותל</a><a href="/leiluy-nishmat/">תהילים לעילוי נשמה</a><a href="/modaat-evel/">מודעת אבל</a><a href="/modaat-azkara/">מודעת אזכרה</a><a href="/modaa-leilui-nishmat/">מודעה לעילוי נשמת</a><a href="/mi-sheberach-lechayalei-tzahal/">מי שברך לחיילי צה״ל</a><a href="/segulat-rachel-imenu/">סגולת רחל אמנו</a><a href="/segula-lemetziat-aveida/">תפילה למציאת אבידה</a><a href="/tefila-lehatzlacha/">תפילה להצלחה</a><a href="/tefila-ketzara/">תפילה קצרה בעת סכנה</a><a href="/tefila-lifnei-mivchan/">תפילה לפני מבחן</a><a href="/birkat-kala/">ברכת כלה</a><a href="/ma-mevarchim/">מה מברכים על</a><a href="/odot/">אודות ומקורות</a></nav><p class="dclose"><button type="button" data-dclose><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>סגירה</button></p></details>')
 FONT_HEAD = '<link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-900.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-700.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/assistant-hebrew-600.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/heebo-hebrew-700.woff2" crossorigin><style>@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/heebo-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/heebo-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/heebo-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/heebo-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Heebo";font-style:normal;font-weight:900;font-display:optional;src:url(/fonts/heebo-hebrew-900.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo";font-style:normal;font-weight:900;font-display:optional;src:url(/fonts/heebo-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/assistant-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/assistant-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/assistant-hebrew-600.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/assistant-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/assistant-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/assistant-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>'
 
 WEBSITE = {"@type": "WebSite", "name": BRAND, "url": SITE + "/"}
@@ -933,7 +933,7 @@ by_nus = {n: [p for p in I["prayers"] if p["n"] == n and TEXTS[n].get(p["id"])] 
 # The name alone is the address (tfilah.com/perek-shira/). When the same prayer exists in more than one nusach,
 # the first in the order Edot HaMizrach, Sefard, Ashkenaz has the plain address and the others add their nusach
 # after the name (tfilah.com/tefilat-haderech/ashkenaz/).
-_RESERVED = {"n", "modaat-evel", "modaat-azkara", "modaa-leilui-nishmat", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "tefila-lehatzlacha", "tefila-ketzara", "tefila-lifnei-mivchan", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "zmanei-shabbat-leatar", "embed", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
+_RESERVED = {"n", "tu-bishvat", "modaat-evel", "modaat-azkara", "modaa-leilui-nishmat", "siddur", "birkat-kala", "segulat-rachel-imenu", "segula-lemetziat-aveida", "tefila-lehatzlacha", "tefila-ketzara", "tefila-lifnei-mivchan", "kaddish", "shem", "leiluy-nishmat", "kotel", "tefila", "tehillim", "sefer", "kelim", "odot", "chanukah", "tisha-beav", "zmanei-hayom", "zmanei-shabbat", "zmanei-shabbat-leatar", "embed", "tehillim-yachad", "pratiyut", "tnaim", "negishut", "stickers", "pdf", "tefilot-lehadpasa", "parasha", "ma-mevarchim", "y", "api", "data", "icons",
              "brand", "fonts", "src", "tools", "functions", "mizrach", "sefard", "ashkenaz", "index", "sitemap", "robots", "config", "shim", "sw", "404"}
 TRANSLIT = json.load(open(os.path.join(ROOT, "tools", "translit.json"), encoding="utf-8"))
 _SLUG_CTX = [("שבת", "shabbat"), ("ראש חודש", "rosh-chodesh"), ("רגלים", "regalim"), ("קבלת שבת", "kabbalat"), ("שחרית", "shacharit"), ("מנחה", "mincha"),
@@ -1152,6 +1152,8 @@ KET_WHEN = ('<h2 class="sec" id="matai">מתי אומרים פיטום הקטו�
 assert all(PURL[i] == h for i, h in zip(("mizrach-12", "ashkenaz-100", "ashkenaz-323", "mizrach-91", "mizrach-70", "ashkenaz-19", "ashkenaz-236"), [h for h, _ in KET_MORE]))
 for _t, _d in PAGE_SEO.values():
     assert 120 <= len(_d) <= 160 and len(_t) <= 62, (len(_t), len(_d), _t)
+# the pages that link to /tu-bishvat/: the blessings on fruit, and Birkat HaIlanot (which people look for on that day, though the siddur prints it for Nisan)
+TU_IDS = {"sefard-65", "sefard-69", "mizrach-54", "sefard-64", "ashkenaz-433", "mizrach-105", "sefard-78"}
 FAST_MORE = [("/asara-betevet/", "נוסח אשכנז"), ("/selichot-laasara-betevet/", "עדות המזרח"), ("/selichot-laasara-betevet/sefard/", "נוסח ספרד")]
 for _t, _d in FAST_SEO.values():
     assert 120 <= len(_d) <= 160, (len(_d), _d)
@@ -1724,6 +1726,8 @@ for n, plist in by_nus.items():
             _tt = f"{_tt} | {BRAND}"
             before += f'<p class="note">{esc(FAST_DATE)}</p>'
             after = chips("סליחות לעשרה בטבת בנוסחים נוספים", [(h, t) for h, t in FAST_MORE if h != me]) + after
+        if p["id"] in TU_IDS:
+            after = chips("ט״ו בשבט", [("/tu-bishvat/", "ט״ו בשבט: ברכות על הפירות בשלושה נוסחים")]) + after
         _open = []
         for x in shown[:8]:
             if re.fullmatch(r"\s*<big>.*?</big>\s*", x, re.S):
@@ -2854,6 +2858,119 @@ page("/tisha-beav/", f"תשעה באב: מגילת איכה, נחם וקריאת
      "תשעה באב באתר תפילה: מגילת איכה בניקוד מלא, תפילת נחם בתוך העמידה בשלושת הנוסחים וקריאת התורה לתענית ציבור, לפי סדר היום ובאותיות נוחות לקריאה.",
      "תשעה באב", [("תשעה באב", "/tisha-beav/")], after=tb, hub=True, prio="0.7", lead="מגילת איכה, תפילת נחם וקריאת התורה ליום הצום.",
      ld=[{"@type": "CollectionPage", "name": "תשעה באב", "url": SITE + "/tisha-beav/", "inLanguage": "he", "isPartOf": WEBSITE}])
+
+# ---------- Tu BiShvat: the blessings on fruit in the three nusachim, and what the sources say about the day ----------
+# Every blessing is the siddur's own text (data/<nusach>.json), taken segment by segment and never edited. The "על העץ" blessing is the
+# siddur's "מעין שלוש" with only the fruit option shown: the options for grain and for wine are left out, everything else stays as printed.
+# The quotations about the day are in data/tu-bishvat.json, exactly as Sefaria's API returned them. The rulings on each fruit come from the
+# "מה מברכים" tool (tools/brachot/out.json) with its named sources. No sentence here adds a ruling.
+# The date changes every year: update TU_DATE and TU_YEAR (5788: Shabbat, 12 February 2028).
+TU_YEAR = "תשפ״ז"
+TU_DATE = "ט״ו בשבט תשפ״ז חל בשבת, 23 בינואר 2027, ומתחיל ביום שישי בערב."
+TUB = json.load(open(os.path.join(DATA, "tu-bishvat.json"), encoding="utf-8"))["items"]
+_BR = json.load(open(os.path.join(ROOT, "tools", "brachot", "out.json"), encoding="utf-8"))
+
+
+def _tu_seg(n, pid, k, must):
+    """one segment of a siddur text, checked (without nikud) to be the one meant"""
+    s = TEXTS[n][pid][k]
+    assert must in NIK.sub("", TAG.sub("", s)), (pid, k, must, s[:80])
+    return f"<p>{clean(s)}</p>"
+
+
+_TU_PARTS = [  # (nusach, [(heading, [(prayer id, segment, a word that must be in it)])])
+    ("mizrach", [("לפני האכילה", [("mizrach-55", 5, "על פירות העץ מברך"), ("mizrach-55", 6, "בורא פרי העץ")]),
+                 ("על פרי חדש: שהחיינו", [("mizrach-55", 20, "והגיענו לזמן הזה")]),
+                 ("אחרי פירות משבעת המינים: על העץ", [("mizrach-54", 1, "ברוך אתה"), ("mizrach-54", 4, "על העץ ועל פרי העץ"), ("mizrach-54", 5, "ועל תנובת השדה"),
+                                                       ("mizrach-54", 6, "בשבת"), ("mizrach-54", 7, "בראש"), ("mizrach-54", 8, "בראש"), ("mizrach-54", 9, "בפסח"), ("mizrach-54", 10, "בשבועות"),
+                                                       ("mizrach-54", 11, "בסוכות"), ("mizrach-54", 12, "בשמיני עצרת"), ("mizrach-54", 13, "כי אתה טוב ומטיב לכל"),
+                                                       ("mizrach-54", 16, "ועל הפרות"), ("mizrach-54", 17, "על הארץ ועל"), ("mizrach-54", 20, "הפרות")]),
+                 ("אחרי שאר פירות העץ: בורא נפשות", [("mizrach-55", 11, "לאחר האכילה"), ("mizrach-55", 12, "ברוך חי העולמים")])]),
+    ("sefard", [("לפני האכילה", [("sefard-65", 1, "על כל פרי העץ מברך"), ("sefard-65", 2, "בורא פרי העץ")]),
+                ("על פרי חדש: שהחיינו", [("sefard-69", 1, "האוכל פרי חדש"), ("sefard-69", 2, "והגיענו לזמן הזה")]),
+                ("אחרי פירות משבעת המינים: על העץ", [("sefard-64", 2, "ברוך אתה"), ("sefard-64", 4, "על העץ ועל פרי העץ"), ("sefard-64", 7, "ועל תנובת השדה"), ("sefard-64", 8, "בשבת"),
+                                                      ("sefard-64", 9, 'בר"ח'), ("sefard-64", 10, 'בר"ה'), ("sefard-64", 11, 'ביו"ט'), ("sefard-64", 12, "טוב ומטיב לכל"),
+                                                      ("sefard-64", 14, "על הארץ ועל הפרות")]),
+                ("אחרי שאר פירות העץ: בורא נפשות", [("sefard-68", 1, "על פירות האילן חוץ מז' מינים"), ("sefard-68", 2, "ברוך חי העולמים")])]),
+    ("ashkenaz", [("לפני האכילה", [("ashkenaz-432", 4, "בורא פרי העץ")]),
+                  ("על פרי חדש: שהחיינו", [("ashkenaz-422", 6, "ברוך אתה"), ("ashkenaz-422", 7, "והגיענו לזמן הזה")]),
+                  ("אחרי פירות משבעת המינים: על העץ", [("ashkenaz-433", 0, "ברוך אתה"), ("ashkenaz-433", 3, "על העץ ועל פרי העץ"), ("ashkenaz-433", 4, "ועל תנובת השדה"),
+                                                        ("ashkenaz-433", 7, "ועל פרותיה"), ("ashkenaz-433", 8, "על הארץ"), ("ashkenaz-433", 11, "ועל פרותיה")]),
+                  ("אחרי שאר פירות העץ: בורא נפשות", [("ashkenaz-434", 0, "על פירות האילן חוץ מז' מינים"), ("ashkenaz-434", 1, "אחרי האכילה אומר"), ("ashkenaz-434", 2, "חי העולמים")])]),
+]
+assert "ורצה והחליצנו ביום השבת הזה" in NIK.sub("", TEXTS["ashkenaz"]["ashkenaz-433"][4])     # the Shabbat addition is inside this segment
+tu_text = ""
+for _n, _secs in _TU_PARTS:
+    tu_text += f'<h2 id="{_n}">נוסח {esc(NUS[_n])}</h2>'
+    for _h, _segs in _secs:
+        tu_text += f"<h3>{esc(_h)}</h3>" + "".join(_tu_seg(_n, *_x) for _x in _segs)
+# in the Ashkenaz siddur on the site the blessing appears with the Chanukah blessings; the wording of the blessing is the same
+assert PURL["ashkenaz-422"] == "/chanukah/ashkenaz/" or PURL["ashkenaz-422"].startswith("/"), PURL["ashkenaz-422"]
+
+_tu_food = {f["id"]: f for f in _BR["foods"]}
+_tu_seven = [f for f in _BR["foods"] if f.get("before") == "etz" and f.get("after") == "haetz" and f.get("status") == "ok"]
+_tu_rest = [f for f in _BR["foods"] if f.get("before") == "etz" and f.get("after") == "nefashot" and f.get("status") == "ok"]
+assert [f["id"] for f in _tu_seven] == ["anavim", "tzimukim", "zeitim", "tmarim", "teena", "rimon"], [f["id"] for f in _tu_seven]
+assert all("משבעת המינים" in f.get("note", "") and f.get("after_cond") == "כשאכלו כזית." for f in _tu_seven) and len(_tu_rest) >= 10
+assert all(os.path.isdir(os.path.join(ROOT, "ma-mevarchim", f["id"])) for f in _tu_seven + _tu_rest)
+_tu_mix = _tu_food["perot-yeveshim"]["ops"]
+assert _tu_mix[0]["who"] == "אתר דין; פניני הלכה" and "סדר הקדימה" in _tu_mix[0]["text"] and _tu_mix[1]["who"].startswith("פניני הלכה") and "בורא נפשות על השאר" in _tu_mix[1]["text"]
+_tu_new = re.search(r"וכן מברכים 'שהחיינו' על פרי המתחדש משנה לשנה.*?מאחר שאין היכר בין חדשים לישנים", TEXTS["mizrach"]["mizrach-55"][19])
+_tu_new2 = "המנהג הוא לברך באכילת פרי חדש ברכת הפרי ואחר כך שהחיינו"
+assert _tu_new and _tu_new2 in TEXTS["mizrach"]["mizrach-55"][19] and "בא\"ח ראה" in TEXTS["mizrach"]["mizrach-55"][19]
+_tu_sef_new = plain(TEXTS["sefard"]["sefard-69"][1]).rstrip(":")
+assert _tu_sef_new == "הלובש מלבוש חדש וכן האוכל פרי חדש הגדל בזמן קבוע בשנה ומתחדש משנה לשנה מברך", _tu_sef_new
+_tu_names = lambda fs: ", ".join(f["name"] for f in fs)
+tu_before = ('<style>@media print{#text h2~h2{break-before:page}}</style>'      # on paper every nusach starts a new page
+             f'<p class="note">{esc(TU_DATE)}</p>'
+             '<div class="related jr" style="margin-block-end:1rem">' + "".join(f'<a href="#{n}">נוסח {esc(NUS[n])}</a>' for n, _ in _TU_PARTS) + "</div>"
+             '<div class="prose"><p>בט״ו בשבט רבים אוכלים מפירות האילן. ריכזנו כאן את הברכות שאומרים על הפירות, בשלושת הנוסחים: הברכה שלפני האכילה, ”שהחיינו” על פרי חדש, והברכה שאחרי האכילה.</p>'
+             '<p>מי שאינו משתמש בטלפון בשבת יכול להדפיס את הדף לפני כניסת השבת.</p>'
+             '<h2 class="sec" id="ma-mevarchim">מה מברכים על הפירות</h2><ul>'
+             f'<li><b>פירות משבעת המינים</b> ({esc(_tu_names(_tu_seven))}): לפני האכילה ”בורא פרי העץ”, ואחריה ”על העץ”.</li>'
+             f'<li><b>שאר פירות העץ</b>, למשל {esc(_tu_names(_tu_rest[:3]))}, {esc(_tu_food["shkedim"]["name"])} ו{esc(_tu_food["egozim"]["name"])}: לפני האכילה ”בורא פרי העץ”, ואחריה ”בורא נפשות”.</li>'
+             '<li>את הברכה שאחרי האכילה אומרים כשאכלו כזית.</li></ul>'
+             '<h2 class="sec" id="seder">כשיש על השולחן כמה פירות</h2>'
+             f'<p>{esc(_tu_mix[0]["text"])} <small>({esc(_tu_mix[0]["who"])})</small></p>'
+             f'<p>הברכה האחרונה: {esc(_tu_mix[1]["text"])} <small>(פניני הלכה)</small></p>'
+             '<p><a href="/ma-mevarchim/perot-yeveshim/">המקורות המלאים, בדף ”פירות יבשים מעורבים”</a>.</p>'
+             '<h2 class="sec" id="shehecheyanu">מתי מברכים שהחיינו על פרי</h2>'
+             f'<p>בסידור נוסח ספרד שבאתר כתוב: ”{esc(_tu_sef_new)}”.</p>'
+             f'<p>בסידור עדות המזרח שבאתר, על פי בן איש חי: ”{esc(plain(re.sub(r"<small>.*?</small>", "", _tu_new.group(0))))}. {esc(_tu_new2)}”.</p></div>')
+_tu_m = TUB["mishnah"]["text"].strip()
+_tu_sa = ",".join(TUB["sa"]["text"].split(",")[:2]).strip()      # the opening of the paragraph, up to the second comma
+_tu_ma = TAG.sub("", TUB["ma"]["text"]).strip().rstrip(":").strip()
+assert NIK.sub("", _tu_sa) == 'נהגו שלא לפל על פניהם בט"ו באב, ולא בט"ו בשבט', _tu_sa
+assert NIK.sub("", _tu_m).endswith("בית הלל אומרים, בחמשה עשר בו:") and "באחד בשבט, ראש השנה לאילן" in NIK.sub("", _tu_m) and _tu_ma.startswith('בט"ו בשבט. ראש השנה לאילנות. ונוהגין האשכנזים להרבות במיני פירות של אילנות'), (_tu_m[-30:], _tu_ma)
+assert NIK.sub("", TUB["verse"]["text"]) == "ארץ חטה ושערה וגפן ותאנה ורמון ארץזית שמן ודבש" and TUB["verse"]["license"] == "Public Domain" and TUB["ma"]["license"] == "Public Domain"
+assert "חודש ניסן" in TEXTS["mizrach"]["mizrach-105"][0] + TEXTS["mizrach"]["mizrach-105"][1] and "בימי ניסן" in TEXTS["sefard"]["sefard-78"][1]
+tu_after = (chips("מה מברכים על פירות משבעת המינים", [(f"/ma-mevarchim/{f['id']}/", f["name"]) for f in _tu_seven], hid="perot")
+            + chips("מה מברכים על שאר פירות העץ", [(f"/ma-mevarchim/{f['id']}/", f["name"]) for f in _tu_rest] + [("/ma-mevarchim/perot-yeveshim/", "פירות יבשים מעורבים"), ("/ma-mevarchim/", "חיפוש מאכל אחר")])
+            + '<div class="prose"><h2 class="sec" id="ma-ze">מה זה ט״ו בשבט</h2>'
+            '<p>ט״ו בשבט נזכר במשנה הראשונה של מסכת ראש השנה, כראש השנה לאילן:</p>'
+            f'<blockquote><p>{clean(_tu_m)}</p></blockquote>'
+            f'<p>המגן אברהם כותב על היום הזה: ”{esc(_tu_ma)}” <small>(מגן אברהם, אורח חיים קלא, טז)</small>.</p>'
+            f'<p>בשולחן ערוך כתוב שאין נופלים על פניהם, כלומר אין אומרים תחנון, בט״ו בשבט: ”{clean(_tu_sa)}” <small>(אורח חיים קלא, ו)</small>.</p>'
+            '<h2 class="sec" id="shivat-haminim">הפסוק על שבעת המינים</h2>'
+            f'<p class="text" style="font-size:1.25em">{clean(TUB["verse"]["text"])} <small>(דברים ח, ח)</small></p>'
+            '<h2 class="sec" id="ilanot">ברכת האילנות</h2>'
+            '<p>ברכת האילנות מודפסת בסידורים שבאתר בחודש ניסן, ולא בט״ו בשבט: '
+            f'<a href="{PURL["mizrach-105"]}">סדר ברכת האילנות, עדות המזרח</a> · <a href="{PURL["sefard-78"]}">ברכת האילנות, נוסח ספרד</a>.</p>'
+            '<h2 class="sec">מקורות</h2><ul>'
+            '<li>נוסחי הברכות: הסידורים שבאתר, קטע אחר קטע. ב”על העץ” מוצגת רק האפשרות של פירות מתוך ברכת ”מעין שלוש”, וכל השאר כפי שנדפס.</li>'
+            '<li>בסידור נוסח אשכנז שבאתר ברכת ”שהחיינו” מודפסת עם ברכות חנוכה, ומשם נלקח הנוסח.</li>'
+            '<li>מה מברכים על כל פרי: כלי ”מה מברכים”, עם המקור לכל מאכל.</li>'
+            '<li>המשנה והשולחן ערוך: מהדורת תורת אמת, דרך ספריא. המגן אברהם: ספריא (נחלת הכלל). הפסוק: ”תנ״ך עם ניקוד” (נחלת הכלל).</li></ul>'
+            '<p><small>הדף מרכז נוסחים ומקורות כתובים ואינו פסק הלכה. בכל ספק שואלים רב.</small></p></div>'
+            + chips("הברכות המלאות, כל אחת בעמוד משלה", [(PURL["sefard-65"], "בורא פרי העץ"), (PURL["sefard-69"], "ברכת שהחיינו"), (PURL["mizrach-54"], "מעין שלוש · עדות המזרח"),
+                                                          (PURL["sefard-64"], "מעין שלוש · נוסח ספרד"), (PURL["ashkenaz-433"], "מעין שלוש · נוסח אשכנז"), (PURL["sefard-68"], "בורא נפשות"),
+                                                          (PURL["mizrach-55"], "ברכות הנהנין")])
+            + chips("עוד באתר", [("/ma-mevarchim/", "מה מברכים על"), ("/zmanei-shabbat/", "זמני כניסת ויציאת שבת"), ("/birkat-hamazon/", "ברכת המזון"), ("/tefilot-lehadpasa/", "תפילות להדפסה")]))
+page("/tu-bishvat/", f"ט״ו בשבט: ברכות על הפירות, שהחיינו ו”על העץ” בניקוד | {BRAND}",
+     f"ברכות ט״ו בשבט {TU_YEAR} בניקוד מלא ובשלושה נוסחים: בורא פרי העץ, שהחיינו על פרי חדש, ”על העץ” ובורא נפשות. סדר הברכות על הפירות, המקורות ליום ודף להדפסה.",
+     "ט״ו בשבט: ברכות על הפירות", [("ט״ו בשבט", "/tu-bishvat/")], text=tu_text, before=tu_before, after=tu_after, prio="0.8",
+     lead="בורא פרי העץ, שהחיינו, ”על העץ” ובורא נפשות, בשלושה נוסחים.",
+     ld=[{"@type": "Article", "headline": "ט״ו בשבט: ברכות על הפירות", "inLanguage": "he", "url": SITE + "/tu-bishvat/"}])
 
 
 # ---------- The bride's prayer for her wedding day. The wording is the Wikisource page (data/kala.json, CC BY-SA 4.0), laid out, never edited. ----------

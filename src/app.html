@@ -2078,7 +2078,7 @@ function viewSiddur(){setNav('siddur');const gs=groups[nus];
     <div class="daily">${daily}${shab.length?`<button class="d4 lift" type="button" id="shabt" aria-expanded="false" aria-controls="shabp"><small>קבלת שבת ותפילות היום</small><b>סידור שבת</b></button>`:''}</div>
     ${shab.length?`<nav class="chiprow" id="shabp" aria-label="סידור שבת" hidden>${shab.map(([t,p])=>`<a href="#p-${p.id}">${t}</a>`).join('')}</nav>`:''}
     ${common?`<h2 class="ksub">תפילות וברכות נפוצות</h2><nav class="chiprow" aria-label="תפילות וברכות נפוצות">${common}</nav>`:''}
-    <h2 class="ksub">מועדים וצומות</h2><nav class="chiprow" aria-label="מועדים וצומות"><a href="${{mizrach:'/selichot-laasara-betevet/',sefard:'/selichot-laasara-betevet/sefard/',ashkenaz:'/asara-betevet/'}[nus]||'/selichot-laasara-betevet/'}">עשרה בטבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a></nav>
+    <h2 class="ksub">מועדים וצומות</h2><nav class="chiprow" aria-label="מועדים וצומות"><a href="/tu-bishvat/">ט״ו בשבט</a><a href="${{mizrach:'/selichot-laasara-betevet/',sefard:'/selichot-laasara-betevet/sefard/',ashkenaz:'/asara-betevet/'}[nus]||'/selichot-laasara-betevet/'}">עשרה בטבת</a><a href="/chanukah/">חנוכה</a><a href="/tisha-beav/">תשעה באב</a></nav>
     <h2 class="ksub">כל הסידור</h2>${body}${footer()}`;
   $('#snus').onchange=e=>setNus(e.target.value);
   const sb=$('#shabt');if(sb)sb.onclick=()=>{const p=$('#shabp'),o=p.hidden;p.hidden=!o;sb.setAttribute('aria-expanded',o)};
@@ -3014,8 +3014,8 @@ const HOLMAP=[[/חנוכה/,'p:נרות חנוכה|^סדר ההדלקה','סדר
   /* a fast day leads to the selichot of that fast in the reader's own nusach (f: = this nusach only, or no link); the book of selichot said before Rosh Hashana is for those days alone */
   [/עשרה בטבת/,'f:^(סליחות ל)?עשרה בטבת$','סליחות לעשרה בטבת'],[/תמוז/,'f:^(סליחות לי.?ז בתמוז|סליחות לשבעה עשר בתמוז|שבעה עשר בתמוז)$','סליחות לי״ז בתמוז'],[/גדליה/,'f:^(סליחות ל)?צום גדליה$','סליחות לצום גדליה'],
   [/ראש השנה|כיפור/,'b:selichot','סליחות']];
-/* ט״ו בשבט has no link: the siddur prints ברכת האילנות under "חודש ניסן", so it is not the prayer of that day */
-function holLink(name){if(/חנוכה/.test(name))return '<a class="hlink" href="/chanukah/">סדר ההדלקה ←</a>';if(/תשעה באב/.test(name))return '<a class="hlink" href="/tisha-beav/">תשעה באב ←</a>';for(const[re,ref,label]of HOLMAP)if(re.test(name)){if(ref.startsWith('f:')){const rx=new RegExp(ref.slice(2)),q=INDEX.prayers.find(p=>p.n===nus&&rx.test(norm(p.t)));return q?`<a class="hlink" href="#p-${q.id}">${label} ←</a>`:''}const r=libRes(ref);if(r)return `<a class="hlink" href="${r.href}">${label} ←</a>`}return''}
+/* ט״ו בשבט links to /tu-bishvat/ in holLink(). Not to ברכת האילנות: the siddur prints it under "חודש ניסן" */
+function holLink(name){if(/חנוכה/.test(name))return '<a class="hlink" href="/chanukah/">סדר ההדלקה ←</a>';if(/תשעה באב/.test(name))return '<a class="hlink" href="/tisha-beav/">תשעה באב ←</a>';if(/ט״ו בשבט|ט"ו בשבט/.test(name))return '<a class="hlink" href="/tu-bishvat/">ברכות הפירות ←</a>';for(const[re,ref,label]of HOLMAP)if(re.test(name)){if(ref.startsWith('f:')){const rx=new RegExp(ref.slice(2)),q=INDEX.prayers.find(p=>p.n===nus&&rx.test(norm(p.t)));return q?`<a class="hlink" href="#p-${q.id}">${label} ←</a>`:''}const r=libRes(ref);if(r)return `<a class="hlink" href="${r.href}">${label} ←</a>`}return''}
 
 /* ---------- quick search (command palette) ---------- */
 /* The site's own pages and tools, so a search for what they do finds them ("מה מברכים", "זמני שבת", "הדפסה", "מבחן").

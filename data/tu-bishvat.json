@@ -1,0 +1,33 @@
+{
+ "_about": "Sources of the Tu BiShvat page, copied from Sefaria's API (api/v3/texts) on 2027-01-01. The text fields are exactly as the API returned them; nothing is typed by hand. The page lays them out and never edits them.",
+ "items": {
+  "mishnah": {
+   "ref": "Mishnah Rosh Hashanah 1:1",
+   "versionTitle": "Torat Emet 357",
+   "license": "CC-BY-NC",
+   "versionSource": "http://www.toratemetfreeware.com/index.html?downloads",
+   "text": "אַרְבָּעָה רָאשֵׁי שָׁנִים הֵם. בְּאֶחָד בְּנִיסָן רֹאשׁ הַשָּׁנָה לַמְּלָכִים וְלָרְגָלִים. בְּאֶחָד בֶּאֱלוּל רֹאשׁ הַשָּׁנָה לְמַעְשַׂר בְּהֵמָה. רַבִּי אֶלְעָזָר וְרַבִּי שִׁמְעוֹן אוֹמְרִים, בְּאֶחָד בְּתִשְׁרֵי. בְּאֶחָד בְּתִשְׁרֵי רֹאשׁ הַשָּׁנָה לַשָּׁנִים וְלַשְּׁמִטִּין וְלַיּוֹבְלוֹת, לַנְּטִיעָה וְלַיְרָקוֹת. בְּאֶחָד בִּשְׁבָט, רֹאשׁ הַשָּׁנָה לָאִילָן, כְּדִבְרֵי בֵית שַׁמַּאי. בֵּית הִלֵּל אוֹמְרִים, בַּחֲמִשָּׁה עָשָׂר בּוֹ: \n"
+  },
+  "sa": {
+   "ref": "Shulchan Arukh, Orach Chayim 131:6",
+   "versionTitle": "Torat Emet 363",
+   "license": "CC-BY-NC",
+   "versionSource": "http://www.toratemetfreeware.com/index.html?downloads",
+   "text": "נָהֲגוּ שֶׁלֹּא לִפֹּל עַל פְּנֵיהֶם בְּט\"וּ בְּאָב, וְלֹא בְּט\"וּ בִּשְׁבָט, וְלֹא בְּרֹאשׁ חֹדֶשׁ, וְלֹא בְּמִנְחָה שֶׁלְּפָנָיו, וְלֹא בַּחֲנֻכָּה, וְיֵשׁ אוֹמְרִים גַּם בְּמִנְחָה שֶׁלְּפָנָיו, <small> וְכֵן נוֹהֲגִין. </small> בְּפוּרִים, אֵין נוֹפְלִים עַל פְּנֵיהֶם <small> בְּלַ\"ג בָּעֹמֶר אֵין נוֹפְלִין, בְּעֶרֶב יוֹם כִּפּוּר אֵין נוֹפְלִין, וְכֵן עֶרֶב רֹאשׁ הַשָּׁנָה אֲפִלּוּ שַׁחֲרִית, </small> <small><small>(מִנְהָגִים)</small>. </small> \n"
+  },
+  "ma": {
+   "ref": "Magen Avraham 131:16",
+   "versionTitle": "Magen Avraham",
+   "license": "Public Domain",
+   "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001722045",
+   "text": "<b>בט\"ו בשבט</b>. ראש השנה לאילנות. ונוהגין האשכנזים להרבות במיני פירות של אילנות (תיקון יששכר דף ס\"ב כ\"ה): \n"
+  },
+  "verse": {
+   "ref": "Deuteronomy 8:8",
+   "versionTitle": "Tanach with Nikkud",
+   "license": "Public Domain",
+   "versionSource": "http://www.tanach.us/Tanach.xml",
+   "text": "אֶרֶץ חִטָּה וּשְׂעֹרָה וְגֶפֶן וּתְאֵנָה וְרִמּוֹן אֶרֶץ־זֵית שֶׁמֶן וּדְבָשׁ׃"
+  }
+ }
+}

@@ -232,6 +232,17 @@
   "cat": "ברכות"
  },
  {
+  "name": "ברכות ט״ו בשבט",
+  "versions": [
+   {
+    "path": "/tu-bishvat/",
+    "nusach": "",
+    "file": "tu-bishvat"
+   }
+  ],
+  "cat": "חגים ומועדים"
+ },
+ {
   "name": "ברכות הדלקת נרות חנוכה",
   "versions": [
    {
